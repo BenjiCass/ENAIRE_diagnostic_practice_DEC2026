@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ENAIRE English Diagnostic</title>
+<style>
+  :root{
+    --bg:#f6f7fb; --card:#ffffff; --ink:#1d2433; --muted:#5d6678; --line:#e3e6ee;
+    --accent:#2f5bea; --accent-soft:#e8eefe; --ok:#1f8a5b; --warn:#c2410c; --sel:#2f5bea;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif}
+  .wrap{max-width:860px;margin:0 auto;padding:28px 20px 60px}
+  header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+  .brand{font-weight:700;letter-spacing:.02em}
+  .brand small{display:block;font-weight:500;color:var(--muted);letter-spacing:0}
+  .pill{font-size:13px;color:var(--muted);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 12px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px;box-shadow:0 1px 2px rgba(20,30,60,.04)}
+  h1{font-size:26px;margin:0 0 8px}
+  h2{font-size:20px;margin:0 0 10px}
+  p{margin:0 0 12px}
+  .muted{color:var(--muted)}
+  label{font-weight:600;display:block;margin:16px 0 6px}
+  input[type=text]{width:100%;font:inherit;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#fff}
+  input[type=text]:focus{outline:2px solid var(--accent-soft);border-color:var(--accent)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+  .choice{border:1px solid var(--line);border-radius:12px;padding:18px;background:#fff;cursor:pointer;text-align:left;font:inherit;color:inherit}
+  .choice:hover{border-color:var(--accent)}
+  .choice strong{display:block;font-size:17px;margin-bottom:4px}
+  .choice.done{opacity:.6}
+  .btn{font:inherit;font-weight:600;border:0;border-radius:10px;padding:12px 20px;cursor:pointer;background:var(--accent);color:#fff}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+  .row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:22px}
+  .bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:6px 0 20px}
+  .bar>span{display:block;height:100%;background:var(--accent);transition:width .25s}
+  .meta{display:flex;justify-content:space-between;font-size:14px;color:var(--muted)}
+  .stem{font-size:21px;line-height:1.45;margin:6px 0 22px}
+  .stem .gap{display:inline-block;min-width:70px;border-bottom:2px solid var(--ink);margin:0 4px}
+  .opts{display:grid;gap:10px}
+  .opt{display:flex;gap:14px;align-items:center;width:100%;text-align:left;font:inherit;font-size:17px;color:inherit;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;cursor:pointer}
+  .opt:hover{border-color:var(--accent)}
+  .opt .k{flex:0 0 30px;height:30px;border-radius:8px;background:var(--bg);display:grid;place-items:center;font-weight:700;font-size:14px;color:var(--muted)}
+  .opt.sel{border-color:var(--sel);background:var(--accent-soft)}
+  .opt.sel .k{background:var(--sel);color:#fff}
+  .opt.dk{color:var(--muted);font-size:15px}
+  .conf{margin-top:20px;padding-top:16px;border-top:1px dashed var(--line)}
+  .conf .opts{grid-template-columns:repeat(3,1fr)}
+  .conf .opt{justify-content:center;font-size:15px}
+  .timer{font-variant-numeric:tabular-nums;font-weight:700;font-size:18px;padding:6px 14px;border-radius:10px;background:var(--card);border:1px solid var(--line)}
+  .timer.low{color:var(--warn);border-color:var(--warn)}
+  .nav{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin-top:22px}
+  .nav button{font:inherit;font-size:13px;padding:6px 0;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer}
+  .nav button.ans{background:var(--accent-soft);border-color:var(--accent)}
+  .nav button.cur{outline:2px solid var(--ink)}
+  .rules{background:var(--bg);border-radius:12px;padding:16px 18px;margin:14px 0}
+  .rules li{margin:4px 0}
+  .sp{border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:12px 0}
+  .sp .t{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+  .sp p{font-size:18px;margin:6px 0 10px}
+  .sp label{display:flex;gap:10px;align-items:center;font-weight:500;margin:0;cursor:pointer}
+  .sp input{width:20px;height:20px}
+  .err{color:var(--warn);font-weight:600}
+  .ok{color:var(--ok);font-weight:600}
+  kbd{font:12px/1 ui-monospace,monospace;background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:2px 5px}
+  textarea{width:100%;height:90px;font:12px ui-monospace,monospace}
+  .hidden{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">ENAIRE English Diagnostic<small>Prepared by Ben Cassidy</small></div>
+    <div id="hdr" class="pill"></div>
+  </header>
+  <main id="app" class="card"></main>
+</div>
+
+<script>
+const ENDPOINT = "https://script.google.com/macros/s/AKfycbwia7fnhYRGtNBiNHo_RHqOCbHodQ7K_OxGX9BAI9xRX8lgTkUWvjkZRnCtnln3_HQQ/exec";
+const DATA = {"S1_A": [{"id": "A1-01", "stem": "If I ___ about the strike, I would have taken the train.", "options": ["knew", "had known", "would know", "have known"]}, {"id": "A1-02", "stem": "If she hadn't missed the flight, she ___ in Paris now.", "options": ["would be", "had been", "will be", "would have been"]}, {"id": "A1-03", "stem": "___ you need any help, don't hesitate to call me.", "options": ["Unless", "Had", "Were", "Should"]}, {"id": "A1-04", "stem": "The lights are off. They ___ gone to bed already.", "options": ["would have", "can't have", "should have", "must have"]}, {"id": "A1-05", "stem": "You ___ booked a taxi; I could have driven you.", "options": ["shouldn't", "needn't have", "couldn't have", "mustn't have"]}, {"id": "A1-06", "stem": "He ___ the email, otherwise he would have replied by now.", "options": ["needn't have read", "can't have read", "mustn't have read", "shouldn't have read"]}, {"id": "A1-07", "stem": "I wish I ___ more time to prepare.", "options": ["would have", "have", "will have", "had"]}, {"id": "A1-08", "stem": "I'd rather you ___ the meeting until next week.", "options": ["postpone", "to postpone", "would postpone", "postponed"]}, {"id": "A1-09", "stem": "It's high time we ___ a decision.", "options": ["are making", "will make", "make", "made"]}, {"id": "A1-10", "stem": "The results ___ on the website tomorrow.", "options": ["will be published", "will publish", "are publishing", "publish"]}, {"id": "A1-11", "stem": "We're ___ the office repainted next month.", "options": ["having", "getting to", "making", "doing"]}, {"id": "A1-12", "stem": "The company is said ___ losses for three consecutive years.", "options": ["to make", "making", "that it made", "to have made"]}, {"id": "A1-13", "stem": "___ I need is a few more days.", "options": ["What", "It", "That", "Which"]}, {"id": "A1-14", "stem": "Not only ___ late, but he also forgot the documents.", "options": ["arrived he", "did he arrive", "he did arrive", "he arrived"]}, {"id": "A1-15", "stem": "So complex ___ that nobody could explain it.", "options": ["the system is", "the system was", "did the system be", "was the system"]}, {"id": "A1-16", "stem": "I'm looking forward to ___ you next week.", "options": ["see", "have seen", "seeing", "seen"]}, {"id": "A1-17", "stem": "I remember ___ the door, but now it's open.", "options": ["to be locking", "locking", "to lock", "lock"]}, {"id": "A1-18", "stem": "He objected to ___ about the results.", "options": ["not tell", "not being told", "be not told", "not to be told"]}, {"id": "A1-19", "stem": "The meeting was ___ because the director was ill.", "options": ["called off", "taken over", "turned up", "put up"]}, {"id": "A1-20", "stem": "We need to ___ a solution before Friday.", "options": ["get away with", "catch up on", "come up with", "put up with"]}, {"id": "A1-21", "stem": "The negotiations ___ when neither side would compromise.", "options": ["turned in", "wore off", "broke down", "broke out"]}, {"id": "A1-22", "stem": "She ___ the difficulties she had faced, saying it was nothing serious.", "options": ["set back", "played down", "played up", "put off"]}, {"id": "A1-23", "stem": "Sales have ___ since the summer, after a difficult spring.", "options": ["brought about", "taken in", "picked up", "gone off"]}, {"id": "A1-24", "stem": "The colleague ___ laptop was stolen has reported it.", "options": ["whose", "that", "which", "who"]}, {"id": "A1-25", "stem": "___ the report, she sent it to the board.", "options": ["Being finished", "Finished", "Having finished", "To finish"]}, {"id": "A1-26", "stem": "There were twenty applicants, none of ___ had the right experience.", "options": ["who", "them", "which", "whom"]}, {"id": "A1-27", "stem": "___ the bad weather, the flight left on time.", "options": ["Although", "Despite", "However", "Even though"]}, {"id": "A1-28", "stem": "Take an umbrella ___ it rains.", "options": ["as long as", "in case", "provided", "unless"]}, {"id": "A1-29", "stem": "The proposal is expensive. ___, it is the only one that meets all the safety requirements.", "options": ["Whereas", "Nevertheless", "Consequently", "Moreover"]}, {"id": "A1-30", "stem": "She is very good ___ dealing with difficult clients.", "options": ["in", "on", "for", "at"]}, {"id": "A1-31", "stem": "There's very ___ time left, so we'd better hurry.", "options": ["little", "few", "less", "small"]}, {"id": "A1-32", "stem": "___ unemployed often find it hard to get credit.", "options": ["An", "The", "(no article)", "Some"]}, {"id": "A1-33", "stem": "She ___ at the screen, trying to read the tiny text.", "options": ["squinted", "glanced", "glimpsed", "peeped"]}, {"id": "A1-34", "stem": "The noise from the engines was ___; we had to shout.", "options": ["noisy", "deafening", "sonorous", "audible"]}, {"id": "A1-35", "stem": "After the long shift, he ___ into the chair and fell asleep.", "options": ["slipped", "leaned", "perched", "slumped"]}, {"id": "A1-36", "stem": "She ___ the contract carefully before signing it.", "options": ["scrutinised", "skimmed", "browsed", "glimpsed"]}, {"id": "A1-37", "stem": "The passengers ___ nervously as the plane hit turbulence.", "options": ["wandered", "strolled", "lingered", "fidgeted"]}, {"id": "A1-38", "stem": "Heavy ___ is expected on the motorway this evening.", "options": ["transit", "movement", "circulation", "traffic"]}, {"id": "A1-39", "stem": "The company ___ a profit for the first time last year.", "options": ["gained", "made", "won", "did"]}, {"id": "A1-40", "stem": "He has a ___ cold and can't come in today.", "options": ["big", "heavy", "high", "strong"]}, {"id": "A1-41", "stem": "Please ___ attention to the safety instructions.", "options": ["put", "pay", "give", "make"]}, {"id": "A1-42", "stem": "The meeting ___ place in the main conference room.", "options": ["took", "held", "had", "made"]}, {"id": "A1-43", "stem": "I need to pick up my ___ from the pharmacy.", "options": ["prescription", "recipe", "receipt", "formula"]}, {"id": "A1-44", "stem": "Turn off the ___ when you brush your teeth to save water.", "options": ["key", "plug", "socket", "tap"]}, {"id": "A1-45", "stem": "He ___ his ankle playing football and couldn't walk.", "options": ["stretched", "spilt", "sprained", "sprinkled"]}, {"id": "A1-46", "stem": "My ___ is my wife's brother.", "options": ["brother-in-law", "godfather", "half-brother", "stepbrother"]}, {"id": "A1-47", "stem": "I'm self-employed, so I file my own tax ___ every quarter.", "options": ["receipt", "return", "fee", "declaration"]}], "S1_B": [{"id": "B1-01", "stem": "If we ___ earlier, we wouldn't have missed the start.", "options": ["have left", "left", "had left", "would leave"]}, {"id": "B1-02", "stem": "If I were more organised, I ___ that deadline last week.", "options": ["wouldn't miss", "wouldn't have missed", "won't miss", "hadn't missed"]}, {"id": "B1-03", "stem": "___ I known about the delay, I would have warned you.", "options": ["Should", "Had", "Were", "If"]}, {"id": "B1-04", "stem": "She's not answering. She ___ left her phone at home.", "options": ["would", "needn't have", "might have", "mustn't have"]}, {"id": "B1-05", "stem": "We ___ worried; everything went perfectly.", "options": ["wouldn't have", "needn't have", "mustn't have", "couldn't have"]}, {"id": "B1-06", "stem": "The roads are completely dry, so it ___ rained last night.", "options": ["needn't have", "shouldn't have", "mustn't have", "can't have"]}, {"id": "B1-07", "stem": "I wish my flat ___ bigger.", "options": ["will be", "would be", "is", "were"]}, {"id": "B1-08", "stem": "I'd rather you ___ smoke in the car.", "options": ["wouldn't", "won't", "don't", "didn't"]}, {"id": "B1-09", "stem": "It's about time the council ___ the roads.", "options": ["repaired", "will repair", "has repaired", "repairs"]}, {"id": "B1-10", "stem": "The bridge ___ in 1890.", "options": ["built", "was built", "is built", "has been built"]}, {"id": "B1-11", "stem": "I need to get my passport ___ before the trip.", "options": ["renewed", "renewing", "to renew", "renew"]}, {"id": "B1-12", "stem": "The suspect is thought ___ the country last week.", "options": ["that he left", "to have left", "to leave", "leaving"]}, {"id": "B1-13", "stem": "It was the price ___ put me off.", "options": ["who", "what", "that", "where"]}, {"id": "B1-14", "stem": "Never ___ such an efficient team.", "options": ["I worked with", "worked I with", "have I worked with", "I have worked with"]}, {"id": "B1-15", "stem": "Such ___ the demand that the tickets sold out in minutes.", "options": ["had", "is being", "was", "did"]}, {"id": "B1-16", "stem": "She's considering ___ jobs.", "options": ["changed", "to change", "changing", "change"]}, {"id": "B1-17", "stem": "On the way to work, he stopped ___ a coffee, so he arrived late.", "options": ["buying", "buy", "bought", "to buy"]}, {"id": "B1-18", "stem": "I resent ___ like a child.", "options": ["treating", "being treated", "be treated", "to be treated"]}, {"id": "B1-19", "stem": "Can you ___ the music? I'm on the phone.", "options": ["turn down", "turn in", "turn over", "turn out"]}, {"id": "B1-20", "stem": "I'll ___ the figures and get back to you.", "options": ["look down on", "look up to", "look into", "look forward to"]}, {"id": "B1-21", "stem": "The deal ___ at the last minute because of a legal problem.", "options": ["fell through", "fell back", "fell out", "fell for"]}, {"id": "B1-22", "stem": "He tried to ___ the mistake, but his manager noticed.", "options": ["pass out", "brush up", "gloss over", "bring round"]}, {"id": "B1-23", "stem": "The new policy has ___ a lot of criticism from staff.", "options": ["come out of", "come round to", "come in for", "come down with"]}, {"id": "B1-24", "stem": "That's the hotel ___ we stayed last summer.", "options": ["who", "whose", "where", "which"]}, {"id": "B1-25", "stem": "___ by the noise, the baby started crying.", "options": ["Having woken", "To wake", "Woken", "Waking"]}, {"id": "B1-26", "stem": "She has three brothers, all of ___ work in finance.", "options": ["them", "whom", "which", "who"]}, {"id": "B1-27", "stem": "___ he was tired, he finished the report.", "options": ["Although", "However", "Despite", "In spite"]}, {"id": "B1-28", "stem": "You can borrow my car ___ you return it by six.", "options": ["in case", "unless", "provided", "whereas"]}, {"id": "B1-29", "stem": "The project was delayed. ___, the final cost was within budget.", "options": ["As a result", "Whereas", "Furthermore", "Even so"]}, {"id": "B1-30", "stem": "He's responsible ___ the whole department.", "options": ["about", "on", "for", "of"]}, {"id": "B1-31", "stem": "Only ___ people turned up, so we cancelled the event.", "options": ["a little", "few", "a few", "little"]}, {"id": "B1-32", "stem": "___ rich should pay more tax, according to the proposal.", "options": ["(no article)", "Some", "The", "A"]}, {"id": "B1-33", "stem": "He ___ the newspaper quickly, looking for the sports results.", "options": ["studied", "scanned", "scrutinised", "perused"]}, {"id": "B1-34", "stem": "The children ___ with excitement when they saw the presents.", "options": ["muttered", "murmured", "squealed", "mumbled"]}, {"id": "B1-35", "stem": "She ___ her way through the packed crowd, desperate to reach the exit.", "options": ["elbowed", "strolled", "ambled", "wandered"]}, {"id": "B1-36", "stem": "The old man ___ along the path with his walking stick.", "options": ["dashed", "leapt", "sprinted", "hobbled"]}, {"id": "B1-37", "stem": "He ___ in the bright sunlight as he left the cinema.", "options": ["nodded", "shrugged", "blinked", "winked"]}, {"id": "B1-38", "stem": "We need to ___ a meeting with the client.", "options": ["put", "arrange", "celebrate", "do"]}, {"id": "B1-39", "stem": "She ___ an exam last year and failed it.", "options": ["passed", "presented", "took", "made"]}, {"id": "B1-40", "stem": "There was ___ rain overnight, so some roads are flooded.", "options": ["big", "fat", "heavy", "strong"]}, {"id": "B1-41", "stem": "The company has ___ a lot of progress this year.", "options": ["given", "taken", "made", "done"]}, {"id": "B1-42", "stem": "Can you ___ me a favour?", "options": ["do", "give", "make", "take"]}, {"id": "B1-43", "stem": "The ___ helped my sister through labour and the birth of her baby.", "options": ["nanny", "surgeon", "midwife", "paediatrician"]}, {"id": "B1-44", "stem": "We keep the suitcases up in the ___, under the roof.", "options": ["porch", "attic", "hall", "basement"]}, {"id": "B1-45", "stem": "He went to A&E with a ___ temperature and a bad cough.", "options": ["strong", "big", "tall", "high"]}, {"id": "B1-46", "stem": "My ___ is my father's new wife.", "options": ["stepmother", "godmother", "grandmother", "mother-in-law"]}, {"id": "B1-47", "stem": "The bank charged me a ___ for using a cash machine abroad.", "options": ["tip", "fare", "rate", "fee"]}], "S2_A": [{"id": "A2-01", "stem": "She ___ politely at the joke, though she clearly didn't find it funny.", "options": ["smiled", "smirked", "beamed", "grinned"]}, {"id": "A2-02", "stem": "By the time the inspector arrived, the crew ___ the fault.", "options": ["were fixing", "had fixed", "fixed", "have fixed"]}, {"id": "A2-03", "stem": "___ had she sat down than the phone rang.", "options": ["No sooner", "Hardly", "Barely", "Scarcely"]}, {"id": "A2-04", "stem": "The witness's account ___ with the CCTV footage.", "options": ["fitted", "joined", "suited", "tallied"]}, {"id": "A2-05", "stem": "I'd have called you if I ___ your number.", "options": ["had had", "would have", "had", "have had"]}, {"id": "A2-06", "stem": "The airline was ordered to ___ passengers for the delay.", "options": ["reward", "compensate", "repay", "remunerate"]}, {"id": "A2-07", "stem": "You ___ have seen him at the airport; he was in London all week.", "options": ["can't", "mustn't", "needn't", "shouldn't"]}, {"id": "A2-08", "stem": "The storm ___ havoc across the north of the country.", "options": ["wreaked", "did", "put", "threw"]}, {"id": "A2-09", "stem": "Rarely ___ such a serious error in this department.", "options": ["did we saw", "we saw", "have we seen", "we have seen"]}, {"id": "A2-10", "stem": "He works as a ___, laying bricks and building walls.", "options": ["locksmith", "plumber", "bricklayer", "carpenter"]}, {"id": "A2-11", "stem": "The manager ___ her for being late again.", "options": ["turned down", "told off", "told on", "let down"]}, {"id": "A2-12", "stem": "I'm not used to ___ so early.", "options": ["be getting up", "got up", "getting up", "get up"]}, {"id": "A2-13", "stem": "The CEO ___ the rumours of a merger as pure speculation.", "options": ["resigned", "dismissed", "declined", "discarded"]}, {"id": "A2-14", "stem": "___ his age, he still runs marathons.", "options": ["Whereas", "Nonetheless", "Albeit", "Notwithstanding"]}, {"id": "A2-15", "stem": "She stared ___ at the ruined cake, unable to speak.", "options": ["aghast", "astray", "ashore", "askew"]}, {"id": "A2-16", "stem": "The report, ___ was published yesterday, criticises the airport's management.", "options": ["whom", "which", "what", "that"]}, {"id": "A2-17", "stem": "We'll have to ___ with the old system until the new one is ready.", "options": ["do without", "put up", "make do", "take over"]}, {"id": "A2-18", "stem": "The more you practise, ___ you'll become.", "options": ["more confident", "the more confident", "most confident", "the most confident"]}, {"id": "A2-19", "stem": "There was a ___ silence after the announcement.", "options": ["stunned", "stunt", "stun", "stunning"]}, {"id": "A2-20", "stem": "Had the pilot not reacted so quickly, the aircraft ___.", "options": ["would crash", "would have crashed", "crashed", "had crashed"]}], "S2_B": [{"id": "B2-01", "stem": "He ___ at the joke, trying not to laugh out loud.", "options": ["roared", "frowned", "sniggered", "beamed"]}, {"id": "B2-02", "stem": "When I got to the station, the train ___.", "options": ["left", "already leaves", "had already left", "has already left"]}, {"id": "B2-03", "stem": "Scarcely ___ the meeting started when the fire alarm went off.", "options": ["did", "has", "was", "had"]}, {"id": "B2-04", "stem": "Her version of events didn't ___ with the evidence.", "options": ["square", "suit", "meet", "join"]}, {"id": "B2-05", "stem": "If he ___ harder, he would have passed.", "options": ["has studied", "would study", "studied", "had studied"]}, {"id": "B2-06", "stem": "The insurance company refused to ___ the cost of the damage.", "options": ["protect", "shelter", "wrap", "cover"]}, {"id": "B2-07", "stem": "She ___ have forgotten; I reminded her this morning.", "options": ["needn't", "wouldn't", "can't", "mustn't"]}, {"id": "B2-08", "stem": "The scandal ___ serious damage on the party's reputation.", "options": ["put", "inflicted", "gave", "made"]}, {"id": "B2-09", "stem": "Under no circumstances ___ leave the building during the drill.", "options": ["should you", "you must", "must not you", "you should"]}, {"id": "B2-10", "stem": "The ___ fixed the leaking pipe under the sink.", "options": ["plumber", "locksmith", "electrician", "bricklayer"]}, {"id": "B2-11", "stem": "I can't ___ his rudeness any longer.", "options": ["put off", "put down", "put up with", "put across"]}, {"id": "B2-12", "stem": "She's used to ___ long hours.", "options": ["working", "worked", "work", "be working"]}, {"id": "B2-13", "stem": "The minister ___ any responsibility for the error.", "options": ["contradicted", "discarded", "denied", "negated"]}, {"id": "B2-14", "stem": "___ the heavy traffic, we arrived on time.", "options": ["Whereas", "Even so", "Albeit", "In spite of"]}, {"id": "B2-15", "stem": "He was ___ when he found out he had won.", "options": ["elevated", "elated", "elongated", "eluded"]}, {"id": "B2-16", "stem": "The candidate ___ CV impressed us most was offered the job.", "options": ["who's", "whose", "whom", "which"]}, {"id": "B2-17", "stem": "They had to ___ electricity for two days after the storm.", "options": ["take over", "make do", "put up", "do without"]}, {"id": "B2-18", "stem": "The sooner we leave, ___ we'll arrive.", "options": ["earliest", "earlier", "the earlier", "the earliest"]}, {"id": "B2-19", "stem": "The results were ___; nobody had expected them.", "options": ["astonishment", "astonishing", "astonished", "astonish"]}, {"id": "B2-20", "stem": "Had it not been for her quick thinking, the situation ___ much worse last night.", "options": ["would have been", "would be", "was", "had been"]}], "SPEAKING": [{"id": "SP-1", "prompt": "Think about last year's exam. What would you have done differently, and how might the result have changed?"}, {"id": "SP-2", "prompt": "Some candidates find the English test harder than they expected. Why do you think that might be? Speculate about possible reasons."}, {"id": "SP-3", "prompt": "Describe a decision at work that you regret or are glad you made. What do you wish had happened differently?"}]};
+
+const params = new URLSearchParams(location.search);
+const VERSION = (params.get("v") || "A").toUpperCase() === "B" ? "B" : "A";
+const app = document.getElementById("app");
+const hdr = document.getElementById("hdr");
+const S2_SECONDS = 15 * 60;
+
+// ---------- storage (light, per browser) ----------
+function load(k){ try { return JSON.parse(localStorage.getItem(k)); } catch(e){ return null; } }
+function save(k,v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+function drop(k){ try { localStorage.removeItem(k); } catch(e){} }
+
+let state = load("enaire_profile_" + VERSION) || { name:"", done:{} };
+let run = null;      // current sitting run
+let tick = null;
+let qShownAt = 0;
+
+function esc(s){ return String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+function stemHtml(s){ return esc(s).replace("___", '<span class="gap"></span>'); }
+function runKey(s){ return "enaire_run_" + VERSION + "_" + s; }
+
+// ---------- screens ----------
+function home(){
+  stopTimer();
+  hdr.textContent = "Version " + VERSION;
+  const d1 = state.done[1], d2 = state.done[2];
+  app.innerHTML = `
+    <h1>Welcome${state.name ? ", " + esc(state.name) : ""}</h1>
+    <p class="muted">This diagnostic shows Ben where to focus your preparation for the ENAIRE English test. Please use a laptop, not a phone, and find a quiet moment.</p>
+    <p class="muted">It has two sittings. Do them on different days if you like, Sitting 1 first.</p>
+    <label for="nm">Your name</label>
+    <input id="nm" type="text" value="${esc(state.name)}" placeholder="First name and surname" autocomplete="name">
+    <div class="grid2">
+      <button class="choice ${d1?"done":""}" id="go1"><strong>Sitting 1</strong>Grammar and vocabulary. 47 questions, untimed, about 35 minutes.${d1?"<br><span class='ok'>Completed</span>":""}</button>
+      <button class="choice ${d2?"done":""}" id="go2"><strong>Sitting 2</strong>Exam simulation. 20 questions in 15 minutes, then 3 short recordings.${d2?"<br><span class='ok'>Completed</span>":""}</button>
+    </div>
+    <p id="msg" class="err" style="margin-top:14px"></p>`;
+  const nm = document.getElementById("nm");
+  const go = s => {
+    const n = nm.value.trim();
+    if (n.length < 2){ document.getElementById("msg").textContent = "Please type your name first."; nm.focus(); return; }
+    state.name = n; save("enaire_profile_" + VERSION, state);
+    if (state.done[s] && !confirm("You have already completed this sitting. Do it again?")) return;
+    s === 1 ? intro1() : intro2();
+  };
+  document.getElementById("go1").onclick = () => go(1);
+  document.getElementById("go2").onclick = () => go(2);
+}
+
+function intro1(){
+  const prev = load(runKey(1));
+  app.innerHTML = `
+    <h2>Sitting 1: grammar and vocabulary</h2>
+    <ul class="rules">
+      <li>47 questions. There is no time limit, but try to keep moving.</li>
+      <li>Choose the best option to fill the gap.</li>
+      <li>If you really do not know, choose <strong>I don't know</strong>. Please do not guess here: an honest "I don't know" helps Ben more than a lucky guess.</li>
+      <li>You can go back and change answers before you submit.</li>
+      <li>Keyboard: <kbd>1</kbd> to <kbd>4</kbd> choose, <kbd>0</kbd> I don't know, <kbd>Enter</kbd> next, <kbd>Backspace</kbd> back.</li>
+      <li>Your progress saves automatically on this laptop.</li>
+    </ul>
+    <div class="row">
+      <button class="btn ghost" id="back">Back</button>
+      <button class="btn" id="start">${prev ? "Continue where I left off" : "Start Sitting 1"}</button>
+    </div>`;
+  document.getElementById("back").onclick = home;
+  document.getElementById("start").onclick = () => {
+    run = prev || { sitting:1, idx:0, startedAt:new Date().toISOString(), answers:{} };
+    show1();
+  };
+}
+
+function intro2(){
+  const prev = load(runKey(2));
+  app.innerHTML = `
+    <h2>Sitting 2: exam simulation</h2>
+    <ul class="rules">
+      <li>20 questions in <strong>15 minutes</strong>. The timer starts when you press Start and the test submits itself at zero.</li>
+      <li><strong>Scoring is like the real exam:</strong> a correct answer scores 1 point, a wrong answer <strong>loses 0.33 points</strong>, a blank answer scores 0.</li>
+      <li>So you decide: answer, or leave it blank. To leave a question blank, just move on without choosing.</li>
+      <li>After each answer, tap how sure you are: <strong>Sure</strong>, <strong>50/50</strong> or <strong>Guess</strong>.</li>
+      <li>Use the numbers at the bottom to jump between questions.</li>
+      <li>Keyboard: <kbd>1</kbd> to <kbd>4</kbd> choose, <kbd>S</kbd> Sure, <kbd>F</kbd> 50/50, <kbd>G</kbd> Guess, <kbd>Enter</kbd> next.</li>
+      <li>After the timed part there are 3 short speaking tasks to record on WhatsApp.</li>
+    </ul>
+    <div class="row">
+      <button class="btn ghost" id="back">Back</button>
+      <button class="btn" id="start">${prev && !prev.submitted ? "Continue (timer is still running)" : "Start the 15 minutes"}</button>
+    </div>`;
+  document.getElementById("back").onclick = home;
+  document.getElementById("start").onclick = () => {
+    if (prev && prev.submitted){ run = prev; speaking(); return; }
+    run = (prev && !prev.submitted) ? prev : { sitting:2, idx:0, startedAt:new Date().toISOString(), deadline: Date.now() + S2_SECONDS*1000, answers:{} };
+    startTimer(); show2();
+  };
+}
+
+// ---------- Sitting 1 ----------
+function show1(){
+  const items = DATA["S1_" + VERSION];
+  const i = run.idx, it = items[i], a = run.answers[it.id] || {};
+  hdr.textContent = "Sitting 1";
+  qShownAt = Date.now();
+  app.innerHTML = `
+    <div class="meta"><span>Question ${i+1} of ${items.length}</span><span>${Object.keys(run.answers).length} answered</span></div>
+    <div class="bar"><span style="width:${(i/items.length)*100}%"></span></div>
+    <div class="stem">${stemHtml(it.stem)}</div>
+    <div class="opts">
+      ${it.options.map((o,k)=>`<button class="opt ${a.choice===o?"sel":""}" data-o="${esc(o)}"><span class="k">${k+1}</span>${esc(o)}</button>`).join("")}
+      <button class="opt dk ${a.choice==="__DK__"?"sel":""}" data-o="__DK__"><span class="k">0</span>I don't know</button>
+    </div>
+    <div class="row">
+      <button class="btn ghost" id="prev" ${i===0?"disabled":""}>Back</button>
+      <button class="btn" id="next" ${a.choice?"":"disabled"}>${i===items.length-1?"Review and submit":"Next"}</button>
+    </div>`;
+  app.querySelectorAll(".opt").forEach(b => b.onclick = () => pick1(b.dataset.o));
+  document.getElementById("prev").onclick = () => { if (run.idx>0){ run.idx--; persist(); show1(); } };
+  document.getElementById("next").onclick = next1;
+}
+function pick1(o){
+  const it = DATA["S1_" + VERSION][run.idx];
+  const prev = run.answers[it.id];
+  run.answers[it.id] = { choice:o, ms:(prev?prev.ms:0) + (Date.now()-qShownAt) };
+  qShownAt = Date.now();
+  persist(); show1();
+}
+function next1(){
+  const items = DATA["S1_" + VERSION];
+  if (!run.answers[items[run.idx].id]) return;
+  if (run.idx < items.length-1){ run.idx++; persist(); show1(); }
+  else review1();
+}
+function review1(){
+  const items = DATA["S1_" + VERSION];
+  const missing = items.filter(it => !run.answers[it.id]).length;
+  app.innerHTML = `
+    <h2>Ready to submit Sitting 1?</h2>
+    <p>${items.length - missing} of ${items.length} questions answered.${missing ? ` <span class="err">${missing} still empty.</span>` : ""}</p>
+    <p class="muted">Once you submit, your answers go to Ben. You will not see a score now. Ben will go through it with you.</p>
+    <div class="row">
+      <button class="btn ghost" id="back">Go back and check</button>
+      <button class="btn" id="send">Submit Sitting 1</button>
+    </div>
+    <p id="st"></p>`;
+  document.getElementById("back").onclick = () => { run.idx = 0; show1(); };
+  document.getElementById("send").onclick = () => submit(1);
+}
+
+// ---------- Sitting 2 ----------
+function startTimer(){
+  stopTimer();
+  tick = setInterval(() => {
+    const left = Math.max(0, Math.round((run.deadline - Date.now())/1000));
+    const el = document.getElementById("tm");
+    if (el){ el.textContent = Math.floor(left/60) + ":" + String(left%60).padStart(2,"0"); el.classList.toggle("low", left <= 120); }
+    if (left <= 0){ stopTimer(); timeUp(); }
+  }, 500);
+}
+function stopTimer(){ if (tick){ clearInterval(tick); tick = null; } }
+
+function show2(){
+  const items = DATA["S2_" + VERSION];
+  const i = run.idx, it = items[i], a = run.answers[it.id] || {};
+  hdr.innerHTML = `<span class="timer" id="tm">--:--</span>`;
+  qShownAt = Date.now();
+  const answered = items.filter(x => run.answers[x.id] && run.answers[x.id].choice).length;
+  app.innerHTML = `
+    <div class="meta"><span>Question ${i+1} of ${items.length}</span><span>${answered} answered, ${items.length-answered} blank</span></div>
+    <div class="bar"><span style="width:${(answered/items.length)*100}%"></span></div>
+    <div class="stem">${stemHtml(it.stem)}</div>
+    <div class="opts">
+      ${it.options.map((o,k)=>`<button class="opt ${a.choice===o?"sel":""}" data-o="${esc(o)}"><span class="k">${k+1}</span>${esc(o)}</button>`).join("")}
+    </div>
+    ${a.choice ? `
+    <div class="conf">
+      <p class="muted" style="margin-bottom:8px">How sure are you?</p>
+      <div class="opts">
+        ${[["sure","Sure","S"],["fifty","50/50","F"],["guess","Guess","G"]].map(([v,l,k])=>`<button class="opt ${a.conf===v?"sel":""}" data-c="${v}"><span class="k">${k}</span>${l}</button>`).join("")}
+      </div>
+    </div>
+    <div style="margin-top:10px"><button class="btn ghost" id="clr">Clear answer (leave blank)</button></div>` : ""}
+    <div class="row">
+      <button class="btn ghost" id="prev" ${i===0?"disabled":""}>Back</button>
+      <button class="btn" id="next">${i===items.length-1?"Finish":"Next"}</button>
+    </div>
+    <div class="nav">${items.map((x,k)=>`<button data-j="${k}" class="${run.answers[x.id]&&run.answers[x.id].choice?"ans":""} ${k===i?"cur":""}">${k+1}</button>`).join("")}</div>
+    <p id="hint" class="err" style="margin-top:10px"></p>`;
+  app.querySelectorAll(".opt[data-o]").forEach(b => b.onclick = () => pick2(b.dataset.o));
+  app.querySelectorAll(".opt[data-c]").forEach(b => b.onclick = () => conf2(b.dataset.c));
+  app.querySelectorAll(".nav button").forEach(b => b.onclick = () => go2(+b.dataset.j));
+  const clr = document.getElementById("clr"); if (clr) clr.onclick = () => { delete run.answers[it.id]; persist(); show2(); };
+  document.getElementById("prev").onclick = () => go2(i-1);
+  document.getElementById("next").onclick = () => { if (i < items.length-1) go2(i+1); else finish2(); };
+  const left = Math.max(0, Math.round((run.deadline - Date.now())/1000));
+  document.getElementById("tm").textContent = Math.floor(left/60) + ":" + String(left%60).padStart(2,"0");
+}
+function stamp2(){
+  const it = DATA["S2_" + VERSION][run.idx];
+  const a = run.answers[it.id] || {};
+  run.ms = run.ms || {};
+  run.ms[it.id] = (run.ms[it.id] || 0) + (Date.now() - qShownAt);
+  qShownAt = Date.now();
+  return a;
+}
+function go2(j){
+  const items = DATA["S2_" + VERSION];
+  if (j < 0 || j >= items.length) return;
+  const it = items[run.idx], a = run.answers[it.id];
+  if (a && a.choice && !a.conf){ document.getElementById("hint").textContent = "Please tap how sure you are before moving on."; return; }
+  stamp2(); run.idx = j; persist(); show2();
+}
+function pick2(o){
+  const it = DATA["S2_" + VERSION][run.idx];
+  const a = run.answers[it.id] || {};
+  a.choice = o; run.answers[it.id] = a;
+  persist(); show2();
+}
+function conf2(c){
+  const it = DATA["S2_" + VERSION][run.idx];
+  run.answers[it.id].conf = c; persist(); show2();
+}
+function finish2(){
+  const items = DATA["S2_" + VERSION];
+  const it = items[run.idx], a = run.answers[it.id];
+  if (a && a.choice && !a.conf){ document.getElementById("hint").textContent = "Please tap how sure you are before finishing."; return; }
+  stamp2();
+  const blank = items.filter(x => !(run.answers[x.id] && run.answers[x.id].choice)).length;
+  const left = Math.max(0, Math.round((run.deadline - Date.now())/1000));
+  app.innerHTML = `
+    <h2>Finish the timed section?</h2>
+    <p>You have ${Math.floor(left/60)} min ${left%60} s left. ${blank ? `${blank} question${blank>1?"s are":" is"} blank, and blank answers score 0.` : "All questions answered."}</p>
+    <div class="row">
+      <button class="btn ghost" id="back">Go back</button>
+      <button class="btn" id="send">Submit the timed section</button>
+    </div>
+    <p id="st"></p>`;
+  document.getElementById("back").onclick = () => show2();
+  document.getElementById("send").onclick = () => { stopTimer(); submit(2); };
+}
+function timeUp(){
+  if (run && run.sitting === 2 && !run.submitted){
+    app.innerHTML = `<h2>Time is up</h2><p>Your answers are being sent now.</p><p id="st"></p>`;
+    submit(2);
+  }
+}
+
+function speaking(){
+  hdr.textContent = "Sitting 2: speaking";
+  run.spoken = run.spoken || {};
+  app.innerHTML = `
+    <h2>Speaking: 3 short recordings</h2>
+    <p class="muted">Record a WhatsApp voice message for each task and send it to Ben. Speak for 1 to 2 minutes each. Do not write a script first; just think for a moment and speak.</p>
+    ${DATA.SPEAKING.map((s,k)=>`
+      <div class="sp">
+        <div class="t">Task ${k+1}</div>
+        <p>${esc(s.prompt)}</p>
+        <label><input type="checkbox" data-s="${s.id}" ${run.spoken[s.id]?"checked":""}> I have sent this recording to Ben</label>
+      </div>`).join("")}
+    <div class="row">
+      <span class="muted">Tick each box after you send the voice message.</span>
+      <button class="btn" id="done">Finish</button>
+    </div>
+    <p id="st"></p>`;
+  app.querySelectorAll("input[data-s]").forEach(c => c.onchange = () => { run.spoken[c.dataset.s] = c.checked; persist(); });
+  document.getElementById("done").onclick = async () => {
+    const st = document.getElementById("st");
+    const ticked = DATA.SPEAKING.filter(s => run.spoken[s.id]).length;
+    if (ticked < 3 && !confirm(`You have ticked ${ticked} of 3 recordings. Finish anyway?`)) return;
+    st.textContent = "Sending...";
+    const ok = await post({ kind:"speaking", version:VERSION, name:state.name, spoken:run.spoken, at:new Date().toISOString() });
+    if (!ok){ st.innerHTML = `<span class="err">Could not send. Check your connection and press Finish again.</span>`; return; }
+    state.done[2] = true; save("enaire_profile_" + VERSION, state); drop(runKey(2));
+    thanks();
+  };
+}
+
+// ---------- submit ----------
+function persist(){ save(runKey(run.sitting), run); }
+
+async function post(payload){
+  try {
+    const r = await fetch(ENDPOINT, { method:"POST", headers:{ "Content-Type":"text/plain;charset=utf-8" }, body: JSON.stringify(payload) });
+    if (!r.ok) return false;
+    const j = await r.json().catch(() => ({ ok:true }));
+    return j.ok !== false;
+  } catch(e){
+    // Fallback: opaque request so the data still reaches the sheet even if the response is blocked
+    try { await fetch(ENDPOINT, { method:"POST", mode:"no-cors", headers:{ "Content-Type":"text/plain;charset=utf-8" }, body: JSON.stringify(payload) }); return true; }
+    catch(e2){ return false; }
+  }
+}
+
+async function submit(s){
+  const st = document.getElementById("st");
+  const btn = document.getElementById("send"); if (btn) btn.disabled = true;
+  if (st) st.textContent = "Sending your answers...";
+  const items = DATA["S" + s + "_" + VERSION];
+  const payload = {
+    kind:"answers", sitting:s, version:VERSION, name:state.name,
+    startedAt:run.startedAt, finishedAt:new Date().toISOString(),
+    answers: items.map(it => {
+      const a = run.answers[it.id] || {};
+      const ms = s === 1 ? (a.ms || 0) : ((run.ms && run.ms[it.id]) || 0);
+      return { id:it.id, choice: a.choice || "", conf: a.conf || "", ms };
+    })
+  };
+  const ok = await post(payload);
+  if (!ok){
+    if (st) st.innerHTML = `<span class="err">Your answers could not be sent. Check your internet connection and try again.</span>
+      <div class="row" style="justify-content:flex-start"><button class="btn" id="retry">Try again</button></div>
+      <p class="muted" style="margin-top:14px">If it keeps failing, copy this text and send it to Ben on WhatsApp:</p>
+      <textarea readonly>${esc(JSON.stringify(payload))}</textarea>`;
+    const r = document.getElementById("retry"); if (r) r.onclick = () => submit(s);
+    return;
+  }
+  if (s === 1){
+    state.done[1] = true; save("enaire_profile_" + VERSION, state); drop(runKey(1));
+    thanks();
+  } else {
+    run.submitted = true; persist();
+    speaking();
+  }
+}
+
+function thanks(){
+  stopTimer();
+  hdr.textContent = "Version " + VERSION;
+  const both = state.done[1] && state.done[2];
+  app.innerHTML = `
+    <h1>Thanks, ${esc(state.name.split(" ")[0])}.</h1>
+    <p>Your answers have been sent. Ben will send your results next week.</p>
+    ${both ? "" : `<p class="muted">You still have ${state.done[1] ? "Sitting 2" : "Sitting 1"} to do. You can come back to this page any time.</p>`}
+    <div class="row" style="justify-content:flex-start"><button class="btn ghost" id="home">Back to the start page</button></div>`;
+  document.getElementById("home").onclick = home;
+}
+
+// ---------- keyboard ----------
+document.addEventListener("keydown", e => {
+  if (!run || e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
+  const k = e.key.toLowerCase();
+  const opts = [...app.querySelectorAll(".opt[data-o]")].filter(b => b.dataset.o !== "__DK__");
+  if (/^[1-4]$/.test(k) && opts[+k-1]){ opts[+k-1].click(); e.preventDefault(); return; }
+  if (run.sitting === 1){
+    if (k === "0"){ const dk = app.querySelector('.opt[data-o="__DK__"]'); if (dk) dk.click(); }
+    else if (k === "enter"){ const n = document.getElementById("next"); if (n && !n.disabled) n.click(); }
+    else if (k === "backspace"){ const p = document.getElementById("prev"); if (p && !p.disabled){ p.click(); e.preventDefault(); } }
+  } else if (run.sitting === 2 && !run.submitted){
+    const map = { s:"sure", f:"fifty", g:"guess" };
+    if (map[k]){ const b = app.querySelector(`.opt[data-c="${map[k]}"]`); if (b) b.click(); }
+    else if (k === "enter"){ const n = document.getElementById("next"); if (n) n.click(); }
+  }
+});
+
+window.addEventListener("beforeunload", () => { if (run) persist(); });
+home();
+</script>
+</body>
+</html>
