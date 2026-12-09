@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ENAIRE English Practice</title>
+<style>
+  :root{
+    --bg:#f6f7fb; --card:#fff; --ink:#1d2433; --muted:#5d6678; --line:#e3e6ee;
+    --accent:#2f5bea; --soft:#e8eefe; --ok:#1f8a5b; --okbg:#e7f6ee; --bad:#c2410c; --badbg:#fdeee6; --es:#7a4b00; --esbg:#fff6e0;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif}
+  .wrap{max-width:820px;margin:0 auto;padding:26px 20px 60px}
+  header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;gap:12px}
+  .brand{font-weight:700}
+  .brand small{display:block;font-weight:500;color:var(--muted)}
+  .pill{font-size:13px;color:var(--muted);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-variant-numeric:tabular-nums}
+  .pill.low{color:var(--bad);border-color:var(--bad)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px;box-shadow:0 1px 2px rgba(20,30,60,.04)}
+  h1{font-size:26px;margin:0 0 8px} h2{font-size:21px;margin:0 0 10px} h3{font-size:17px;margin:18px 0 8px}
+  p{margin:0 0 12px} .muted{color:var(--muted)}
+  input[type=text]{width:100%;font:inherit;font-size:18px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#fff}
+  input[type=text]:focus{outline:2px solid var(--soft);border-color:var(--accent)}
+  .btn{font:inherit;font-weight:600;border:0;border-radius:10px;padding:12px 20px;cursor:pointer;background:var(--accent);color:#fff}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+  .row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:22px}
+  .how{background:var(--bg);border-radius:12px;padding:14px 18px;margin:14px 0}
+  .how li{margin:4px 0}
+  .week{border:1px solid var(--line);border-radius:12px;padding:18px;margin:14px 0;background:#fff}
+  .week.locked{opacity:.55}
+  .week .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+  .tile{font:inherit;text-align:left;border:1px solid var(--line);border-radius:10px;padding:12px;background:#fff;cursor:pointer;color:inherit}
+  .tile:hover{border-color:var(--accent)}
+  .tile small{display:block;color:var(--muted)}
+  .tile strong{display:block;margin:2px 0}
+  .tile .st{font-size:13px;font-weight:600}
+  .tile.done{background:var(--okbg);border-color:#bfe5cf}
+  .tile.done .st{color:var(--ok)}
+  .bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:6px 0 18px}
+  .bar>span{display:block;height:100%;background:var(--accent);transition:width .25s}
+  .meta{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);gap:10px}
+  .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--accent);background:var(--soft);border-radius:6px;padding:2px 8px;margin-bottom:10px}
+  .tag.rev{color:var(--es);background:var(--esbg)}
+  .stem{font-size:21px;line-height:1.45;margin:4px 0 20px}
+  .gap{display:inline-block;min-width:70px;border-bottom:2px solid var(--ink);margin:0 4px}
+  .opts{display:grid;gap:10px}
+  .opt{display:flex;gap:14px;align-items:center;width:100%;text-align:left;font:inherit;font-size:17px;color:inherit;background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 16px;cursor:pointer}
+  .opt:hover:not(:disabled){border-color:var(--accent)}
+  .opt:disabled{cursor:default}
+  .opt .k{flex:0 0 30px;height:30px;border-radius:8px;background:var(--bg);display:grid;place-items:center;font-weight:700;font-size:14px;color:var(--muted)}
+  .opt.sel{border-color:var(--accent);background:var(--soft)}
+  .opt.right{border-color:var(--ok);background:var(--okbg)}
+  .opt.wrong{border-color:var(--bad);background:var(--badbg)}
+  .conf .opts{grid-template-columns:repeat(3,1fr)}
+  .conf .opt{justify-content:center;font-size:15px}
+  .fb{margin-top:18px;border-radius:12px;padding:14px 16px}
+  .fb.ok{background:var(--okbg);border:1px solid #bfe5cf}
+  .fb.bad{background:var(--badbg);border:1px solid #f4c9b3}
+  .fb strong{display:block;margin-bottom:4px}
+  .rule p{font-size:17px}
+  .ex{background:var(--bg);border-left:4px solid var(--accent);padding:10px 14px;border-radius:6px;margin:0 0 14px;font-size:18px}
+  .es{background:var(--esbg);color:var(--es);padding:10px 14px;border-radius:8px}
+  table.rt{width:100%;border-collapse:collapse;margin:0 0 14px;font-size:15px}
+  table.rt td{border-bottom:1px solid var(--line);padding:8px 6px;vertical-align:top}
+  .cols{display:grid;grid-template-columns:1fr 2fr;gap:16px;margin-bottom:12px}
+  ul.plain{list-style:none;padding:0;margin:6px 0} ul.plain li{padding:3px 0;border-bottom:1px dashed var(--line);font-size:15px}
+  .bank{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+  .bank span{font-size:14px;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+  .choiceRow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+  .choiceRow label{border:1px solid var(--line);border-radius:12px;padding:14px;cursor:pointer;display:block}
+  .choiceRow input{margin-right:8px}
+  .choiceRow label.on{border-color:var(--accent);background:var(--soft)}
+  .score{font-size:40px;font-weight:700;margin:4px 0}
+  .sumtable{width:100%;border-collapse:collapse;margin:8px 0 16px}
+  .sumtable td{padding:8px 4px;border-bottom:1px solid var(--line)}
+  .sumtable td:last-child{text-align:right;font-weight:600}
+  .remember li{margin:8px 0}
+  .nav{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin-top:20px}
+  .nav button{font:inherit;font-size:13px;padding:6px 0;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer}
+  .nav button.ans{background:var(--soft);border-color:var(--accent)}
+  .nav button.cur{outline:2px solid var(--ink)}
+  kbd{font:12px/1 ui-monospace,monospace;background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:2px 5px}
+  .err{color:var(--bad);font-weight:600}
+  textarea{width:100%;height:80px;font:12px ui-monospace,monospace}
+  @media (max-width:700px){ .tiles{grid-template-columns:1fr 1fr} .cols{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">ENAIRE English Practice<small>Prepared by Ben Cassidy</small></div>
+    <div id="hdr" class="pill"></div>
+  </header>
+  <main id="app" class="card"></main>
+</div>
+<script src="weeks.js"></script>
+<script>
+const ENDPOINT = "https://script.google.com/macros/s/AKfycbwia7fnhYRGtNBiNHo_RHqOCbHodQ7K_OxGX9BAI9xRX8lgTkUWvjkZRnCtnln3_HQQ/exec";
+const PACE_SECONDS = 45;          // exam pace: 15 minutes / 20 questions
+const MOCK_SECONDS = 15 * 60;
+const app = document.getElementById("app"), hdr = document.getElementById("hdr");
+
+// ---------- storage ----------
+const KEY = "enaire_practice_v1";
+function load(){ try { return JSON.parse(localStorage.getItem(KEY)) || null; } catch(e){ return null; } }
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} }
+let S = load() || { name:"", done:{}, review:{} };   // review: { itemId: { rightCount } }
+let R = null;            // current run
+let tick = null;
+
+// ---------- helpers ----------
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const stemHtml = s => esc(s).replace("___", '<span class="gap"></span>');
+function seeded(str){ let h = 2166136261; for (const c of str){ h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return () => { h ^= h << 13; h ^= h >>> 17; h ^= h << 5; return ((h >>> 0) % 10000) / 10000; }; }
+function shuffled(item){ const r = seeded(item.id); const o = item.options.slice(); for (let i = o.length-1; i > 0; i--){ const j = Math.floor(r()*(i+1)); [o[i],o[j]] = [o[j],o[i]]; } return o; }
+function norm(s){
+  return " " + String(s).toLowerCase().replace(/[‘’´`]/g,"'").replace(/[.,!?;:"]/g," ")
+    .replace(/\bcannot\b/g,"can't").replace(/\bcan not\b/g,"can't").replace(/\bneed not\b/g,"needn't")
+    .replace(/\bdid not\b/g,"didn't").replace(/\bcould not\b/g,"couldn't").replace(/\bi am\b/g,"i'm")
+    .replace(/\s+/g," ").trim() + " ";
+}
+function typedOk(item, ans){ const a = norm(ans); return item.accept.some(x => a.includes(" " + norm(x).trim() + " ")); }
+const allItems = () => { const m = {}; WEEKS.forEach(w => (w.sets||[]).forEach(s => { (s.items||[]).forEach(i => m[i.id] = i); (s.sections||[]).forEach(sec => sec.items.forEach(i => m[i.id] = i)); })); return m; };
+const ITEMS = allItems();
+function stopTimer(){ if (tick){ clearInterval(tick); tick = null; } }
+function fmt(sec){ sec = Math.max(0, Math.round(sec)); return Math.floor(sec/60) + ":" + String(sec%60).padStart(2,"0"); }
+
+// ---------- home ----------
+function home(){
+  stopTimer(); R = null; hdr.className = "pill"; hdr.textContent = "Kalina's practice";
+  const reviewN = Object.keys(S.review).length;
+  app.innerHTML = `
+    <h1>${S.name ? "Hi " + esc(S.name.split(" ")[0]) + "!" : "Welcome!"}</h1>
+    <p>This is your practice for the ENAIRE English test. It's built from your diagnostic, so it starts with the points that will win you the most marks.</p>
+    ${S.name ? "" : `<p><strong>Your name</strong></p><input id="nm" type="text" placeholder="First name and surname"><p id="msg" class="err" style="margin-top:8px"></p>`}
+    <div class="how"><strong>How it works</strong>
+      <ul>
+        <li>Each set takes about 10 minutes: a short rule card, then you write, then you choose, then a mixed round.</li>
+        <li>You see the answer and the reason straight after each question, so you learn as you go.</li>
+        <li>Anything you get wrong comes back later until you get it right twice.</li>
+        <li>A timer is optional in the sets. The Friday mock is like the real exam.</li>
+        <li>Use your laptop, and do the sets in order if you can.</li>
+      </ul>
+    </div>
+    ${reviewN ? `<p class="muted">Your review list: <strong>${reviewN}</strong> question${reviewN>1?"s":""} will come back in your next set.</p>` : ""}
+    ${WEEKS.map(w => w.locked ? `
+      <div class="week locked"><div class="top"><strong>${esc(w.title)}: ${esc(w.focus)}</strong><span class="muted">${esc(w.dates)} · coming soon</span></div></div>` : `
+      <div class="week"><div class="top"><strong>${esc(w.title)}: ${esc(w.focus)}</strong><span class="muted">${esc(w.dates)}</span></div>
+        <div class="tiles">${w.sets.map(s => { const d = S.done[s.id]; return `
+          <button class="tile ${d?"done":""}" data-set="${s.id}"><small>${esc(s.day)}</small><strong>${esc(s.title)}</strong>
+          <span class="st">${d ? (s.mock ? "Done · " + d.score + "/20" : "Done · " + d.first + "/" + d.total) : s.minutes + " min"}</span></button>`; }).join("")}
+        </div></div>`).join("")}`;
+  app.querySelectorAll(".tile").forEach(b => b.onclick = () => {
+    const nm = document.getElementById("nm");
+    if (nm){ const n = nm.value.trim(); if (n.length < 2){ document.getElementById("msg").textContent = "Please type your name first."; nm.focus(); return; } S.name = n; save(); }
+    const set = WEEKS.flatMap(w => (w.sets||[]).map(s => ({...s, week:w.week}))).find(s => s.id === b.dataset.set);
+    set.mock ? mockIntro(set) : setIntro(set);
+  });
+}
+
+// ---------- set ----------
+function setIntro(set){
+  const again = S.done[set.id];
+  app.innerHTML = `
+    <span class="tag">${esc(set.day)} · about ${set.minutes} minutes</span>
+    <h2>${esc(set.title)}</h2>
+    <p>${esc(set.goal)}</p>
+    ${again ? `<p class="muted">You've done this set before (${again.first}/${again.total}). Doing it again is good revision.</p>` : ""}
+    <h3>Timer</h3>
+    <div class="choiceRow" id="tm">
+      <label class="on"><input type="radio" name="t" value="off" checked>No timer<br><span class="muted">Take your time and focus on getting it right.</span></label>
+      <label><input type="radio" name="t" value="pace">Exam pace<br><span class="muted">${PACE_SECONDS} seconds per question, like the real test. Nothing is lost if time runs out.</span></label>
+    </div>
+    <div class="row"><button class="btn ghost" id="back">Back</button><button class="btn" id="go">Start</button></div>`;
+  app.querySelectorAll("#tm input").forEach(r => r.onchange = () => app.querySelectorAll("#tm label").forEach(l => l.classList.toggle("on", l.querySelector("input").checked)));
+  document.getElementById("back").onclick = home;
+  document.getElementById("go").onclick = () => {
+    const timer = app.querySelector("#tm input:checked").value;
+    // queue: review items first, then the three sections
+    const own = new Set(set.sections.flatMap(s => s.items.map(i => i.id)));
+    const rev = Object.keys(S.review).filter(id => ITEMS[id] && !own.has(id)).slice(0, 3);
+    const queue = rev.map(id => ({ item: ITEMS[id], section: "Quick review", note: "From an earlier set.", review: true }));
+    set.sections.forEach(sec => sec.items.forEach(it => queue.push({ item: it, section: sec.name, note: sec.note })));
+    R = { set, timer, queue, pos: 0, retry: [], log: {}, startedAt: new Date().toISOString(), reviewCleared: [], reviewAdded: [] };
+    showRule();
+  };
+}
+
+function showRule(){
+  hdr.textContent = R.set.title;
+  app.innerHTML = `
+    <span class="tag">Read this first · 1 minute</span>
+    <h2>${esc(R.set.title)}</h2>
+    <div class="rule">${R.set.rule}</div>
+    <div class="row"><span class="muted">You can open this again during the set.</span><button class="btn" id="go">Got it, let's practise</button></div>`;
+  document.getElementById("go").onclick = () => { R.ruleSeen = true; showQ(); };
+}
+
+function current(){ return R.pos < R.queue.length ? R.queue[R.pos] : R.retry[R.pos - R.queue.length]; }
+function totalSteps(){ return R.queue.length + R.retry.length; }
+
+function showQ(){
+  stopTimer();
+  const q = current();
+  if (!q){ finishSet(); return; }
+  const it = q.item, isRetry = R.pos >= R.queue.length;
+  q.shownAt = Date.now();
+  const opts = it.type === "mc" ? shuffled(it) : null;
+  app.innerHTML = `
+    <div class="meta"><span>${isRetry ? "One more go" : esc(q.section)}</span><span>${Math.min(R.pos+1, totalSteps())} of ${totalSteps()}</span></div>
+    <div class="bar"><span style="width:${(R.pos/totalSteps())*100}%"></span></div>
+    <span class="tag ${q.review||isRetry?"rev":""}">${isRetry ? "You missed this earlier" : esc(q.section)}</span>
+    <p class="muted" style="margin-top:-4px">${esc(isRetry ? "Try it again now." : q.note)}</p>
+    ${it.type === "typed" && R.set.bank && it.id.startsWith(R.set.id) ? `<div class="bank">${R.set.bank.map(w => `<span>${esc(w)}</span>`).join("")}</div>` : ""}
+    <div class="stem">${stemHtml(it.stem)}</div>
+    ${it.type === "mc" ? `<div class="opts">${opts.map((o,k) => `<button class="opt" data-o="${esc(o)}"><span class="k">${k+1}</span>${esc(o)}</button>`).join("")}</div>`
+      : `<input id="ans" type="text" autocomplete="off" spellcheck="false" placeholder="${esc(it.placeholder || "Type your answer")}"><div class="row" style="justify-content:flex-end"><button class="btn" id="chk">Check</button></div>`}
+    <div id="fb"></div>
+    <div class="row"><button class="btn ghost" id="rule">See the rule card</button><button class="btn" id="next" style="display:none">${R.pos+1 >= totalSteps() ? "Finish" : "Next"}</button></div>`;
+  if (it.type === "mc") app.querySelectorAll(".opt").forEach(b => b.onclick = () => answer(b.dataset.o));
+  else { const a = document.getElementById("ans"); a.focus(); document.getElementById("chk").onclick = () => answer(a.value); }
+  document.getElementById("rule").onclick = ruleOverlay;
+  document.getElementById("next").onclick = () => { R.pos++; showQ(); };
+  if (R.timer === "pace"){
+    const end = Date.now() + PACE_SECONDS*1000; hdr.className = "pill";
+    tick = setInterval(() => { const left = (end - Date.now())/1000;
+      hdr.textContent = left > 0 ? "Exam pace " + fmt(left) : "Time! Answer when ready";
+      hdr.classList.toggle("low", left <= 10); }, 250);
+  }
+}
+
+function ruleOverlay(){
+  stopTimer();
+  app.innerHTML = `<span class="tag">Rule card</span><div class="rule">${R.set.rule}</div><div class="row" style="justify-content:flex-end"><button class="btn" id="back">Back to the question</button></div>`;
+  document.getElementById("back").onclick = showQ;
+}
+
+function answer(raw){
+  const q = current(), it = q.item;
+  if (q.answered) return;
+  const ans = String(raw).trim();
+  if (it.type === "typed" && !ans){ document.getElementById("ans").focus(); return; }
+  q.answered = true; stopTimer();
+  const ok = it.type === "mc" ? ans === it.options[0] : typedOk(it, ans);
+  const ms = Date.now() - q.shownAt;
+  const isRetry = R.pos >= R.queue.length;
+  // log first attempt per item for scoring
+  if (!R.log[it.id]) R.log[it.id] = { id: it.id, area: it.area, section: q.section, answer: ans, correct: it.type === "mc" ? it.options[0] : it.accept[0], ok, ms, overtime: R.timer === "pace" && ms > PACE_SECONDS*1000, tries: 1 };
+  else { R.log[it.id].tries++; R.log[it.id].retryOk = ok; }
+  // review bookkeeping
+  if (q.review || isRetry){
+    if (ok && S.review[it.id]){ S.review[it.id].rightCount = (S.review[it.id].rightCount || 0) + 1; if (S.review[it.id].rightCount >= 2){ delete S.review[it.id]; R.reviewCleared.push(it.id); } }
+  }
+  if (!ok){
+    S.review[it.id] = { rightCount: 0 }; if (!R.reviewAdded.includes(it.id)) R.reviewAdded.push(it.id);
+    if (!isRetry) R.retry.push({ item: it, section: q.section, note: q.note });
+  } else if (!q.review && !isRetry && S.review[it.id]){ S.review[it.id].rightCount = (S.review[it.id].rightCount||0) + 1; }
+  save();
+  // show feedback
+  if (it.type === "mc"){
+    app.querySelectorAll(".opt").forEach(b => { b.disabled = true; if (b.dataset.o === it.options[0]) b.classList.add("right"); else if (b.dataset.o === ans) b.classList.add("wrong"); });
+  } else { document.getElementById("ans").disabled = true; document.getElementById("chk").style.display = "none"; }
+  document.getElementById("fb").innerHTML = ok
+    ? `<div class="fb ok"><strong>Correct!</strong>${esc(it.reason)}</div>`
+    : `<div class="fb bad"><strong>Not quite. The answer is: ${esc(it.type === "mc" ? it.options[0] : it.accept[0])}</strong>${esc(it.reason)}${isRetry ? "" : "<br><span class='muted'>You'll see this one again at the end of the set.</span>"}</div>`;
+  document.getElementById("rule").style.display = "none";
+  const n = document.getElementById("next"); n.style.display = ""; n.textContent = R.pos+1 >= totalSteps() ? "Finish" : "Next"; n.focus();
+}
+
+function finishSet(){
+  stopTimer(); hdr.className = "pill"; hdr.textContent = R.set.title;
+  const logs = Object.values(R.log);
+  const main = logs.filter(l => l.section !== "Quick review");
+  const first = main.filter(l => l.ok).length, total = main.length;
+  const secs = {}; logs.forEach(l => { const s = secs[l.section] || (secs[l.section] = { ok:0, n:0 }); s.n++; if (l.ok) s.ok++; });
+  const missed = logs.filter(l => !l.ok);
+  S.done[R.set.id] = { first, total, at: new Date().toISOString() }; save();
+  const pct = total ? first/total : 0;
+  const msg = pct >= 0.85 ? "Excellent work. This is exam-ready." : pct >= 0.65 ? "Good work. A few points to tidy up, and you're there." : "Good start. These are exactly the points worth practising, and they'll come back so you can lock them in.";
+  app.innerHTML = `
+    <span class="tag">Set complete</span>
+    <h1>Nice work, ${esc(S.name.split(" ")[0])}!</h1>
+    <p>${msg}</p>
+    <div class="score">${first} / ${total}</div><p class="muted">correct first time</p>
+    <table class="sumtable">${Object.entries(secs).map(([k,v]) => `<tr><td>${esc(k)}</td><td>${v.ok} / ${v.n}</td></tr>`).join("")}</table>
+    ${missed.length ? `<h3>Remember these</h3><ul class="remember">${missed.map(l => `<li><strong>${esc(l.correct)}</strong>: ${esc(ITEMS[l.id].reason)}</li>`).join("")}</ul>
+      <p class="muted">They're on your review list and will come back in your next set.</p>` : `<p>You didn't miss a single one. Brilliant.</p>`}
+    <p><strong>Any questions, ask Ben!</strong></p>
+    <p id="st" class="muted">Sending your results to Ben...</p>
+    <div class="row" style="justify-content:flex-start"><button class="btn" id="home">Back to my weeks</button></div>`;
+  document.getElementById("home").onclick = home;
+  send({ kind:"practice", name:S.name, week:R.set.week, setId:R.set.id, setTitle:R.set.title, timer:R.timer, mock:false,
+    first, total, sections:secs, items:logs, reviewAdded:R.reviewAdded, reviewCleared:R.reviewCleared, reviewOpen:Object.keys(S.review).length,
+    startedAt:R.startedAt, finishedAt:new Date().toISOString() });
+}
+
+// ---------- mock ----------
+function mockIntro(set){
+  const again = S.done[set.id];
+  app.innerHTML = `
+    <span class="tag">${esc(set.day)} · 15 minutes</span>
+    <h2>${esc(set.title)}</h2>
+    <p>${esc(set.goal)}</p>
+    ${again ? `<p class="muted">You've done this mock before (${again.score}/20).</p>` : ""}
+    <div class="how"><strong>Like the real exam</strong><ul>
+      <li>A correct answer scores 1 point, a wrong answer <strong>loses 0.33</strong>, a blank scores 0.</li>
+      <li>After each answer, tap how sure you are: Sure, 50/50 or Guess.</li>
+      <li>You see your answers and the reasons at the end, not during.</li>
+      <li>Use the numbers at the bottom to jump between questions.</li></ul></div>
+    <h3>Timer</h3>
+    <div class="choiceRow" id="tm">
+      <label class="on"><input type="radio" name="t" value="timed" checked>15 minutes (recommended)<br><span class="muted">Submits itself when time runs out, like the real test.</span></label>
+      <label><input type="radio" name="t" value="off">No timer<br><span class="muted">Fine for a first try. Ben will see it was untimed.</span></label>
+    </div>
+    <div class="row"><button class="btn ghost" id="back">Back</button><button class="btn" id="go">Start the mock</button></div>`;
+  app.querySelectorAll("#tm input").forEach(r => r.onchange = () => app.querySelectorAll("#tm label").forEach(l => l.classList.toggle("on", l.querySelector("input").checked)));
+  document.getElementById("back").onclick = home;
+  document.getElementById("go").onclick = () => {
+    const timer = app.querySelector("#tm input:checked").value;
+    R = { set, timer, idx:0, ans:{}, ms:{}, deadline: Date.now() + MOCK_SECONDS*1000, startedAt:new Date().toISOString(), mock:true };
+    if (timer === "timed"){
+      tick = setInterval(() => { const left = (R.deadline - Date.now())/1000; hdr.textContent = fmt(left); hdr.classList.toggle("low", left <= 120); if (left <= 0){ stopTimer(); finishMock(true); } }, 500);
+    } else hdr.textContent = "Untimed";
+    showM();
+  };
+}
+function showM(){
+  const items = R.set.items, i = R.idx, it = items[i], a = R.ans[it.id] || {};
+  R.shownAt = Date.now();
+  const answered = items.filter(x => R.ans[x.id] && R.ans[x.id].choice).length;
+  const opts = shuffled(it);
+  app.innerHTML = `
+    <div class="meta"><span>Question ${i+1} of ${items.length}</span><span>${answered} answered, ${items.length-answered} blank</span></div>
+    <div class="bar"><span style="width:${answered/items.length*100}%"></span></div>
+    <div class="stem">${stemHtml(it.stem)}</div>
+    <div class="opts">${opts.map((o,k) => `<button class="opt ${a.choice===o?"sel":""}" data-o="${esc(o)}"><span class="k">${k+1}</span>${esc(o)}</button>`).join("")}</div>
+    ${a.choice ? `<div class="conf" style="margin-top:16px"><p class="muted" style="margin-bottom:8px">How sure are you?</p><div class="opts">
+      ${[["sure","Sure"],["fifty","50/50"],["guess","Guess"]].map(([v,l]) => `<button class="opt ${a.conf===v?"sel":""}" data-c="${v}">${l}</button>`).join("")}</div></div>
+      <div style="margin-top:10px"><button class="btn ghost" id="clr">Clear (leave blank)</button></div>` : ""}
+    <div class="row"><button class="btn ghost" id="prev" ${i===0?"disabled":""}>Back</button><button class="btn" id="next">${i===items.length-1?"Finish":"Next"}</button></div>
+    <div class="nav">${items.map((x,k) => `<button data-j="${k}" class="${R.ans[x.id]&&R.ans[x.id].choice?"ans":""} ${k===i?"cur":""}">${k+1}</button>`).join("")}</div>
+    <p id="hint" class="err" style="margin-top:10px"></p>`;
+  app.querySelectorAll(".opt[data-o]").forEach(b => b.onclick = () => { const x = R.ans[it.id] || {}; x.choice = b.dataset.o; R.ans[it.id] = x; stamp(); showM(); });
+  app.querySelectorAll(".opt[data-c]").forEach(b => b.onclick = () => { R.ans[it.id].conf = b.dataset.c; stamp(); showM(); });
+  app.querySelectorAll(".nav button").forEach(b => b.onclick = () => goM(+b.dataset.j));
+  const c = document.getElementById("clr"); if (c) c.onclick = () => { delete R.ans[it.id]; stamp(); showM(); };
+  document.getElementById("prev").onclick = () => goM(i-1);
+  document.getElementById("next").onclick = () => i < items.length-1 ? goM(i+1) : confirmMock();
+}
+function stamp(){ const id = R.set.items[R.idx].id; R.ms[id] = (R.ms[id]||0) + (Date.now() - R.shownAt); R.shownAt = Date.now(); }
+function goM(j){
+  const it = R.set.items[R.idx], a = R.ans[it.id];
+  if (a && a.choice && !a.conf){ document.getElementById("hint").textContent = "Please tap how sure you are first."; return; }
+  if (j < 0 || j >= R.set.items.length) return;
+  stamp(); R.idx = j; showM();
+}
+function confirmMock(){
+  const it = R.set.items[R.idx], a = R.ans[it.id];
+  if (a && a.choice && !a.conf){ document.getElementById("hint").textContent = "Please tap how sure you are first."; return; }
+  stamp();
+  const blank = R.set.items.filter(x => !(R.ans[x.id] && R.ans[x.id].choice)).length;
+  app.innerHTML = `<h2>Finish the mock?</h2><p>${blank ? blank + " blank (blanks score 0)." : "All questions answered."}${R.timer==="timed" ? " Time left: " + fmt((R.deadline-Date.now())/1000) + "." : ""}</p>
+    <div class="row"><button class="btn ghost" id="back">Go back</button><button class="btn" id="go">Finish and see my results</button></div>`;
+  document.getElementById("back").onclick = showM;
+  document.getElementById("go").onclick = () => finishMock(false);
+}
+function finishMock(timeUp){
+  if (R.finished) return; R.finished = true; stopTimer();
+  const items = R.set.items;
+  const logs = items.map(it => { const a = R.ans[it.id] || {}; const ok = a.choice === it.options[0];
+    return { id:it.id, area:it.area, section:"Mock", answer:a.choice||"", correct:it.options[0], ok, conf:a.conf||"", ms:R.ms[it.id]||0 }; });
+  const c = logs.filter(l => l.ok).length, w = logs.filter(l => l.answer && !l.ok).length, b = logs.filter(l => !l.answer).length;
+  const score = Math.round((c - w/3)*100)/100;
+  const byConf = {}; ["sure","fifty","guess"].forEach(k => { const s = logs.filter(l => l.conf === k); byConf[k] = { ok: s.filter(l => l.ok).length, n: s.length }; });
+  const reviewAdded = [];
+  logs.filter(l => !l.ok).forEach(l => { S.review[l.id] = { rightCount:0 }; reviewAdded.push(l.id); });
+  S.done[R.set.id] = { score, at:new Date().toISOString() }; save();
+  hdr.className = "pill"; hdr.textContent = R.set.title;
+  const wrong = logs.filter(l => !l.ok);
+  app.innerHTML = `
+    <span class="tag">Mock complete${timeUp ? " · time ran out" : ""}</span>
+    <h1>Well done, ${esc(S.name.split(" ")[0])}!</h1>
+    <div class="score">${score} / 20</div>
+    <p>${score >= 10 ? "That's a pass on exam scoring (10 needed)." : "Not a pass on exam scoring yet (10 needed), and that's exactly what practice is for."} ${c} correct, ${w} wrong, ${b} blank.</p>
+    <table class="sumtable">
+      <tr><td>When you were sure</td><td>${byConf.sure.ok} / ${byConf.sure.n} correct</td></tr>
+      <tr><td>When it was 50/50</td><td>${byConf.fifty.ok} / ${byConf.fifty.n} correct</td></tr>
+      <tr><td>When you guessed</td><td>${byConf.guess.ok} / ${byConf.guess.n} correct</td></tr>
+    </table>
+    ${wrong.length ? `<h3>Your answers to check</h3><ul class="remember">${wrong.map(l => `<li>${stemHtml(ITEMS[l.id].stem)}<br><strong>${esc(l.correct)}</strong>${l.answer ? ` (you chose "${esc(l.answer)}")` : " (left blank)"}: ${esc(ITEMS[l.id].reason)}</li>`).join("")}</ul>
+      <p class="muted">These are on your review list and will come back in your next set.</p>` : "<p>Perfect paper. Brilliant.</p>"}
+    <p><strong>Any questions, ask Ben!</strong></p>
+    <p id="st" class="muted">Sending your results to Ben...</p>
+    <div class="row" style="justify-content:flex-start"><button class="btn" id="home">Back to my weeks</button></div>`;
+  document.getElementById("home").onclick = home;
+  send({ kind:"practice", name:S.name, week:R.set.week, setId:R.set.id, setTitle:R.set.title, timer:R.timer, mock:true, timeUp,
+    score, correct:c, wrong:w, blank:b, byConf, items:logs, reviewAdded, reviewCleared:[], reviewOpen:Object.keys(S.review).length,
+    startedAt:R.startedAt, finishedAt:new Date().toISOString() });
+}
+
+// ---------- send ----------
+async function send(payload){
+  const st = document.getElementById("st");
+  const body = JSON.stringify(payload);
+  let ok = false;
+  try { const r = await fetch(ENDPOINT, { method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body }); const j = await r.json().catch(() => ({ok:r.ok})); ok = r.ok && j.ok !== false; }
+  catch(e){ try { await fetch(ENDPOINT, { method:"POST", mode:"no-cors", headers:{"Content-Type":"text/plain;charset=utf-8"}, body }); ok = true; } catch(e2){} }
+  if (!st) return;
+  if (ok) st.textContent = "Your results have been sent to Ben.";
+  else { st.innerHTML = `<span class="err">Couldn't send your results.</span> <button class="btn ghost" id="rs">Try again</button><br><span class="muted">If it keeps failing, copy this and send it to Ben on WhatsApp:</span><textarea readonly>${esc(body)}</textarea>`;
+    document.getElementById("rs").onclick = () => send(payload); }
+}
+
+// ---------- keyboard ----------
+document.addEventListener("keydown", e => {
+  if (!R) return;
+  const typing = e.target.tagName === "INPUT";
+  if (e.key === "Enter"){
+    if (e.target.tagName === "BUTTON") return;
+    const chk = document.getElementById("chk"), nx = document.getElementById("next");
+    if (typing && chk && chk.style.display !== "none"){ chk.click(); e.preventDefault(); return; }
+    if (nx && nx.style.display !== "none" && !typing){ nx.click(); e.preventDefault(); return; }
+    if (nx && nx.style.display !== "none" && typing && document.getElementById("ans").disabled){ nx.click(); e.preventDefault(); }
+    return;
+  }
+  if (typing) return;
+  if (/^[1-4]$/.test(e.key)){ const o = [...app.querySelectorAll(".opt[data-o]")][+e.key-1]; if (o && !o.disabled) o.click(); }
+  if (R.mock){ const m = { s:"sure", f:"fifty", g:"guess" }[e.key.toLowerCase()]; if (m){ const b = app.querySelector(`.opt[data-c="${m}"]`); if (b) b.click(); } }
+});
+
+home();
+</script>
+</body>
+</html>
