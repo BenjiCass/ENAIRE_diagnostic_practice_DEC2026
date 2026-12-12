@@ -38,6 +38,8 @@
   .tile small{display:block;color:var(--muted)}
   .tile strong{display:block;margin:2px 0}
   .tile .st{font-size:13px;font-weight:600}
+  .tile.shut{opacity:.5;cursor:not-allowed;background:var(--bg)}
+  .tile.shut:hover{border-color:var(--line)}
   .tile.done{background:var(--okbg);border-color:#bfe5cf}
   .tile.done .st{color:var(--ok)}
   .bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:6px 0 18px}
@@ -132,6 +134,9 @@ function typedOk(item, ans){ const a = norm(ans); return item.accept.some(x => a
 const allItems = () => { const m = {}; WEEKS.forEach(w => (w.sets||[]).forEach(s => { (s.items||[]).forEach(i => m[i.id] = i); (s.sections||[]).forEach(sec => sec.items.forEach(i => m[i.id] = i)); })); return m; };
 const ITEMS = allItems();
 function stopTimer(){ if (tick){ clearInterval(tick); tick = null; } }
+// Sets unlock on their "opens" date (her device's local date). Test mode sees everything.
+function todayISO(){ const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0"); }
+const isOpen = s => TEST || !s.opens || todayISO() >= s.opens;
 function fmt(sec){ sec = Math.max(0, Math.round(sec)); return Math.floor(sec/60) + ":" + String(sec%60).padStart(2,"0"); }
 
 // ---------- home ----------
@@ -156,8 +161,8 @@ function home(){
       <div class="week locked"><div class="top"><strong>${esc(w.title)}: ${esc(w.focus)}</strong><span class="muted">${esc(w.dates)} · coming soon</span></div></div>` : `
       <div class="week"><div class="top"><strong>${esc(w.title)}: ${esc(w.focus)}</strong><span class="muted">${esc(w.dates)}</span></div>
         <div class="tiles">${w.sets.map(s => { const d = S.done[s.id]; return `
-          <button class="tile ${d?"done":""}" data-set="${s.id}"><small>${esc(s.day)}</small><strong>${esc(s.title)}</strong>
-          <span class="st">${d ? (s.mock ? "Done · " + d.score + "/20" : "Done · " + d.first + "/" + d.total) : s.minutes + " min"}</span></button>`; }).join("")}
+          <button class="tile ${d?"done":""} ${isOpen(s)?"":"shut"}" data-set="${s.id}" ${isOpen(s)?"":"disabled"}><small>${esc(s.day)}</small><strong>${esc(s.title)}</strong>
+          <span class="st">${!isOpen(s) ? "Opens " + esc(s.day) : d ? (s.mock ? "Done · " + d.score + "/20" : "Done · " + d.first + "/" + d.total) : s.minutes + " min"}</span></button>`; }).join("")}
         </div></div>`).join("")}`;
   app.querySelectorAll(".tile").forEach(b => b.onclick = () => {
     const set = WEEKS.flatMap(w => (w.sets||[]).map(s => ({...s, week:w.week}))).find(s => s.id === b.dataset.set);

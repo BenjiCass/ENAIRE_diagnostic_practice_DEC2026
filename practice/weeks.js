@@ -1,4 +1,5 @@
 // ENAIRE practice content. One object per week. Options: correct answer FIRST (the engine shuffles).
+// "opens": the date a set unlocks (YYYY-MM-DD). Add ?test to the link to see every set.
 // Typed items: "accept" lists answers that count as correct (matched as a phrase, case and contractions tolerant).
 window.WEEKS = [
 {
@@ -8,7 +9,7 @@ window.WEEKS = [
   focus: "To + -ing, modal perfects, verbs of looking and moving",
   sets: [
   {
-    id: "w1s1", day: "Monday", title: "To + -ing", minutes: 10,
+    id: "w1s1", opens: "2026-12-14", day: "Monday", title: "To + -ing", minutes: 10,
     goal: "By the end, you can choose between \"to + verb\" and \"to + -ing\" without hesitating.",
     rule: `
       <p><strong>The idea:</strong> sometimes <em>to</em> is a preposition, not part of the infinitive. After a preposition, the verb takes <strong>-ing</strong>.</p>
@@ -42,7 +43,7 @@ window.WEEKS = [
     ]
   },
   {
-    id: "w1s2", day: "Wednesday", title: "Modal perfects", minutes: 10,
+    id: "w1s2", opens: "2026-12-16", day: "Wednesday", title: "Modal perfects", minutes: 10,
     goal: "By the end, you can pick the right modal for the past from its meaning: sure, not possible, maybe, criticism or unnecessary.",
     rule: `
       <table class="rt">
@@ -80,7 +81,7 @@ window.WEEKS = [
     ]
   },
   {
-    id: "w1s3", day: "Thursday", title: "Verbs of looking and moving", minutes: 10,
+    id: "w1s3", opens: "2026-12-17", day: "Thursday", title: "Verbs of looking and moving", minutes: 10,
     goal: "By the end, you can tell neighbouring verbs apart by asking: how long, how carefully, how fast?",
     rule: `
       <p><strong>The exam tests neighbours.</strong> Ask: how long? how carefully? how fast? why?</p>
@@ -119,7 +120,7 @@ window.WEEKS = [
     ]
   },
   {
-    id: "w1mock", day: "Friday", title: "Friday mock", minutes: 15, mock: true,
+    id: "w1mock", opens: "2026-12-18", day: "Friday", title: "Friday mock", minutes: 15, mock: true,
     goal: "Exam conditions: 20 questions, 15 minutes, a wrong answer costs 0.33 points.",
     items: [
       { id: "w1f01", area: "To + -ing", type: "mc", stem: "The new controllers are not yet used to ___ under pressure.", options: ["working", "work", "worked", "be working"], reason: "Be used to + -ing." },
