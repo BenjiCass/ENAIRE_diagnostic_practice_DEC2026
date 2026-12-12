@@ -88,6 +88,42 @@
   kbd{font:12px/1 ui-monospace,monospace;background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:2px 5px}
   .err{color:var(--bad);font-weight:600}
   textarea{width:100%;height:80px;font:12px ui-monospace,monospace}
+
+  /* Daylight look (direction C). On for ?test only until Ben approves; then set NEW_LOOK = true. */
+  html.c, body.c{
+    --bg:#FAFCFB; --card:#fff; --ink:#0B3B2C; --muted:#5A6F66; --line:#E1E8E4;
+    --accent:#0E9F6E; --soft:#E6F7EF; --ok:#0B7A52; --okbg:#E6F7EF; --bad:#C0392B; --badbg:#FDEDEA;
+    --es:#7A5600; --esbg:#FFF6D6; --sun:#FFC83D; --deep:#0B7A52;
+  }
+  body.c .card{border-radius:18px;box-shadow:none}
+  body.c .btn{border-radius:999px;padding:12px 24px}
+  body.c .btn:hover:not(:disabled){background:var(--deep)}
+  body.c .btn.ghost{border-radius:999px}
+  body.c .btn.ghost:hover{background:var(--soft)}
+  body.c .tag{color:var(--deep)}
+  body.c .tag.rev{color:var(--es);background:var(--esbg)}
+  body.c .ex{border-left-color:var(--accent)}
+  body.c .score{color:var(--deep)}
+  body.c .tile{border-radius:14px}
+  body.c .tile.done{background:var(--soft);border-color:#BFE7D3}
+  body.c .tile.shut{background:var(--bg)}
+  body.c h1{font-size:30px;letter-spacing:-.01em}
+  .today{background:var(--soft);border-radius:16px;padding:18px 20px;margin:16px 0 10px}
+  .today small{display:block;color:var(--deep);font-size:13px;font-weight:600}
+  .today .tt{font-size:22px;font-weight:700;margin:2px 0 12px}
+  .today .row{margin-top:0}
+  .segs{display:flex;gap:6px;margin:4px 0 4px}
+  .segs span{flex:1;height:7px;border-radius:99px;background:var(--line)}
+  .segs span.d{background:var(--accent)} .segs span.n{background:var(--sun)}
+  .seglbl{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:18px}
+  .mocks{margin:6px 0 18px}
+  .mk{display:grid;grid-template-columns:90px 1fr 54px;gap:10px;align-items:center;font-size:14px;margin:6px 0}
+  .mk .track{position:relative;height:10px;background:var(--line);border-radius:99px}
+  .mk .fill{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:var(--accent)}
+  .mk .fill.low{background:var(--sun)}
+  .mk .pass{position:absolute;left:50%;top:-4px;bottom:-4px;width:2px;background:var(--ink);opacity:.5}
+  details.how summary{cursor:pointer;font-weight:600}
+  @media (max-width:700px){ body.c table.rt tr{display:block;border-bottom:1px solid var(--line);padding:8px 0} body.c table.rt td{display:block;border:0;padding:2px 0} body.c table.rt td:last-child{font-style:italic;color:var(--muted)} }
   @media (max-width:700px){ .tiles{grid-template-columns:1fr 1fr} .cols{grid-template-columns:1fr} }
 </style>
 </head>
@@ -111,6 +147,9 @@ const app = document.getElementById("app"), hdr = document.getElementById("hdr")
 const TEST = new URLSearchParams(location.search).has("test");
 const LEARNER = TEST ? "TEST Ben" : "Kalina Stoyanova";
 const FIRST = TEST ? "Ben (test mode)" : "Kalina";
+const NEW_LOOK = TEST;              // flip to true when Ben approves the Daylight look
+const EXAM_DATE = "2027-02-01";     // approximate: early February 2027
+if (NEW_LOOK){ document.documentElement.classList.add("c"); document.body.classList.add("c"); }
 const KEY = TEST ? "enaire_practice_test" : "enaire_practice_v1";
 function load(){ try { return JSON.parse(localStorage.getItem(KEY)) || null; } catch(e){ return null; } }
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} }
@@ -139,8 +178,59 @@ function todayISO(){ const d = new Date(); return d.getFullYear() + "-" + String
 const isOpen = s => TEST || !s.opens || todayISO() >= s.opens;
 function fmt(sec){ sec = Math.max(0, Math.round(sec)); return Math.floor(sec/60) + ":" + String(sec%60).padStart(2,"0"); }
 
+
+// ---------- home (Daylight) ----------
+function homeNew(){
+  stopTimer(); R = null; hdr.className = "pill"; hdr.textContent = TEST ? "Test mode" : "Kalina's practice";
+  const reviewN = Object.keys(S.review).length;
+  const all = WEEKS.flatMap(w => (w.sets||[]).map(s => ({...s, week:w.week})));
+  const next = all.find(s => isOpen(s) && !S.done[s.id]);
+  const upcoming = all.find(s => !isOpen(s));
+  const days = Math.ceil((new Date(EXAM_DATE + "T09:00:00") - new Date()) / 86400000);
+  const weeks = Math.max(0, Math.round(days / 7));
+  const wk = WEEKS.find(w => !w.locked && w.sets.some(s => s.id === (next || upcoming || {}).id)) || WEEKS.find(w => !w.locked);
+  const mocks = all.filter(s => s.mock && S.done[s.id]);
+  const todayCard = next ? `
+      <div class="today"><small>${S.done[next.id] ? "" : (next.mock ? "Mock exam" : "Next up")} · ${esc(next.day)}</small>
+        <div class="tt">${esc(next.title)}</div>
+        <div class="row" style="justify-content:space-between"><span class="muted">${next.minutes} minutes</span><button class="btn" data-set="${next.id}">Start</button></div></div>`
+    : `<div class="today"><small>All caught up</small><div class="tt">Nice work</div>
+        <p class="muted" style="margin:0">${upcoming ? esc(upcoming.title) + " opens on " + esc(upcoming.day) + "." : "The next week opens soon."}</p></div>`;
+  app.innerHTML = `
+    <h1>Hi ${esc(FIRST)}</h1>
+    <p class="muted" style="margin:0">${days > 0 ? (weeks >= 2 ? "About " + weeks + " weeks" : days + " days") + " to exam day" : "Exam time. You're ready."}</p>
+    ${todayCard}
+    ${wk ? `<div class="segs">${wk.sets.map(s => `<span class="${S.done[s.id] ? "d" : isOpen(s) ? "n" : ""}"></span>`).join("")}</div>
+      <div class="seglbl"><span>${esc(wk.title)}</span><span>${wk.sets.filter(s => S.done[s.id]).length} of ${wk.sets.length} done</span></div>` : ""}
+    ${reviewN ? `<p class="muted">${reviewN} question${reviewN>1?"s":""} from earlier will come back in your next set.</p>` : ""}
+    ${mocks.length ? `<h3>Your mock scores</h3><div class="mocks">${mocks.map(m => { const sc = S.done[m.id].score; return `
+      <div class="mk"><span>Week ${m.week}</span><div class="track"><div class="fill ${sc < 10 ? "low" : ""}" style="width:${Math.max(0, Math.min(100, sc*5))}%"></div><div class="pass" title="Pass mark: 10"></div></div><strong>${sc}</strong></div>`; }).join("")}
+      <p class="muted" style="font-size:13px">The line marks the pass mark, 10 out of 20.</p></div>` : ""}
+    <h3>Your weeks</h3>
+    ${WEEKS.map(w => w.locked ? `
+      <div class="week locked"><div class="top"><strong>${esc(w.title)}: ${esc(w.focus)}</strong><span class="muted">${esc(w.dates)} · coming soon</span></div></div>` : `
+      <div class="week"><div class="top"><strong>${esc(w.title)}: ${esc(w.focus)}</strong><span class="muted">${esc(w.dates)}</span></div>
+        <div class="tiles">${w.sets.map(s => { const d = S.done[s.id]; return `
+          <button class="tile ${d?"done":""} ${isOpen(s)?"":"shut"}" data-set="${s.id}" ${isOpen(s)?"":"disabled"}><small>${esc(s.day)}</small><strong>${esc(s.title)}</strong>
+          <span class="st">${!isOpen(s) ? "Opens " + esc(s.day) : d ? (s.mock ? "Done · " + d.score + "/20" : "Done · " + d.first + "/" + d.total) : s.minutes + " min"}</span></button>`; }).join("")}
+        </div></div>`).join("")}
+    <details class="how"><summary>How it works</summary>
+      <ul>
+        <li>Each set takes about 10 minutes: a short rule card, then you write, then you choose, then a mixed round.</li>
+        <li>You see the answer and the reason straight after each question.</li>
+        <li>Anything you get wrong comes back later until you get it right twice.</li>
+        <li>A timer is optional in the sets. The Friday mock is like the real exam.</li>
+        <li>Use your phone or your laptop, but keep to the same one. Your progress is saved on that device.</li>
+      </ul></details>`;
+  app.querySelectorAll("[data-set]").forEach(b => b.onclick = () => {
+    const set = all.find(s => s.id === b.dataset.set);
+    set.mock ? mockIntro(set) : setIntro(set);
+  });
+}
+
 // ---------- home ----------
 function home(){
+  if (NEW_LOOK) return homeNew();
   stopTimer(); R = null; hdr.className = "pill"; hdr.textContent = TEST ? "Test mode" : "Kalina's practice";
   const reviewN = Object.keys(S.review).length;
   app.innerHTML = `
