@@ -33,7 +33,7 @@ window.WEEKS = [
         { id: "w1s1m5", area: "To + -ing", type: "mc", stem: "They agreed ___ the contract on Monday.", options: ["to sign", "signing", "sign", "signed"], reason: "Careful: \"agree to do\" takes the infinitive. Not every to is a preposition, so learn the common ones: look forward to, be used to, object to, committed to." }
       ]},
       { name: "Mix it", note: "Mixed exam-style questions.", items: [
-        { id: "w1s1x1", area: "Near-synonyms", type: "mc", stem: "He ___ at the small print, trying to read the date.", options: ["peered", "glanced", "glimpsed", "winked"], reason: "\"Peer\" means look closely because it's hard to see. \"Glance\" is quick; \"glimpse\" is by chance." },
+        { id: "w1s1x1", area: "Collocations", type: "mc", stem: "Could you ___ me a favour and check this email?", options: ["do", "make", "give", "take"], reason: "Do someone a favour. Spanish \"hacer un favor\" pushes you towards \"make\", but English uses \"do\"." },
         { id: "w1s1x2", area: "Non-defining relatives", type: "mc", stem: "The documents, ___ were signed yesterday, are on your desk.", options: ["which", "that", "what", "who"], reason: "After a comma, use \"which\" for things. \"That\" never comes after a comma." },
         { id: "w1s1x3", area: "Inversion", type: "mc", stem: "Not until the plane landed ___ how tired she was.", options: ["did she realise", "she realised", "she did realise", "realised she"], reason: "\"Not until...\" at the start triggers inversion: auxiliary + subject." },
         { id: "w1s1x4", area: "-ed and -ing adjectives", type: "mc", stem: "The announcement left everyone ___.", options: ["shocked", "shocking", "shock", "shockingly"], reason: "-ed describes how people feel; -ing describes the thing that causes the feeling." },
@@ -124,7 +124,7 @@ window.WEEKS = [
     items: [
       { id: "w1f01", area: "To + -ing", type: "mc", stem: "The new controllers are not yet used to ___ under pressure.", options: ["working", "work", "worked", "be working"], reason: "Be used to + -ing." },
       { id: "w1f02", area: "To + -ing", type: "mc", stem: "We look forward to ___ from you.", options: ["hearing", "hear", "heard", "have heard"], reason: "Look forward to + -ing." },
-      { id: "w1f03", area: "Modal perfects", type: "mc", stem: "The plane ___ landed; the passengers aren't out yet.", options: ["can't have", "mustn't have", "needn't have", "shouldn't"], reason: "Sure it didn't happen: can't have." },
+      { id: "w1f03", area: "Modal perfects", type: "mc", stem: "The plane ___ landed; it's still circling over the airport.", options: ["can't have", "mustn't have", "needn't have", "shouldn't"], reason: "Sure it didn't happen: can't have." },
       { id: "w1f04", area: "Modal perfects", type: "mc", stem: "You ___ printed the tickets; they're on your phone.", options: ["needn't have", "mustn't have", "can't have", "wouldn't have"], reason: "You did it, but it wasn't necessary: needn't have." },
       { id: "w1f05", area: "Near-synonyms", type: "mc", stem: "She ___ at the screen until her eyes hurt.", options: ["stared", "glanced", "glimpsed", "peeped"], reason: "A long, fixed look: stare." },
       { id: "w1f06", area: "Near-synonyms", type: "mc", stem: "He ___ into the sofa, exhausted.", options: ["slumped", "strode", "dashed", "perched"], reason: "Sat down heavily because tired: slump." },

@@ -105,10 +105,15 @@ const MOCK_SECONDS = 15 * 60;
 const app = document.getElementById("app"), hdr = document.getElementById("hdr");
 
 // ---------- storage ----------
-const KEY = "enaire_practice_v1";
+// One learner. Ben tests with ?test on the link: results go in as "TEST Ben" and use separate storage.
+const TEST = new URLSearchParams(location.search).has("test");
+const LEARNER = TEST ? "TEST Ben" : "Kalina Stoyanova";
+const FIRST = TEST ? "Ben (test mode)" : "Kalina";
+const KEY = TEST ? "enaire_practice_test" : "enaire_practice_v1";
 function load(){ try { return JSON.parse(localStorage.getItem(KEY)) || null; } catch(e){ return null; } }
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} }
-let S = load() || { name:"", done:{}, review:{} };   // review: { itemId: { rightCount } }
+let S = load() || { done:{}, review:{} };   // review: { itemId: { rightCount } }
+S.name = LEARNER;   // ignore any name typed in an earlier version
 let R = null;            // current run
 let tick = null;
 
@@ -116,11 +121,11 @@ let tick = null;
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const stemHtml = s => esc(s).replace("___", '<span class="gap"></span>');
 function seeded(str){ let h = 2166136261; for (const c of str){ h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return () => { h ^= h << 13; h ^= h >>> 17; h ^= h << 5; return ((h >>> 0) % 10000) / 10000; }; }
-function shuffled(item){ const r = seeded(item.id); const o = item.options.slice(); for (let i = o.length-1; i > 0; i--){ const j = Math.floor(r()*(i+1)); [o[i],o[j]] = [o[j],o[i]]; } return o; }
+function shuffled(item, salt){ const r = seeded(item.id + "|" + (salt || "")); const o = item.options.slice(); for (let i = o.length-1; i > 0; i--){ const j = Math.floor(r()*(i+1)); [o[i],o[j]] = [o[j],o[i]]; } return o; }
 function norm(s){
   return " " + String(s).toLowerCase().replace(/[‘’´`]/g,"'").replace(/[.,!?;:"]/g," ")
     .replace(/\bcannot\b/g,"can't").replace(/\bcan not\b/g,"can't").replace(/\bneed not\b/g,"needn't")
-    .replace(/\bdid not\b/g,"didn't").replace(/\bcould not\b/g,"couldn't").replace(/\bi am\b/g,"i'm")
+    .replace(/'ve\b/g," have").replace(/\bdid not\b/g,"didn't").replace(/\bcould not\b/g,"couldn't").replace(/\bi am\b/g,"i'm")
     .replace(/\s+/g," ").trim() + " ";
 }
 function typedOk(item, ans){ const a = norm(ans); return item.accept.some(x => a.includes(" " + norm(x).trim() + " ")); }
@@ -131,19 +136,19 @@ function fmt(sec){ sec = Math.max(0, Math.round(sec)); return Math.floor(sec/60)
 
 // ---------- home ----------
 function home(){
-  stopTimer(); R = null; hdr.className = "pill"; hdr.textContent = "Kalina's practice";
+  stopTimer(); R = null; hdr.className = "pill"; hdr.textContent = TEST ? "Test mode" : "Kalina's practice";
   const reviewN = Object.keys(S.review).length;
   app.innerHTML = `
-    <h1>${S.name ? "Hi " + esc(S.name.split(" ")[0]) + "!" : "Welcome!"}</h1>
+    <h1>Hi ${esc(FIRST)}!</h1>
     <p>This is your practice for the ENAIRE English test. It's built from your diagnostic, so it starts with the points that will win you the most marks.</p>
-    ${S.name ? "" : `<p><strong>Your name</strong></p><input id="nm" type="text" placeholder="First name and surname"><p id="msg" class="err" style="margin-top:8px"></p>`}
     <div class="how"><strong>How it works</strong>
       <ul>
         <li>Each set takes about 10 minutes: a short rule card, then you write, then you choose, then a mixed round.</li>
         <li>You see the answer and the reason straight after each question, so you learn as you go.</li>
         <li>Anything you get wrong comes back later until you get it right twice.</li>
         <li>A timer is optional in the sets. The Friday mock is like the real exam.</li>
-        <li>Use your laptop, and do the sets in order if you can.</li>
+        <li>Use your phone or your laptop, but keep to the same one. Your progress is saved on that device.</li>
+        <li>Do the sets in order if you can.</li>
       </ul>
     </div>
     ${reviewN ? `<p class="muted">Your review list: <strong>${reviewN}</strong> question${reviewN>1?"s":""} will come back in your next set.</p>` : ""}
@@ -155,8 +160,6 @@ function home(){
           <span class="st">${d ? (s.mock ? "Done · " + d.score + "/20" : "Done · " + d.first + "/" + d.total) : s.minutes + " min"}</span></button>`; }).join("")}
         </div></div>`).join("")}`;
   app.querySelectorAll(".tile").forEach(b => b.onclick = () => {
-    const nm = document.getElementById("nm");
-    if (nm){ const n = nm.value.trim(); if (n.length < 2){ document.getElementById("msg").textContent = "Please type your name first."; nm.focus(); return; } S.name = n; save(); }
     const set = WEEKS.flatMap(w => (w.sets||[]).map(s => ({...s, week:w.week}))).find(s => s.id === b.dataset.set);
     set.mock ? mockIntro(set) : setIntro(set);
   });
@@ -209,7 +212,7 @@ function showQ(){
   if (!q){ finishSet(); return; }
   const it = q.item, isRetry = R.pos >= R.queue.length;
   q.shownAt = Date.now();
-  const opts = it.type === "mc" ? shuffled(it) : null;
+  const opts = it.type === "mc" ? shuffled(it, R.startedAt + (isRetry ? "r" : "")) : null;
   app.innerHTML = `
     <div class="meta"><span>${isRetry ? "One more go" : esc(q.section)}</span><span>${Math.min(R.pos+1, totalSteps())} of ${totalSteps()}</span></div>
     <div class="bar"><span style="width:${(R.pos/totalSteps())*100}%"></span></div>
@@ -218,7 +221,7 @@ function showQ(){
     ${it.type === "typed" && R.set.bank && it.id.startsWith(R.set.id) ? `<div class="bank">${R.set.bank.map(w => `<span>${esc(w)}</span>`).join("")}</div>` : ""}
     <div class="stem">${stemHtml(it.stem)}</div>
     ${it.type === "mc" ? `<div class="opts">${opts.map((o,k) => `<button class="opt" data-o="${esc(o)}"><span class="k">${k+1}</span>${esc(o)}</button>`).join("")}</div>`
-      : `<input id="ans" type="text" autocomplete="off" spellcheck="false" placeholder="${esc(it.placeholder || "Type your answer")}"><div class="row" style="justify-content:flex-end"><button class="btn" id="chk">Check</button></div>`}
+      : `<input id="ans" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="${esc(it.placeholder || "Type your answer")}"><div class="row" style="justify-content:flex-end"><button class="btn" id="chk">Check</button></div>`}
     <div id="fb"></div>
     <div class="row"><button class="btn ghost" id="rule">See the rule card</button><button class="btn" id="next" style="display:none">${R.pos+1 >= totalSteps() ? "Finish" : "Next"}</button></div>`;
   if (it.type === "mc") app.querySelectorAll(".opt").forEach(b => b.onclick = () => answer(b.dataset.o));
@@ -283,7 +286,7 @@ function finishSet(){
   const msg = pct >= 0.85 ? "Excellent work. This is exam-ready." : pct >= 0.65 ? "Good work. A few points to tidy up, and you're there." : "Good start. These are exactly the points worth practising, and they'll come back so you can lock them in.";
   app.innerHTML = `
     <span class="tag">Set complete</span>
-    <h1>Nice work, ${esc(S.name.split(" ")[0])}!</h1>
+    <h1>Nice work, ${esc(FIRST)}!</h1>
     <p>${msg}</p>
     <div class="score">${first} / ${total}</div><p class="muted">correct first time</p>
     <table class="sumtable">${Object.entries(secs).map(([k,v]) => `<tr><td>${esc(k)}</td><td>${v.ok} / ${v.n}</td></tr>`).join("")}</table>
@@ -332,7 +335,7 @@ function showM(){
   const items = R.set.items, i = R.idx, it = items[i], a = R.ans[it.id] || {};
   R.shownAt = Date.now();
   const answered = items.filter(x => R.ans[x.id] && R.ans[x.id].choice).length;
-  const opts = shuffled(it);
+  const opts = shuffled(it, R.startedAt);
   app.innerHTML = `
     <div class="meta"><span>Question ${i+1} of ${items.length}</span><span>${answered} answered, ${items.length-answered} blank</span></div>
     <div class="bar"><span style="width:${answered/items.length*100}%"></span></div>
@@ -383,7 +386,7 @@ function finishMock(timeUp){
   const wrong = logs.filter(l => !l.ok);
   app.innerHTML = `
     <span class="tag">Mock complete${timeUp ? " · time ran out" : ""}</span>
-    <h1>Well done, ${esc(S.name.split(" ")[0])}!</h1>
+    <h1>Well done, ${esc(FIRST)}!</h1>
     <div class="score">${score} / 20</div>
     <p>${score >= 10 ? "That's a pass on exam scoring (10 needed)." : "Not a pass on exam scoring yet (10 needed), and that's exactly what practice is for."} ${c} correct, ${w} wrong, ${b} blank.</p>
     <table class="sumtable">
@@ -406,11 +409,11 @@ function finishMock(timeUp){
 async function send(payload){
   const st = document.getElementById("st");
   const body = JSON.stringify(payload);
-  let ok = false;
+  let ok = false, blind = false;
   try { const r = await fetch(ENDPOINT, { method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body }); const j = await r.json().catch(() => ({ok:r.ok})); ok = r.ok && j.ok !== false; }
-  catch(e){ try { await fetch(ENDPOINT, { method:"POST", mode:"no-cors", headers:{"Content-Type":"text/plain;charset=utf-8"}, body }); ok = true; } catch(e2){} }
+  catch(e){ try { await fetch(ENDPOINT, { method:"POST", mode:"no-cors", headers:{"Content-Type":"text/plain;charset=utf-8"}, body }); ok = true; blind = true; } catch(e2){} }
   if (!st) return;
-  if (ok) st.textContent = "Your results have been sent to Ben.";
+  if (ok) st.textContent = blind ? "Your results are on their way to Ben. If he doesn't get them, he'll let you know." : "Your results have been sent to Ben.";
   else { st.innerHTML = `<span class="err">Couldn't send your results.</span> <button class="btn ghost" id="rs">Try again</button><br><span class="muted">If it keeps failing, copy this and send it to Ben on WhatsApp:</span><textarea readonly>${esc(body)}</textarea>`;
     document.getElementById("rs").onclick = () => send(payload); }
 }
