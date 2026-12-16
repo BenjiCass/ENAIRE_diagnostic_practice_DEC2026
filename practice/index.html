@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>ENAIRE English Practice</title>
+<meta name="theme-color" content="#0E9F6E">
 <style>
   :root{
     --bg:#f6f7fb; --card:#fff; --ink:#1d2433; --muted:#5d6678; --line:#e3e6ee;
@@ -133,6 +134,7 @@
     <div class="brand">ENAIRE English Practice<small>Prepared by Ben Cassidy</small></div>
     <div id="hdr" class="pill"></div>
   </header>
+  <p id="outbox" class="muted" style="display:none;margin:0 0 12px"></p>
   <main id="app" class="card"></main>
 </div>
 <script src="weeks.js"></script>
@@ -500,18 +502,57 @@ function finishMock(timeUp){
     startedAt:R.startedAt, finishedAt:new Date().toISOString() });
 }
 
-// ---------- send ----------
+// ---------- send (with offline outbox) ----------
+// Every result goes into an outbox first and leaves it only once it has been sent.
+// If she is offline, or closes the page before it sends, it goes automatically next time the page is open with internet.
+const OUTBOX = TEST ? "enaire_outbox_test" : "enaire_outbox_v1";
+function readOutbox(){ try { return JSON.parse(localStorage.getItem(OUTBOX)) || []; } catch(e){ return []; } }
+function writeOutbox(q){ try { localStorage.setItem(OUTBOX, JSON.stringify(q)); } catch(e){} updateOutbox(); }
+function updateOutbox(){
+  const el = document.getElementById("outbox"); if (!el) return;
+  const n = readOutbox().length;
+  if (!n){ el.style.display = "none"; return; }
+  el.style.display = "block";
+  el.textContent = (n === 1 ? "1 result is" : n + " results are") + " saved on this device and will go to Ben automatically when you're online.";
+}
+async function post(body){
+  try { const r = await fetch(ENDPOINT, { method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body }); const j = await r.json().catch(() => ({ok:r.ok})); if (r.ok && j.ok !== false) return "ok"; }
+  catch(e){ try { await fetch(ENDPOINT, { method:"POST", mode:"no-cors", headers:{"Content-Type":"text/plain;charset=utf-8"}, body }); return "blind"; } catch(e2){} }
+  return "";
+}
+let flushing = false; const inFlight = new Set();
+async function flushOutbox(){
+  if (flushing || !navigator.onLine) return;
+  flushing = true;
+  try {
+    for (const entry of readOutbox()){
+      if (inFlight.has(entry.id)) continue;
+      if (await post(entry.body)) writeOutbox(readOutbox().filter(x => x.id !== entry.id));
+      else break;
+    }
+  } finally { flushing = false; }
+}
 async function send(payload){
   const st = document.getElementById("st");
   const body = JSON.stringify(payload);
-  let ok = false, blind = false;
-  try { const r = await fetch(ENDPOINT, { method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body }); const j = await r.json().catch(() => ({ok:r.ok})); ok = r.ok && j.ok !== false; }
-  catch(e){ try { await fetch(ENDPOINT, { method:"POST", mode:"no-cors", headers:{"Content-Type":"text/plain;charset=utf-8"}, body }); ok = true; blind = true; } catch(e2){} }
+  const id = Date.now() + "-" + Math.random().toString(36).slice(2, 8);
+  writeOutbox(readOutbox().concat([{ id, body }]));
+  inFlight.add(id);
+  const res = navigator.onLine ? await post(body) : "";
+  inFlight.delete(id);
+  if (res) writeOutbox(readOutbox().filter(x => x.id !== id));
   if (!st) return;
-  if (ok) st.textContent = blind ? "Your results are on their way to Ben. If he doesn't get them, he'll let you know." : "Your results have been sent to Ben.";
-  else { st.innerHTML = `<span class="err">Couldn't send your results.</span> <button class="btn ghost" id="rs">Try again</button><br><span class="muted">If it keeps failing, copy this and send it to Ben on WhatsApp:</span><textarea readonly>${esc(body)}</textarea>`;
-    document.getElementById("rs").onclick = () => send(payload); }
+  if (res) st.textContent = res === "blind" ? "Your results are on their way to Ben. If he doesn't get them, he'll let you know." : "Your results have been sent to Ben.";
+  else st.textContent = "No internet right now. Your results are saved on this device and will go to Ben automatically next time you open this page online.";
 }
+window.addEventListener("online", flushOutbox);
+updateOutbox();
+flushOutbox();
+
+// ---------- offline app ----------
+// Her link can be installed on the home screen and opens without internet. Test mode is not installable, so Ben's phone never gets her copy.
+if (!TEST){ const l = document.createElement("link"); l.rel = "manifest"; l.href = "manifest.webmanifest"; document.head.appendChild(l); }
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
 
 // ---------- keyboard ----------
 document.addEventListener("keydown", e => {
