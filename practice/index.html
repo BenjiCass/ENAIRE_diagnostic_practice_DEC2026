@@ -166,7 +166,7 @@ const stemHtml = s => esc(s).replace("___", '<span class="gap"></span>');
 function seeded(str){ let h = 2166136261; for (const c of str){ h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return () => { h ^= h << 13; h ^= h >>> 17; h ^= h << 5; return ((h >>> 0) % 10000) / 10000; }; }
 function shuffled(item, salt){ const r = seeded(item.id + "|" + (salt || "")); const o = item.options.slice(); for (let i = o.length-1; i > 0; i--){ const j = Math.floor(r()*(i+1)); [o[i],o[j]] = [o[j],o[i]]; } return o; }
 function norm(s){
-  return " " + String(s).toLowerCase().replace(/[‘’´`]/g,"'").replace(/[.,!?;:"]/g," ")
+  return " " + String(s).toLowerCase().replace(/[‘’´`]/g,"'").replace(/(\w)"(\w)/g,"$1'$2").replace(/[.,!?;:"]/g," ")
     .replace(/\bcannot\b/g,"can't").replace(/\bcan not\b/g,"can't").replace(/\bneed not\b/g,"needn't")
     .replace(/'ve\b/g," have").replace(/\bdid not\b/g,"didn't").replace(/\bcould not\b/g,"couldn't").replace(/\bi am\b/g,"i'm")
     .replace(/\s+/g," ").trim() + " ";
@@ -179,6 +179,23 @@ function stopTimer(){ if (tick){ clearInterval(tick); tick = null; } }
 function todayISO(){ const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0"); }
 const isOpen = s => TEST || !s.opens || todayISO() >= s.opens;
 function fmt(sec){ sec = Math.max(0, Math.round(sec)); return Math.floor(sec/60) + ":" + String(sec%60).padStart(2,"0"); }
+// "Add to my calendar": opens Google Calendar with the event filled in. She can change the time before saving.
+// Default: 20:00 on the day the set opens; if that's today and it's already past 19:45, tomorrow at 20:00.
+function calUrl(set){
+  const p = n => String(n).padStart(2,"0");
+  const now = new Date();
+  let d = set.opens && set.opens > todayISO() ? new Date(set.opens + "T20:00:00") : new Date(now.getFullYear(), now.getMonth(), now.getDate(), 20, 0);
+  if (d - now < 15*60000) d = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1, 20, 0);
+  const end = new Date(d.getTime() + (set.minutes || 10) * 60000);
+  const f = x => x.getFullYear() + p(x.getMonth()+1) + p(x.getDate()) + "T" + p(x.getHours()) + p(x.getMinutes()) + "00";
+  let tz = ""; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch(e){}
+  const link = location.origin + location.pathname + (TEST ? "?test=1" : "");
+  const q = new URLSearchParams({ action: "TEMPLATE", text: "English practice: " + set.title + " (" + (set.minutes || 10) + " min)",
+    dates: f(d) + "/" + f(end), details: "Your ENAIRE English practice. Tap the link to start:\n" + link + "\n\nAny questions, ask Ben!" });
+  if (tz) q.set("ctz", tz);
+  return "https://calendar.google.com/calendar/render?" + q.toString();
+}
+const calRow = set => `<div class="row" style="justify-content:flex-start;margin-top:12px"><span class="muted">Not a good time?</span><a class="btn ghost" href="${esc(calUrl(set))}" target="_blank" rel="noopener" style="text-decoration:none">Add to my calendar</a></div>`;
 
 
 // ---------- home (Daylight) ----------
@@ -275,7 +292,8 @@ function setIntro(set){
       <label class="on"><input type="radio" name="t" value="off" checked>No timer<br><span class="muted">Take your time and focus on getting it right.</span></label>
       <label><input type="radio" name="t" value="pace">Exam pace<br><span class="muted">${PACE_SECONDS} seconds per question, like the real test. Nothing is lost if time runs out.</span></label>
     </div>
-    <div class="row"><button class="btn ghost" id="back">Back</button><button class="btn" id="go">Start</button></div>`;
+    <div class="row"><button class="btn ghost" id="back">Back</button><button class="btn" id="go">Start</button></div>
+    ${calRow(set)}`;
   app.querySelectorAll("#tm input").forEach(r => r.onchange = () => app.querySelectorAll("#tm label").forEach(l => l.classList.toggle("on", l.querySelector("input").checked)));
   document.getElementById("back").onclick = home;
   document.getElementById("go").onclick = () => {
@@ -416,7 +434,8 @@ function mockIntro(set){
       <label class="on"><input type="radio" name="t" value="timed" checked>15 minutes (recommended)<br><span class="muted">Submits itself when time runs out, like the real test.</span></label>
       <label><input type="radio" name="t" value="off">No timer<br><span class="muted">Fine for a first try. Ben will see it was untimed.</span></label>
     </div>
-    <div class="row"><button class="btn ghost" id="back">Back</button><button class="btn" id="go">Start the mock</button></div>`;
+    <div class="row"><button class="btn ghost" id="back">Back</button><button class="btn" id="go">Start the mock</button></div>
+    ${calRow(set)}`;
   app.querySelectorAll("#tm input").forEach(r => r.onchange = () => app.querySelectorAll("#tm label").forEach(l => l.classList.toggle("on", l.querySelector("input").checked)));
   document.getElementById("back").onclick = home;
   document.getElementById("go").onclick = () => {

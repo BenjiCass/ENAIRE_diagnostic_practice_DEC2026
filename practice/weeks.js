@@ -147,7 +147,156 @@ window.WEEKS = [
   }
   ]
 },
-{ week: 2, title: "Week 2", dates: "21 to 24 December", focus: "Mixed conditionals, unreal past", locked: true },
+{
+  week: 2,
+  title: "Week 2",
+  dates: "21 to 24 December",
+  focus: "Mixed conditionals, unreal past, conditionals without if",
+  sets: [
+  {
+    id: "w2s1", opens: "2026-12-21", day: "Monday", title: "Mixed conditionals", minutes: 10,
+    goal: "By the end, you can match the time of the result to the time word in the sentence, even when the condition is in a different time.",
+    rule: `
+      <p><strong>The idea:</strong> the condition and the result can be in different times. Find the time of each half separately.</p>
+      <table class="rt">
+        <tr><td><strong>Past condition, present result</strong></td><td>If + had done, would + verb</td><td>If I had taken that job, I <strong>would be</strong> in London now.</td></tr>
+        <tr><td><strong>Present condition, past result</strong></td><td>If + past simple, would have done</td><td>If I weren't afraid of flying, I <strong>would have gone</strong> to Lisbon with you.</td></tr>
+      </table>
+      <p><strong>Quick test:</strong> look for the time word in the result. <em>now, today, still, at the moment</em> mean would + verb. <em>yesterday, last year, then</em> mean would have + past participle.</p>
+      <p><strong>Your trap:</strong> you write "would have been" for a result that is true now. A past condition doesn't make the result past.</p>
+      <p class="es"><strong>Spanish helps here:</strong> "Si hubiera aceptado el trabajo, ahora <em>estaría</em> en Londres." Estaría is would be, not would have been. Trust the Spanish.</p>`,
+    sections: [
+      { name: "Write it", note: "Type the verb in the correct form.", items: [
+        { id: "w2s1t1", area: "Mixed conditionals", type: "typed", stem: "If I had saved more last year, I ___ (be) on holiday now.", accept: ["would be", "I'd be"], reason: "Past condition, but the result is now: would + verb." },
+        { id: "w2s1t2", area: "Mixed conditionals", type: "typed", stem: "If she weren't so busy, she ___ (come) to the party last night.", accept: ["would have come", "she'd have come"], reason: "She is busy in general (present), and the result was last night (past): would have + past participle." },
+        { id: "w2s1t3", area: "Mixed conditionals", type: "typed", stem: "If they had booked earlier, they ___ (not / sit) at the back of the plane right now.", accept: ["wouldn't be sitting", "would not be sitting"], reason: "\"Right now\" means a present result in progress: wouldn't be + -ing." },
+        { id: "w2s1t4", area: "Mixed conditionals", type: "typed", stem: "If I ___ (speak) better French, I would have applied for the Paris job.", accept: ["spoke", "could speak"], reason: "My French is weak in general, so the condition is present: if + past simple." },
+        { id: "w2s1t5", area: "Mixed conditionals", type: "typed", stem: "Rewrite, keeping the meaning: \"I didn't learn to drive, so I can't rent a car now.\"", placeholder: "If I had learnt to drive, I ...", accept: ["could rent a car", "would be able to rent a car", "could rent one", "would be able to rent one"], reason: "Past condition, present result: could or would be able to + verb." }
+      ]},
+      { name: "Choose it", note: "Choose the best option.", items: [
+        { id: "w2s1m1", area: "Mixed conditionals", type: "mc", stem: "If he had checked the forecast, he ___ stuck at the airport now.", options: ["wouldn't be", "wouldn't have been", "won't be", "hadn't been"], reason: "\"Now\" makes the result present: wouldn't + verb." },
+        { id: "w2s1m2", area: "Mixed conditionals", type: "mc", stem: "She's a vegetarian. If she ___, she would have tried the jamón at dinner last night.", options: ["weren't", "wouldn't be", "won't be", "isn't"], reason: "Being vegetarian is a present fact, so the condition is past simple: if she weren't." },
+        { id: "w2s1m3", area: "Mixed conditionals", type: "mc", stem: "If he hadn't moved to Spain in 2015, he ___ Spanish so well today.", options: ["wouldn't speak", "wouldn't have spoken", "won't speak", "didn't speak"], reason: "\"Today\" makes the result present: wouldn't + verb." },
+        { id: "w2s1m4", area: "Mixed conditionals", type: "mc", stem: "If the airline were more reliable, we ___ it for last week's trip.", options: ["would have used", "would use", "will use", "had used"], reason: "The airline is unreliable in general (present), and the trip was last week (past): would have + past participle." },
+        { id: "w2s1m5", area: "Mixed conditionals", type: "mc", stem: "I didn't study for the exam. If I had, I ___ a better job now.", options: ["would have", "would have had", "will have", "had had"], reason: "\"Now\" makes the result present. Here \"have\" is the main verb (possess): would + have." }
+      ]},
+      { name: "Mix it", note: "Mixed exam-style questions.", items: [
+        { id: "w2s1x1", area: "To + -ing", type: "mc", stem: "Many British drivers find it hard to get used to ___ on the right.", options: ["driving", "drive", "drove", "have driven"], reason: "Get used to + -ing. To is a preposition here." },
+        { id: "w2s1x2", area: "Collocations", type: "mc", stem: "I'll ___ my best, but I can't promise anything.", options: ["do", "make", "take", "put"], reason: "Do your best. Like \"do someone a favour\", English uses do where Spanish uses hacer." },
+        { id: "w2s1x3", area: "Modal perfects", type: "mc", stem: "Your keys ___ fallen out of your bag; it's been zipped all day.", options: ["can't have", "mustn't have", "needn't have", "shouldn't have"], reason: "Sure it didn't happen: can't have. Not mustn't have." },
+        { id: "w2s1x4", area: "Passives", type: "mc", stem: "She had her bag ___ at the airport.", options: ["stolen", "steal", "stealing", "to steal"], reason: "Have + object + past participle for something that happens to you." },
+        { id: "w2s1x5", area: "-ed and -ing adjectives", type: "mc", stem: "It was an ___ day; I didn't sit down once.", options: ["exhausting", "exhausted", "exhaust", "exhaustion"], reason: "The day causes the feeling, so -ing. You feel exhausted." }
+      ]}
+    ]
+  },
+  {
+    id: "w2s2", opens: "2026-12-22", day: "Tuesday", title: "Unreal past", minutes: 10,
+    goal: "By the end, you can use a past form for things that aren't real now, and say what you wish, prefer or think is overdue.",
+    rule: `
+      <p><strong>The idea:</strong> after these phrases, a past form means "not real", not "in the past". Go one step back in time.</p>
+      <table class="rt">
+        <tr><td><strong>wish / if only + past simple</strong></td><td>A wish about now</td><td>I wish I <strong>lived</strong> closer to the airport.</td></tr>
+        <tr><td><strong>wish / if only + past perfect</strong></td><td>A regret about the past</td><td>If only I <strong>had revised</strong> more.</td></tr>
+        <tr><td><strong>wish + someone + would</strong></td><td>Annoyance at someone else's behaviour</td><td>I wish you <strong>would stop</strong> interrupting.</td></tr>
+        <tr><td><strong>would rather + someone + past</strong></td><td>What you want another person to do</td><td>I'd rather you <strong>didn't tell</strong> anyone.</td></tr>
+        <tr><td><strong>would rather + verb</strong></td><td>What you want to do yourself</td><td>I'd rather <strong>stay</strong> in tonight.</td></tr>
+        <tr><td><strong>it's (high / about) time + past</strong></td><td>It should happen now; it's late</td><td>It's time we <strong>left</strong>.</td></tr>
+        <tr><td><strong>as if / as though + past</strong></td><td>It looks that way, but it isn't true</td><td>He talks as if he <strong>owned</strong> the place.</td></tr>
+      </table>
+      <p><strong>Formal touch:</strong> use <em>were</em> for every person: "I wish I were taller", "as if it were easy".</p>
+      <p class="es"><strong>Spanish trap:</strong> Spanish often uses the present subjunctive: "Ya es hora de que nos <em>vayamos</em>", "Prefiero que no se lo <em>digas</em>". English needs the past: "It's time we <em>went</em>", "I'd rather you <em>didn't tell</em> her".</p>`,
+    sections: [
+      { name: "Write it", note: "Type the verb in the correct form.", items: [
+        { id: "w2s2t1", area: "Unreal past", type: "typed", stem: "I wish I ___ (live) closer to work. The commute takes forever.", accept: ["lived", "was living", "were living"], reason: "A wish about now: wish + past simple." },
+        { id: "w2s2t2", area: "Unreal past", type: "typed", stem: "If only I ___ (not / say) that yesterday. She's still upset.", accept: ["hadn't said", "had not said"], reason: "A regret about the past: if only + past perfect." },
+        { id: "w2s2t3", area: "Unreal past", type: "typed", stem: "It's high time you ___ (book) your flight. Prices are going up.", accept: ["booked"], reason: "It's high time + subject + past simple, even though the meaning is now." },
+        { id: "w2s2t4", area: "Unreal past", type: "typed", stem: "I'd rather you ___ (not / tell) anyone about this yet.", accept: ["didn't tell", "did not tell"], reason: "Would rather + another person + past simple." },
+        { id: "w2s2t5", area: "Unreal past", type: "typed", stem: "Rewrite with WISH, keeping the meaning: \"I'm sorry I didn't go to the meeting.\"", placeholder: "I wish ...", accept: ["had gone", "I'd gone"], reason: "A regret about the past: wish + past perfect. \"I wish I had gone to the meeting.\"" }
+      ]},
+      { name: "Choose it", note: "Choose the best option.", items: [
+        { id: "w2s2m1", area: "Unreal past", type: "mc", stem: "I'd rather ___ at home tonight; I'm exhausted.", options: ["stay", "stayed", "to stay", "staying"], reason: "Same person in both parts (I want, I stay): would rather + verb, no to." },
+        { id: "w2s2m2", area: "Unreal past", type: "mc", stem: "I wish my neighbours ___ that music off! It's 2 am.", options: ["would turn", "will turn", "are turning", "have turned"], reason: "Annoyance at someone else's behaviour: wish + someone + would." },
+        { id: "w2s2m3", area: "Unreal past", type: "mc", stem: "He acts as if he ___ the boss, but he only joined last month.", options: ["were", "is being", "will be", "has been"], reason: "It isn't true, so as if + past: were." },
+        { id: "w2s2m4", area: "Unreal past", type: "mc", stem: "It's about time the airport ___ more staff.", options: ["hired", "hires", "will hire", "has hired"], reason: "It's about time + subject + past simple." },
+        { id: "w2s2m5", area: "Unreal past", type: "mc", stem: "If only I ___ the 7:00 train! Now I'll be late.", options: ["had caught", "caught", "would catch", "have caught"], reason: "A regret about something that already didn't happen: if only + past perfect." }
+      ]},
+      { name: "Mix it", note: "Mixed exam-style questions.", items: [
+        { id: "w2s2x1", area: "Mixed conditionals", type: "mc", stem: "If you hadn't woken me up, I ___ still asleep.", options: ["would be", "would have been", "will be", "had been"], reason: "\"Still\" means now, so the result is present: would + verb." },
+        { id: "w2s2x2", area: "To + -ing", type: "mc", stem: "When it comes to ___ under pressure, she's the best on the team.", options: ["working", "work", "worked", "be worked"], reason: "\"When it comes to\" + -ing. To is a preposition." },
+        { id: "w2s2x3", area: "Collocations", type: "mc", stem: "Can you ___ sure the doors are locked?", options: ["make", "do", "get", "take"], reason: "Make sure. A fixed phrase." },
+        { id: "w2s2x4", area: "Near-synonyms", type: "mc", stem: "I ___ at the departures board and ran to gate 12.", options: ["glanced", "gazed", "stared", "scrutinised"], reason: "A quick look before running: glance. The others are long or careful." },
+        { id: "w2s2x5", area: "Non-defining relatives", type: "mc", stem: "She thanked the controllers, without ___ the landing would have been impossible.", options: ["whom", "who", "them", "which"], reason: "After a preposition, for people: whom. \"Them\" would make two sentences." }
+      ]}
+    ]
+  },
+  {
+    id: "w2s3", opens: "2026-12-23", day: "Wednesday", title: "Conditionals without if", minutes: 10,
+    goal: "By the end, you can recognise a conditional with no \"if\" and choose the right linking word for the condition.",
+    rule: `
+      <p><strong>The idea:</strong> the exam hides conditionals. Drop <em>if</em> and put the auxiliary first, or use another linking word.</p>
+      <table class="rt">
+        <tr><td><strong>Had I known...</strong></td><td>= If I had known</td><td>Had I known, I would have called.</td></tr>
+        <tr><td><strong>Were I... / Were it to...</strong></td><td>= If I were / If it happened</td><td>Were I in your position, I'd accept.</td></tr>
+        <tr><td><strong>Should you...</strong></td><td>= If you (formal, polite)</td><td>Should you need help, call reception.</td></tr>
+        <tr><td><strong>unless</strong></td><td>= if not</td><td>We'll miss it unless we leave now.</td></tr>
+        <tr><td><strong>provided / providing / as long as</strong></td><td>= only if</td><td>You can go, provided you're back by six.</td></tr>
+        <tr><td><strong>otherwise</strong></td><td>= if not (starts a new clause)</td><td>Hurry; otherwise we'll be late.</td></tr>
+        <tr><td><strong>but for + noun</strong></td><td>= if it weren't / hadn't been for</td><td>But for the fog, we'd have landed.</td></tr>
+      </table>
+      <p><strong>Careful:</strong> never "If had I known". The negative is "Had I not known", never "Hadn't I known".</p>
+      <p class="es"><strong>Spanish trap:</strong> "De haberlo sabido" is exactly "Had I known". But "a menos que llueva" is "unless it rains": present simple, no will, and no extra not.</p>`,
+    sections: [
+      { name: "Write it", note: "Type the missing words.", items: [
+        { id: "w2s3t1", area: "Conditionals", type: "typed", stem: "___ (I / know) about the strike, I would have taken the train.", accept: ["had I known"], reason: "Had + subject + past participle replaces \"If I had known\"." },
+        { id: "w2s3t2", area: "Conditionals", type: "typed", stem: "___ (you / need) any help, please call reception.", accept: ["should you need"], reason: "Should + subject + verb is a formal \"If you need\"." },
+        { id: "w2s3t3", area: "Conditionals", type: "typed", stem: "We'll miss the connection ___ the first flight leaves on time. (one word meaning \"if not\")", accept: ["unless"], reason: "Unless = if not." },
+        { id: "w2s3t4", area: "Conditionals", type: "typed", stem: "Rewrite, keeping the meaning: \"If it hadn't been for her advice, I would have failed.\"", placeholder: "But for ...", accept: ["but for her advice"], reason: "But for + noun = if it hadn't been for." },
+        { id: "w2s3t5", area: "Conditionals", type: "typed", stem: "Rewrite, keeping the meaning: \"If I were you, I'd accept the offer.\"", placeholder: "Were ...", accept: ["were i you"], reason: "Drop if and put were first: \"Were I you, I'd accept the offer.\"" }
+      ]},
+      { name: "Choose it", note: "Choose the best option.", items: [
+        { id: "w2s3m1", area: "Conditionals", type: "mc", stem: "___ the weather improve, flights will resume this afternoon.", options: ["Should", "Had", "Were", "Unless"], reason: "Should + subject + verb = if. \"Were\" would need \"to improve\"." },
+        { id: "w2s3m2", area: "Conditionals", type: "mc", stem: "You can borrow my car ___ you bring it back by Sunday.", options: ["provided", "unless", "otherwise", "in case"], reason: "Provided = only if. It sets the condition." },
+        { id: "w2s3m3", area: "Conditionals", type: "mc", stem: "___ not been for the fog, we would have landed on time.", options: ["Had it", "If it", "Were it", "Should it"], reason: "\"Had it not been for\" = If it hadn't been for." },
+        { id: "w2s3m4", area: "Conditionals", type: "mc", stem: "Leave now; ___, you'll miss the last metro.", options: ["otherwise", "unless", "provided", "as long as"], reason: "Otherwise starts a new clause and means \"if you don't\"." },
+        { id: "w2s3m5", area: "Conditionals", type: "mc", stem: "I won't sign the contract ___ they change clause 4.", options: ["unless", "provided", "otherwise", "as if"], reason: "I won't sign if they don't change it: unless." }
+      ]},
+      { name: "Mix it", note: "Mixed exam-style questions.", items: [
+        { id: "w2s3x1", area: "Unreal past", type: "mc", stem: "I'd rather you ___ the meeting to Monday.", options: ["moved", "move", "would move", "to move"], reason: "Would rather + another person + past simple." },
+        { id: "w2s3x2", area: "Mixed conditionals", type: "mc", stem: "If she were less shy, she ___ for the promotion last month.", options: ["would have applied", "would apply", "will apply", "had applied"], reason: "Shy in general (present), result last month (past): would have + past participle." },
+        { id: "w2s3x3", area: "Near-synonyms", type: "mc", stem: "He ___ into the office, head high, ready for the meeting.", options: ["strode", "staggered", "slumped", "fidgeted"], reason: "Long, confident steps: stride (past: strode)." },
+        { id: "w2s3x4", area: "Modal perfects", type: "mc", stem: "You ___ booked a hotel; you could have stayed with us.", options: ["needn't have", "can't have", "mustn't have", "must have"], reason: "You booked, but it wasn't necessary: needn't have." },
+        { id: "w2s3x5", area: "-ed and -ing adjectives", type: "mc", stem: "I was ___ to hear the flight had been delayed again.", options: ["annoyed", "annoying", "annoy", "annoyance"], reason: "-ed for how a person feels." }
+      ]}
+    ]
+  },
+  {
+    id: "w2mock", opens: "2026-12-24", day: "Thursday", title: "Week 2 mock", minutes: 15, mock: true,
+    goal: "Exam conditions: 20 questions, 15 minutes, a wrong answer costs 0.33 points.",
+    items: [
+      { id: "w2f01", area: "Mixed conditionals", type: "mc", stem: "If I hadn't lost my passport, I ___ in Lisbon right now.", options: ["would be", "would have been", "will be", "had been"], reason: "\"Right now\" makes the result present: would + verb." },
+      { id: "w2f02", area: "Mixed conditionals", type: "mc", stem: "If he weren't so stubborn, he ___ his mistake at yesterday's meeting.", options: ["would have admitted", "would admit", "will admit", "had admitted"], reason: "Stubborn in general (present), result yesterday (past): would have + past participle." },
+      { id: "w2f03", area: "Mixed conditionals", type: "mc", stem: "If they had repaired the radar last month, we ___ these delays now.", options: ["wouldn't have", "wouldn't have had", "won't have", "hadn't had"], reason: "\"Now\" makes the result present. \"Have\" is the main verb here: wouldn't + have." },
+      { id: "w2f04", area: "Unreal past", type: "mc", stem: "I'm not very patient. I wish I ___ more patient with difficult clients.", options: ["were", "would be", "am", "will be"], reason: "A wish about now: wish + past. Not \"would\" for yourself." },
+      { id: "w2f05", area: "Unreal past", type: "mc", stem: "It's time the government ___ something about rents.", options: ["did", "does", "will do", "has done"], reason: "It's time + subject + past simple." },
+      { id: "w2f06", area: "Unreal past", type: "mc", stem: "If only you ___ me earlier; I could have helped.", options: ["had told", "told", "would tell", "have told"], reason: "A regret about the past: if only + past perfect." },
+      { id: "w2f07", area: "Conditionals", type: "mc", stem: "___ I known the road was closed, I would have left earlier.", options: ["Had", "If", "Should", "Were"], reason: "Had + subject + past participle = If I had known." },
+      { id: "w2f08", area: "Conditionals", type: "mc", stem: "You can take Friday off ___ you finish the report first.", options: ["as long as", "unless", "otherwise", "in case"], reason: "As long as = only if." },
+      { id: "w2f09", area: "To + -ing", type: "mc", stem: "I'm really looking forward to ___ my results.", options: ["getting", "get", "got", "have got"], reason: "Look forward to + -ing." },
+      { id: "w2f10", area: "To + -ing", type: "mc", stem: "She's committed to ___ her English before February.", options: ["improving", "improve", "improved", "be improved"], reason: "Committed to + -ing." },
+      { id: "w2f11", area: "Modal perfects", type: "mc", stem: "She ___ been at the office yesterday; she was on a plane to Lisbon all day.", options: ["can't have", "mustn't have", "needn't have", "shouldn't"], reason: "Sure it didn't happen: can't have." },
+      { id: "w2f12", area: "Near-synonyms", type: "mc", stem: "She ___ at the tiny print at the bottom of the contract.", options: ["squinted", "glanced", "gazed", "strode"], reason: "Half-closed eyes to read tiny text: squint." },
+      { id: "w2f13", area: "Near-synonyms", type: "mc", stem: "He ___ out of the bar at 3 am, barely able to stand.", options: ["staggered", "strolled", "strode", "dashed"], reason: "Walking unsteadily, almost falling: stagger." },
+      { id: "w2f14", area: "Collocations", type: "mc", stem: "Whether we go today or tomorrow doesn't ___ any difference to me.", options: ["make", "do", "give", "take"], reason: "Make a difference. A fixed phrase." },
+      { id: "w2f15", area: "Collocations", type: "mc", stem: "The storm ___ serious damage to the terminal roof.", options: ["did", "made", "gave", "took"], reason: "Do damage. Spanish \"hacer daño\" suggests make, but English uses do." },
+      { id: "w2f16", area: "Inversion", type: "mc", stem: "Only after the investigation ___ the cause of the failure.", options: ["did they discover", "they discovered", "they did discover", "discovered they"], reason: "\"Only after...\" at the start triggers inversion: auxiliary + subject." },
+      { id: "w2f17", area: "Passives", type: "mc", stem: "We're having the kitchen ___ next week.", options: ["repainted", "repaint", "repainting", "to repaint"], reason: "Have + object + past participle when someone does a job for you." },
+      { id: "w2f18", area: "Linking words", type: "mc", stem: "___ he had little experience, he got the job.", options: ["Although", "Despite", "However", "In spite of"], reason: "Although + clause. Despite and in spite of need a noun or -ing." },
+      { id: "w2f19", area: "Non-defining relatives", type: "mc", stem: "The two candidates, neither of ___ had flown before, were nervous.", options: ["whom", "them", "who", "which"], reason: "After \"neither of\" in a relative clause, use whom for people." },
+      { id: "w2f20", area: "-ed and -ing adjectives", type: "mc", stem: "The results were ___; nobody had expected them.", options: ["surprising", "surprised", "surprise", "surprisingly"], reason: "The results cause the feeling, so -ing." }
+    ]
+  }
+  ]
+},
 { week: 3, title: "Week 3", dates: "28 December to 3 January", focus: "Daily 10 minutes: relatives, -ed and -ing adjectives, articles and prepositions", locked: true },
 { week: 4, title: "Week 4", dates: "4 to 10 January", focus: "Daily 10 minutes: review and strengths", locked: true }
 ];
