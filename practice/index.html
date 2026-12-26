@@ -198,6 +198,58 @@ function calUrl(set){
 const calRow = set => `<div class="row" style="justify-content:flex-start;margin-top:12px"><span class="muted">Not a good time?</span><a class="btn ghost" href="${esc(calUrl(set))}" target="_blank" rel="noopener" style="text-decoration:none">Add to my calendar</a></div>`;
 
 
+// ---------- week body: weekday tiles, or a day list for daily weeks (Weeks 3 and 4) ----------
+const tileSt = s => { const d = S.done[s.id]; return !isOpen(s) ? "Opens " + esc(s.day) : d ? (s.mock ? "Done · " + d.score + "/20" : "Done · " + d.first + "/" + d.total) : s.minutes + " min"; };
+const tileHtml = (s, label) => `
+          <button class="tile ${S.done[s.id]?"done":""} ${isOpen(s)?"":"shut"}" data-set="${s.id}" ${isOpen(s)?"":"disabled"}><small>${esc(label)}</small><strong>${esc(s.title)}</strong>
+          <span class="st">${tileSt(s)}</span></button>`;
+// A summary comes after every third day: the set with summary: true closes a block of three.
+function sumBlock(w, set){ const i = w.sets.findIndex(s => s.id === set.id); return w.sets.slice(Math.max(0, i-2), i+1); }
+function weekBody(w){
+  if (!w.daily) return `<div class="tiles">${w.sets.map(s => tileHtml(s, s.day)).join("")}
+        </div>`;
+  let n = 0;
+  return `<div class="opts" style="margin-top:12px">${w.sets.map(s => { const lbl = s.mock ? s.day : "Day " + (++n) + " · " + s.day;
+    let h = tileHtml(s, lbl);
+    if (s.summary){ const b = sumBlock(w, s), from = w.sets.indexOf(b[0]) + 1, to = from + b.length - 1, ready = TEST || S.done[s.id];
+      h += `
+          <button class="tile ${ready?"":"shut"}" data-sum="${s.id}" ${ready?"":"disabled"}><small>Summary</small><strong>Days ${from} to ${to}: how it went</strong>
+          <span class="st">${ready ? "See your summary" : "Ready after day " + to}</span></button>`; }
+    return h; }).join("")}
+        </div>`;
+}
+function bindSets(){
+  const all = WEEKS.flatMap(w => (w.sets||[]).map(s => ({...s, week:w.week})));
+  app.querySelectorAll("[data-set]").forEach(b => b.onclick = () => { const set = all.find(s => s.id === b.dataset.set); set.mock ? mockIntro(set) : setIntro(set); });
+  app.querySelectorAll("[data-sum]").forEach(b => b.onclick = () => summaryScreen(b.dataset.sum));
+}
+
+// ---------- three-day summary (daily weeks) ----------
+function summaryScreen(setId){
+  stopTimer(); R = null; hdr.className = "pill";
+  const w = WEEKS.find(x => (x.sets||[]).some(s => s.id === setId));
+  const block = sumBlock(w, w.sets.find(s => s.id === setId));
+  const from = w.sets.indexOf(block[0]) + 1, to = from + block.length - 1;
+  hdr.textContent = "Days " + from + " to " + to;
+  const done = block.filter(s => S.done[s.id]);
+  const first = done.reduce((a, s) => a + S.done[s.id].first, 0), total = done.reduce((a, s) => a + S.done[s.id].total, 0);
+  const areas = {}; done.forEach(s => Object.entries(S.done[s.id].areas || {}).forEach(([k, v]) => { const a = areas[k] || (areas[k] = { ok:0, n:0 }); a.ok += v.ok; a.n += v.n; }));
+  const ranked = Object.entries(areas).sort((a, b) => a[1].ok/a[1].n - b[1].ok/b[1].n);
+  const weak = ranked.filter(([k, v]) => v.ok < v.n).slice(0, 2).map(([k]) => k);
+  const reviewN = Object.keys(S.review).length;
+  app.innerHTML = `
+    <span class="tag">Summary · days ${from} to ${to}</span>
+    <h1>Your last three days, ${esc(FIRST)}</h1>
+    ${total ? `<div class="score">${first} / ${total}</div><p class="muted">correct first time</p>` : `<p>You haven't done these days yet. Your summary appears here when you have.</p>`}
+    <table class="sumtable">${block.map((s, k) => `<tr><td>Day ${from + k}: ${esc(s.title)}</td><td>${S.done[s.id] ? S.done[s.id].first + " / " + S.done[s.id].total : "Not done yet"}</td></tr>`).join("")}</table>
+    ${ranked.length ? `<h3>By topic</h3><table class="sumtable">${ranked.map(([k, v]) => `<tr><td>${esc(k)}</td><td>${v.ok} / ${v.n}</td></tr>`).join("")}</table>` : ""}
+    ${weak.length ? `<p>Worth a chat with Ben: <strong>${weak.map(esc).join("</strong> and <strong>")}</strong>.</p>` : total ? `<p>${done.length < block.length ? "Nothing missed so far. Brilliant." : "Nothing missed in these three days. Brilliant."}</p>` : ""}
+    ${reviewN ? `<p class="muted">${reviewN} question${reviewN>1?"s":""} from earlier will come back in your next set.</p>` : ""}
+    <p><strong>Any questions, ask Ben!</strong></p>
+    <div class="row" style="justify-content:flex-start"><button class="btn" id="home">Back to my weeks</button></div>`;
+  document.getElementById("home").onclick = home;
+}
+
 // ---------- home (Daylight) ----------
 function homeNew(){
   stopTimer(); R = null; hdr.className = "pill"; hdr.textContent = TEST ? "Test mode" : "Kalina's practice";
@@ -229,10 +281,7 @@ function homeNew(){
     ${WEEKS.map(w => w.locked ? `
       <div class="week locked"><div class="top"><strong>${esc(w.title)}: ${esc(w.focus)}</strong><span class="muted">${esc(w.dates)} · coming soon</span></div></div>` : `
       <div class="week"><div class="top"><strong>${esc(w.title)}: ${esc(w.focus)}</strong><span class="muted">${esc(w.dates)}</span></div>
-        <div class="tiles">${w.sets.map(s => { const d = S.done[s.id]; return `
-          <button class="tile ${d?"done":""} ${isOpen(s)?"":"shut"}" data-set="${s.id}" ${isOpen(s)?"":"disabled"}><small>${esc(s.day)}</small><strong>${esc(s.title)}</strong>
-          <span class="st">${!isOpen(s) ? "Opens " + esc(s.day) : d ? (s.mock ? "Done · " + d.score + "/20" : "Done · " + d.first + "/" + d.total) : s.minutes + " min"}</span></button>`; }).join("")}
-        </div></div>`).join("")}
+        ${weekBody(w)}</div>`).join("")}
     <details class="how"><summary>How it works</summary>
       <ul>
         <li>Each set takes about 10 minutes: a short rule card, then you write, then you choose, then a mixed round.</li>
@@ -241,10 +290,7 @@ function homeNew(){
         <li>A timer is optional in the sets. The Friday mock is like the real exam.</li>
         <li>Use your phone or your laptop, but keep to the same one. Your progress is saved on that device.</li>
       </ul></details>`;
-  app.querySelectorAll("[data-set]").forEach(b => b.onclick = () => {
-    const set = all.find(s => s.id === b.dataset.set);
-    set.mock ? mockIntro(set) : setIntro(set);
-  });
+  bindSets();
 }
 
 // ---------- home ----------
@@ -269,14 +315,8 @@ function home(){
     ${WEEKS.map(w => w.locked ? `
       <div class="week locked"><div class="top"><strong>${esc(w.title)}: ${esc(w.focus)}</strong><span class="muted">${esc(w.dates)} · coming soon</span></div></div>` : `
       <div class="week"><div class="top"><strong>${esc(w.title)}: ${esc(w.focus)}</strong><span class="muted">${esc(w.dates)}</span></div>
-        <div class="tiles">${w.sets.map(s => { const d = S.done[s.id]; return `
-          <button class="tile ${d?"done":""} ${isOpen(s)?"":"shut"}" data-set="${s.id}" ${isOpen(s)?"":"disabled"}><small>${esc(s.day)}</small><strong>${esc(s.title)}</strong>
-          <span class="st">${!isOpen(s) ? "Opens " + esc(s.day) : d ? (s.mock ? "Done · " + d.score + "/20" : "Done · " + d.first + "/" + d.total) : s.minutes + " min"}</span></button>`; }).join("")}
-        </div></div>`).join("")}`;
-  app.querySelectorAll(".tile").forEach(b => b.onclick = () => {
-    const set = WEEKS.flatMap(w => (w.sets||[]).map(s => ({...s, week:w.week}))).find(s => s.id === b.dataset.set);
-    set.mock ? mockIntro(set) : setIntro(set);
-  });
+        ${weekBody(w)}</div>`).join("")}`;
+  bindSets();
 }
 
 // ---------- set ----------
@@ -396,7 +436,8 @@ function finishSet(){
   const first = main.filter(l => l.ok).length, total = main.length;
   const secs = {}; logs.forEach(l => { const s = secs[l.section] || (secs[l.section] = { ok:0, n:0 }); s.n++; if (l.ok) s.ok++; });
   const missed = logs.filter(l => !l.ok);
-  S.done[R.set.id] = { first, total, at: new Date().toISOString() }; save();
+  const areas = {}; main.forEach(l => { const a = areas[l.area] || (areas[l.area] = { ok:0, n:0 }); a.n++; if (l.ok) a.ok++; });
+  S.done[R.set.id] = { first, total, areas, at: new Date().toISOString() }; save();
   const pct = total ? first/total : 0;
   const msg = pct >= 0.85 ? "Excellent work. This is exam-ready." : pct >= 0.65 ? "Good work. A few points to tidy up, and you're there." : "Good start. These are exactly the points worth practising, and they'll come back so you can lock them in.";
   app.innerHTML = `
@@ -409,8 +450,9 @@ function finishSet(){
       <p class="muted">They're on your review list and will come back in your next set.</p>` : `<p>You didn't miss a single one. Brilliant.</p>`}
     <p><strong>Any questions, ask Ben!</strong></p>
     <p id="st" class="muted">Sending your results to Ben...</p>
-    <div class="row" style="justify-content:flex-start"><button class="btn" id="home">Back to my weeks</button></div>`;
+    <div class="row" style="justify-content:flex-start"><button class="btn" id="home">Back to my weeks</button>${R.set.summary ? `<button class="btn ghost" id="sum">See my three-day summary</button>` : ""}</div>`;
   document.getElementById("home").onclick = home;
+  if (R.set.summary){ const sid = R.set.id; document.getElementById("sum").onclick = () => summaryScreen(sid); }
   send({ kind:"practice", name:S.name, week:R.set.week, setId:R.set.id, setTitle:R.set.title, timer:R.timer, mock:false,
     first, total, sections:secs, items:logs, reviewAdded:R.reviewAdded, reviewCleared:R.reviewCleared, reviewOpen:Object.keys(S.review).length,
     startedAt:R.startedAt, finishedAt:new Date().toISOString() });

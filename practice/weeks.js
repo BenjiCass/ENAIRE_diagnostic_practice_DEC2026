@@ -297,6 +297,265 @@ window.WEEKS = [
   }
   ]
 },
-{ week: 3, title: "Week 3", dates: "28 December to 3 January", focus: "Daily 10 minutes: relatives, -ed and -ing adjectives, articles and prepositions", locked: true },
+{
+  week: 3,
+  title: "Week 3",
+  dates: "28 December to 3 January",
+  focus: "Daily 10 minutes: articles, prepositions, relatives, -ed and -ing adjectives",
+  daily: true,
+  sets: [
+  {
+    id: "w3d1", opens: "2026-12-28", day: "Monday 28 December", title: "Articles", minutes: 10,
+    goal: "By the end, you can choose a, an, the or no article by asking: one of many, this exact one, or things in general?",
+    rule: `
+      <table class="rt">
+        <tr><td><strong>a / an</strong></td><td>One of many. Jobs. Per.</td><td>She's <strong>an</strong> engineer. Twice <strong>a</strong> week.</td></tr>
+        <tr><td><strong>the</strong></td><td>We both know which one. The only one. Superlatives. Second mention.</td><td>Close <strong>the</strong> door. <strong>The</strong> best airport. We saw a film. <strong>The</strong> film was long.</td></tr>
+        <tr><td><strong>no article</strong></td><td>Things in general: plural or uncountable nouns.</td><td>Pilots need sleep. Coffee keeps me awake.</td></tr>
+      </table>
+      <p><strong>Fixed phrases with no article:</strong> go to bed, go to work, at night, by plane, have breakfast. Most countries and cities: Spain, Madrid.</p>
+      <p><strong>Countries with the:</strong> plural names or names with Kingdom, States or Republic: the Netherlands, the UK, the United States.</p>
+      <p><strong>a or an?</strong> It depends on the sound, not the letter: an hour, an honest man, a university.</p>
+      <p class="es"><strong>Spanish trap:</strong> Spanish does the opposite. "La vida es dura" is "Life is hard", with no article for a general idea. "Es piloto" is "He's a pilot", with a for a job.</p>`,
+    sections: [
+      { name: "Write it", note: "Type a, an or the.", items: [
+        { id: "w3d1t1", area: "Articles", type: "typed", stem: "My sister works as ___ air traffic controller in Seville.", accept: ["an"], reason: "A job, so a or an. \"Air\" starts with a vowel sound, so an." },
+        { id: "w3d1t2", area: "Articles", type: "typed", stem: "We stayed at a small hotel near Lisbon. ___ hotel had a pool on the roof.", accept: ["the"], reason: "Second mention: you already know which hotel, so the." },
+        { id: "w3d1t3", area: "Articles", type: "typed", stem: "Barajas is ___ busiest airport in Spain.", accept: ["the"], reason: "Superlatives take the: the busiest, the best, the most important." },
+        { id: "w3d1t4", area: "Articles", type: "typed", stem: "I fly to Sofia about twice ___ year.", accept: ["a"], reason: "A means per here: twice a year, three times a week." },
+        { id: "w3d1t5", area: "Articles", type: "typed", stem: "Next summer we're going to ___ Netherlands for a week.", accept: ["the"], reason: "Plural country names take the: the Netherlands, the Philippines." }
+      ]},
+      { name: "Choose it", note: "Choose the best option.", items: [
+        { id: "w3d1m1", area: "Articles", type: "mc", stem: "___ is the most important thing in this job.", options: ["Safety", "The safety", "A safety", "Safeties"], reason: "Safety in general, an uncountable idea: no article. Spanish says \"la seguridad\", English doesn't." },
+        { id: "w3d1m2", area: "Articles", type: "mc", stem: "Her father is ___ engineer, and her mother is a teacher.", options: ["an", "a", "the", "one"], reason: "A job takes a or an. \"Engineer\" starts with a vowel sound, so an." },
+        { id: "w3d1m3", area: "Articles", type: "mc", stem: "I usually ___ at about eleven.", options: ["go to bed", "go to the bed", "go to a bed", "go the bed"], reason: "Go to bed is a fixed phrase with no article, like go to work and go to school." },
+        { id: "w3d1m4", area: "Articles", type: "mc", stem: "Is there ___ chemist near here? I need some paracetamol.", options: ["a", "the", "an", "some"], reason: "Any chemist, one of many: a. \"Is there\" + a singular noun takes a." },
+        { id: "w3d1m5", area: "Articles", type: "mc", stem: "___ elderly often find air travel stressful.", options: ["The", "A", "An", "Some"], reason: "The + adjective means a whole group of people: the elderly, the young, the unemployed." }
+      ]},
+      { name: "Mix it", note: "Mixed exam-style questions.", items: [
+        { id: "w3d1x1", area: "Modal perfects", type: "mc", stem: "She ___ my email; her reply answers every question in it.", options: ["must have read", "should have read", "can't have read", "needn't have read"], reason: "The evidence makes you sure it happened: must have. \"Should have\" is criticism, not certainty." },
+        { id: "w3d1x2", area: "Modal perfects", type: "mc", stem: "I can see your umbrella, but you ___ brought it; the forecast is sunny all week.", options: ["needn't have", "can't have", "mustn't have", "must have"], reason: "You brought it, but it wasn't necessary: needn't have + past participle." },
+        { id: "w3d1x3", area: "Collocations", type: "mc", stem: "Everyone ___ mistakes in their first month.", options: ["makes", "does", "takes", "gets"], reason: "Make a mistake. A fixed phrase." },
+        { id: "w3d1x4", area: "Collocations", type: "mc", stem: "Have you ___ any research on the company before the interview?", options: ["done", "made", "taken", "given"], reason: "Do research. Work and tasks usually take do: do research, do a course, do overtime." },
+        { id: "w3d1x5", area: "Near-synonyms", type: "mc", stem: "The passenger ___ down the aisle, holding on to every seat as the plane shook.", options: ["staggered", "strode", "strolled", "dashed"], reason: "Holding on to the seats means walking unsteadily, almost falling: stagger." }
+      ]}
+    ]
+  },
+  {
+    id: "w3d2", opens: "2026-12-29", day: "Tuesday 29 December", title: "Prepositions after verbs and adjectives", minutes: 10,
+    goal: "By the end, you can use the English preposition after common verbs and adjectives, even when the Spanish one is different.",
+    rule: `
+      <p><strong>The idea:</strong> learn the preposition as part of the word. Don't translate it from Spanish.</p>
+      <table class="rt">
+        <tr><td><strong>depend on</strong></td><td>not <s>depend of</s></td><td>depende de</td></tr>
+        <tr><td><strong>consist of</strong></td><td>not <s>consist in</s></td><td>consiste en</td></tr>
+        <tr><td><strong>married to</strong></td><td>not <s>married with</s></td><td>casada con</td></tr>
+        <tr><td><strong>arrive in</strong> a city or country, <strong>arrive at</strong> a place</td><td>not <s>arrive to</s></td><td>llegar a</td></tr>
+        <tr><td><strong>insist on</strong>, <strong>rely on</strong></td><td>not <s>insist in</s></td><td>insistir en</td></tr>
+        <tr><td><strong>interested in</strong>, <strong>good at</strong>, <strong>responsible for</strong></td><td>not <s>good in</s></td><td>bueno en</td></tr>
+        <tr><td><strong>aware of</strong>, <strong>different from</strong>, <strong>apologise for</strong></td><td>not <s>different of</s></td><td>diferente de</td></tr>
+        <tr><td><strong>think about</strong>, <strong>succeed in</strong></td><td>not <s>think in</s></td><td>pensar en</td></tr>
+      </table>
+      <p><strong>Remember Week 1:</strong> after a preposition, the verb takes -ing. "He insisted on <strong>paying</strong>."</p>
+      <p class="es"><strong>Spanish trap:</strong> "en" and "de" don't map onto one English word. "Pensar en" is think about, "bueno en" is good at, "depender de" is depend on.</p>`,
+    sections: [
+      { name: "Write it", note: "Type one preposition.", items: [
+        { id: "w3d2t1", area: "Prepositions", type: "typed", stem: "Whether we land on time depends ___ the wind.", accept: ["on"], reason: "Depend on. Spanish \"depender de\" pushes you towards of." },
+        { id: "w3d2t2", area: "Prepositions", type: "typed", stem: "She's been married ___ a Portuguese pilot for ten years.", accept: ["to"], reason: "Married to someone. Spanish \"casada con\" pushes you towards with." },
+        { id: "w3d2t3", area: "Prepositions", type: "typed", stem: "The test consists ___ twenty multiple-choice questions.", accept: ["of"], reason: "Consist of. Spanish \"consiste en\" pushes you towards in." },
+        { id: "w3d2t4", area: "Prepositions", type: "typed", stem: "We arrived ___ Lisbon just after midnight.", accept: ["in"], reason: "Arrive in a city or country. Arrive at a building or place, such as the airport. Never arrive to." },
+        { id: "w3d2t5", area: "Prepositions", type: "typed", stem: "He insisted ___ paying for dinner.", accept: ["on"], reason: "Insist on + -ing. Spanish \"insistir en\" pushes you towards in." }
+      ]},
+      { name: "Choose it", note: "Choose the best option.", items: [
+        { id: "w3d2m1", area: "Prepositions", type: "mc", stem: "Controllers are responsible ___ the safe flow of air traffic.", options: ["for", "of", "about", "with"], reason: "Responsible for something." },
+        { id: "w3d2m2", area: "Prepositions", type: "mc", stem: "I'm not very good ___ remembering names.", options: ["at", "in", "on", "for"], reason: "Good at something. Spanish \"bueno en\" pushes you towards in." },
+        { id: "w3d2m3", area: "Prepositions", type: "mc", stem: "Were you aware ___ the new security rules?", options: ["of", "for", "with", "on"], reason: "Aware of something." },
+        { id: "w3d2m4", area: "Prepositions", type: "mc", stem: "The airline apologised ___ the delay.", options: ["for", "of", "to", "with"], reason: "Apologise for something, apologise to someone." },
+        { id: "w3d2m5", area: "Prepositions", type: "mc", stem: "This version is very different ___ the one we saw yesterday.", options: ["from", "of", "with", "at"], reason: "Different from. Spanish \"diferente de\" pushes you towards of." }
+      ]},
+      { name: "Mix it", note: "Mixed exam-style questions.", items: [
+        { id: "w3d2x1", area: "Near-synonyms", type: "mc", stem: "He ___ through the dirty window, trying to see if anyone was inside.", options: ["peered", "glanced", "gazed", "glimpsed"], reason: "Hard to see, so looking closely: peer." },
+        { id: "w3d2x2", area: "Near-synonyms", type: "mc", stem: "The boy couldn't sit still and ___ in his seat for the whole flight.", options: ["fidgeted", "staggered", "strode", "dashed"], reason: "Small restless movements while sitting: fidget." },
+        { id: "w3d2x3", area: "Mixed conditionals", type: "mc", stem: "If I had taken the earlier flight, I ___ on my sofa right now.", options: ["would be sitting", "would have sat", "will sit", "had sat"], reason: "Past condition, but \"right now\" makes the result present: would be + -ing." },
+        { id: "w3d2x4", area: "Mixed conditionals", type: "mc", stem: "If she spoke German, she ___ the Frankfurt job last year.", options: ["would have got", "would get", "will get", "had got"], reason: "She doesn't speak German (present), and the job was last year (past): would have + past participle." },
+        { id: "w3d2x5", area: "Articles", type: "mc", stem: "He wants to be ___ pilot when he grows up.", options: ["a", "the", "an", "one"], reason: "A job takes a or an. \"Pilot\" starts with a consonant sound, so a." }
+      ]}
+    ]
+  },
+  {
+    id: "w3d3", opens: "2026-12-30", day: "Wednesday 30 December", title: "Non-defining relative clauses", minutes: 10, summary: true,
+    goal: "By the end, you can add extra information between commas with who, which, whose or where, and never with that.",
+    rule: `
+      <p><strong>The idea:</strong> a non-defining clause adds extra information between commas. Take it out and the sentence still works.</p>
+      <div class="ex">Our manager, <strong>who</strong> joined in 2019, speaks four languages.</div>
+      <table class="rt">
+        <tr><td><strong>who</strong></td><td>people</td><td>My mother, who lives in Varna, is visiting.</td></tr>
+        <tr><td><strong>which</strong></td><td>things</td><td>The contract, which we signed today, starts in March.</td></tr>
+        <tr><td><strong>whose</strong></td><td>possession</td><td>The pilot, whose name I forget, was calm.</td></tr>
+        <tr><td><strong>where</strong></td><td>places</td><td>Sintra, where we got married, is lovely.</td></tr>
+      </table>
+      <p><strong>Three rules:</strong> never use <s>that</s> after a comma. Never leave the pronoun out. Never add a second pronoun: not <s>who she lives</s>.</p>
+      <p class="es"><strong>Spanish trap:</strong> "que" covers everything in Spanish. After a comma, English needs who or which, never that.</p>`,
+    sections: [
+      { name: "Write it", note: "Type one word.", items: [
+        { id: "w3d3t1", area: "Non-defining relatives", type: "typed", stem: "Our new manager, ___ joined the company in 2019, speaks four languages.", accept: ["who"], reason: "A person, after a comma: who." },
+        { id: "w3d3t2", area: "Non-defining relatives", type: "typed", stem: "The old terminal, ___ opened in the 1970s, is being rebuilt.", accept: ["which"], reason: "A thing, after a comma: which. Never that." },
+        { id: "w3d3t3", area: "Non-defining relatives", type: "typed", stem: "The captain, ___ name I can't remember, was very calm.", accept: ["whose"], reason: "Possession (the captain's name): whose." },
+        { id: "w3d3t4", area: "Non-defining relatives", type: "typed", stem: "We stayed in Sintra, ___ my parents got married.", accept: ["where"], reason: "A place, and \"got married\" needs no object: where." },
+        { id: "w3d3t5", area: "Non-defining relatives", type: "typed", stem: "Join the sentences: \"Ana is our team leader. She has twelve years' experience.\"", placeholder: "Ana, who ...", accept: ["who has twelve", "who has 12", "who's got twelve", "who has got twelve", "who's got 12", "who has got 12"], reason: "\"Ana, who has twelve years' experience, is our team leader.\" Who replaces she, so don't keep both." }
+      ]},
+      { name: "Choose it", note: "Choose the best option.", items: [
+        { id: "w3d3m1", area: "Non-defining relatives", type: "mc", stem: "The contract, ___ we signed on Monday, starts in March.", options: ["which", "that", "what", "who"], reason: "A thing, after a comma: which." },
+        { id: "w3d3m2", area: "Non-defining relatives", type: "mc", stem: "My neighbour, ___ dog barks all night, has just moved out.", options: ["whose", "who", "which", "who's"], reason: "The neighbour's dog: whose. \"Who's\" means who is." },
+        { id: "w3d3m3", area: "Non-defining relatives", type: "mc", stem: "I spoke to Marta, ___ told me the meeting was cancelled.", options: ["who", "which", "that", "whom"], reason: "A person as the subject (Marta told me): who. Whom is only for an object." },
+        { id: "w3d3m4", area: "Non-defining relatives", type: "mc", stem: "We flew over the Pyrenees, ___ were covered in snow.", options: ["which", "that", "who", "where"], reason: "Things, after a comma: which. \"Where\" would need a subject: where it was snowing." },
+        { id: "w3d3m5", area: "Non-defining relatives", type: "mc", stem: "Which sentence is correct?", options: ["My mother, who lives in Varna, is visiting us.", "My mother, that lives in Varna, is visiting us.", "My mother, who she lives in Varna, is visiting us.", "My mother who lives in Varna, is visiting us."], reason: "Who, not that, after a comma; no second pronoun; and the clause needs a comma at both ends." }
+      ]},
+      { name: "Mix it", note: "Mixed exam-style questions.", items: [
+        { id: "w3d3x1", area: "Modal perfects", type: "mc", stem: "He ___ at the meeting; he was in Paris all day.", options: ["can't have been", "mustn't have been", "needn't have been", "must have been"], reason: "Sure it didn't happen: can't have. Never mustn't have for deduction." },
+        { id: "w3d3x2", area: "Modal perfects", type: "mc", stem: "Her phone is off and she isn't answering. Her battery ___ run out.", options: ["must have", "should have", "needn't have", "can't have"], reason: "The evidence makes you sure: must have. \"Should have\" is for criticism or regret." },
+        { id: "w3d3x3", area: "Collocations", type: "mc", stem: "I'd like to ask you to ___ me a small favour.", options: ["do", "make", "give", "take"], reason: "Do someone a favour. Spanish \"hacer un favor\" pushes you towards make." },
+        { id: "w3d3x4", area: "Collocations", type: "mc", stem: "A run before work always ___ me good.", options: ["does", "makes", "gives", "takes"], reason: "Do someone good. A fixed phrase." },
+        { id: "w3d3x5", area: "Prepositions", type: "mc", stem: "She's very interested ___ moving to Lisbon.", options: ["in", "on", "for", "about"], reason: "Interested in + -ing." }
+      ]}
+    ]
+  },
+  {
+    id: "w3d4", opens: "2026-12-31", day: "Thursday 31 December", title: "-ed and -ing adjectives", minutes: 10,
+    goal: "By the end, you can tell how someone feels (-ed) from what causes the feeling (-ing).",
+    rule: `
+      <table class="rt">
+        <tr><td><strong>-ed</strong></td><td>How a person feels</td><td>I'm <strong>bored</strong>. She was <strong>surprised</strong>.</td></tr>
+        <tr><td><strong>-ing</strong></td><td>What causes the feeling</td><td>A <strong>boring</strong> meeting. <strong>Surprising</strong> news.</td></tr>
+      </table>
+      <p><strong>Quick test:</strong> does the noun feel it, or make someone feel it? A person feels it: -ed. A thing or situation causes it: -ing.</p>
+      <p><strong>Careful:</strong> people can be -ing too. "He's boring" means he makes other people bored.</p>
+      <p><strong>Your trap:</strong> "stunning silence". Silence can't shock anyone. The people are shocked, so it's a <strong>stunned</strong> silence.</p>
+      <p><strong>Common pairs:</strong> interested / interesting, exhausted / exhausting, embarrassed / embarrassing, confused / confusing, disappointed / disappointing, overwhelmed / overwhelming.</p>
+      <p class="es"><strong>Spanish trap:</strong> Spanish uses one word with two verbs: "estoy aburrido" (I'm bored), "es aburrido" (it's boring). English uses two different words.</p>`,
+    sections: [
+      { name: "Write it", note: "Type the word in brackets with -ed or -ing.", items: [
+        { id: "w3d4t1", area: "-ed and -ing adjectives", type: "typed", stem: "I'm really ___ (interest) in the history of aviation.", accept: ["interested"], reason: "How I feel: -ed." },
+        { id: "w3d4t2", area: "-ed and -ing adjectives", type: "typed", stem: "The instructions were so ___ (confuse) that nobody followed them.", accept: ["confusing"], reason: "The instructions cause the feeling: -ing." },
+        { id: "w3d4t3", area: "-ed and -ing adjectives", type: "typed", stem: "She was ___ (embarrass) when her phone rang during the exam.", accept: ["embarrassed"], reason: "How she felt: -ed. Spelling: double r, double s." },
+        { id: "w3d4t4", area: "-ed and -ing adjectives", type: "typed", stem: "Eight hours of meetings is ___ (exhaust).", accept: ["exhausting"], reason: "The meetings cause the feeling: -ing. You feel exhausted." },
+        { id: "w3d4t5", area: "-ed and -ing adjectives", type: "typed", stem: "We were ___ (disappoint) with the results.", accept: ["disappointed"], reason: "How we felt: -ed." }
+      ]},
+      { name: "Choose it", note: "Choose the best option.", items: [
+        { id: "w3d4m1", area: "-ed and -ing adjectives", type: "mc", stem: "When the director resigned, the staff sat in ___ silence.", options: ["stunned", "stunning", "stun", "stunningly"], reason: "The people are shocked, so the silence is stunned. A stunning view is one that amazes you." },
+        { id: "w3d4m2", area: "-ed and -ing adjectives", type: "mc", stem: "Flying through a thunderstorm can be ___, even for experienced pilots.", options: ["frightening", "frightened", "fright", "frighten"], reason: "The storm causes the feeling: -ing." },
+        { id: "w3d4m3", area: "-ed and -ing adjectives", type: "mc", stem: "I find yoga very ___ after a long shift.", options: ["relaxing", "relaxed", "relax", "relaxation"], reason: "Yoga causes the feeling: -ing. After yoga, you feel relaxed." },
+        { id: "w3d4m4", area: "-ed and -ing adjectives", type: "mc", stem: "He felt ___ by the amount of work on his first day.", options: ["overwhelmed", "overwhelming", "overwhelm", "overwhelmingly"], reason: "How he felt: -ed. The amount of work was overwhelming." },
+        { id: "w3d4m5", area: "-ed and -ing adjectives", type: "mc", stem: "Which sentence is correct?", options: ["The view from the tower was amazing.", "The view from the tower was amazed.", "We were amazing by the view from the tower.", "The view from the tower made us amazing."], reason: "The view causes the feeling: amazing. The people feel amazed." }
+      ]},
+      { name: "Mix it", note: "Mixed exam-style questions.", items: [
+        { id: "w3d4x1", area: "Near-synonyms", type: "mc", stem: "Exhausted after the night shift, she ___ into a chair in the staff room.", options: ["slumped", "strode", "wandered", "dashed"], reason: "Sat down heavily because tired: slump." },
+        { id: "w3d4x2", area: "Near-synonyms", type: "mc", stem: "The sun was so bright that she had to ___ to read the sign.", options: ["squint", "stride", "stagger", "gaze"], reason: "Half-closed eyes because of bright light: squint." },
+        { id: "w3d4x3", area: "Mixed conditionals", type: "mc", stem: "If he hadn't broken his leg last month, he ___ in the Alps with us right now.", options: ["would be", "would have been", "will be", "had been"], reason: "Past condition, but \"right now\" makes the result present: would + verb." },
+        { id: "w3d4x4", area: "Mixed conditionals", type: "mc", stem: "If I weren't so afraid of heights, I ___ the cable car yesterday.", options: ["would have taken", "would take", "will take", "had taken"], reason: "Afraid in general (present), result yesterday (past): would have + past participle." },
+        { id: "w3d4x5", area: "Non-defining relatives", type: "mc", stem: "The flight attendant, ___ was very kind, brought me some water.", options: ["who", "which", "that", "whom"], reason: "A person as the subject, after a comma: who." }
+      ]}
+    ]
+  },
+  {
+    id: "w3d5", opens: "2027-01-01", day: "Friday 1 January", title: "Relatives: of whom, in which, which", minutes: 10,
+    goal: "By the end, you can use none of whom, most of which, in which and a final which in one sentence, without \"them\".",
+    rule: `
+      <table class="rt">
+        <tr><td><strong>number or amount + of whom / of which</strong></td><td>some, none, both, most, half, neither</td><td>She has three brothers, none <strong>of whom</strong> live here.</td></tr>
+        <tr><td><strong>preposition + whom / which</strong></td><td>formal; informal puts the preposition at the end</td><td>The person <strong>to whom</strong> I spoke. (The person I spoke to.)</td></tr>
+        <tr><td><strong>, which</strong> for the whole idea</td><td>it refers to everything before the comma</td><td>The flight was cancelled, <strong>which</strong> meant another night.</td></tr>
+        <tr><td><strong>whose</strong></td><td>for people and things</td><td>A company <strong>whose</strong> profits doubled.</td></tr>
+      </table>
+      <p><strong>Your trap:</strong> "none of them". In a relative clause it makes two sentences joined only by a comma. Use <strong>none of whom</strong> for people and <strong>none of which</strong> for things. Never <s>of who</s> or <s>of that</s>.</p>
+      <p class="es"><strong>Spanish helps here:</strong> "ninguno de los cuales" is none of whom or none of which, and "lo cual" is which.</p>`,
+    sections: [
+      { name: "Write it", note: "Type one word.", items: [
+        { id: "w3d5t1", area: "Non-defining relatives", type: "typed", stem: "She has three brothers, none of ___ live in Bulgaria now.", accept: ["whom"], reason: "People, after \"none of\" in a relative clause: whom. \"Them\" would make two sentences." },
+        { id: "w3d5t2", area: "Non-defining relatives", type: "typed", stem: "We looked at five flats, most of ___ were too expensive.", accept: ["which"], reason: "Things, after \"most of\" in a relative clause: which." },
+        { id: "w3d5t3", area: "Non-defining relatives", type: "typed", stem: "The flight was cancelled, ___ meant we had to stay another night.", accept: ["which"], reason: "Which refers to the whole idea before the comma. Never that or what." },
+        { id: "w3d5t4", area: "Non-defining relatives", type: "typed", stem: "The person to ___ you should send the form is Mr Ruiz.", accept: ["whom"], reason: "A person, straight after a preposition: whom." },
+        { id: "w3d5t5", area: "Non-defining relatives", type: "typed", stem: "Join the sentences: \"I met two controllers. Both of them had trained in Toulouse.\"", placeholder: "I met two controllers, ...", accept: ["both of whom had trained", "both of whom trained"], reason: "\"I met two controllers, both of whom had trained in Toulouse.\" Whom replaces them." }
+      ]},
+      { name: "Choose it", note: "Choose the best option.", items: [
+        { id: "w3d5m1", area: "Non-defining relatives", type: "mc", stem: "The team has ten members, half of ___ work from home.", options: ["whom", "them", "who", "which"], reason: "People, after \"half of\" in a relative clause: whom." },
+        { id: "w3d5m2", area: "Non-defining relatives", type: "mc", stem: "The hotel in ___ we stayed was right next to the beach.", options: ["which", "that", "where", "whom"], reason: "A thing, straight after a preposition: which. Never \"in that\" or \"in where\"." },
+        { id: "w3d5m3", area: "Non-defining relatives", type: "mc", stem: "He arrived two hours late, ___ nobody was happy about.", options: ["which", "what", "that", "who"], reason: "Which refers to the whole idea: his arriving late." },
+        { id: "w3d5m4", area: "Non-defining relatives", type: "mc", stem: "It's a company ___ profits doubled last year.", options: ["whose", "which", "who's", "that"], reason: "The company's profits: whose. It works for things as well as people." },
+        { id: "w3d5m5", area: "Non-defining relatives", type: "mc", stem: "Which sentence is correct?", options: ["I've got two cousins, neither of whom speaks Spanish.", "I've got two cousins, neither of them speaks Spanish.", "I've got two cousins, neither of who speaks Spanish.", "I've got two cousins, that neither speaks Spanish."], reason: "After \"neither of\" in a relative clause: whom. \"Neither of them\" needs a full stop before it." }
+      ]},
+      { name: "Mix it", note: "Mixed exam-style questions.", items: [
+        { id: "w3d5x1", area: "Modal perfects", type: "mc", stem: "Thanks for the flowers, but you really ___ bought them.", options: ["needn't have", "mustn't have", "can't have", "must have"], reason: "You bought them, but it wasn't necessary: needn't have." },
+        { id: "w3d5x2", area: "Modal perfects", type: "mc", stem: "He left at six, but the lights in his office are still on. He ___ forgotten to switch them off.", options: ["must have", "needn't have", "can't have", "shouldn't"], reason: "The evidence makes you sure: must have + past participle." },
+        { id: "w3d5x3", area: "Collocations", type: "mc", stem: "The new software has ___ a big difference to our workload.", options: ["made", "done", "given", "taken"], reason: "Make a difference. A fixed phrase." },
+        { id: "w3d5x4", area: "Collocations", type: "mc", stem: "I'm ___ a course in project management at the moment.", options: ["doing", "making", "giving", "putting"], reason: "Do a course. Spanish \"hacer un curso\" pushes you towards make." },
+        { id: "w3d5x5", area: "-ed and -ing adjectives", type: "mc", stem: "The queues at security were really ___.", options: ["annoying", "annoyed", "annoy", "annoyance"], reason: "The queues cause the feeling: -ing." }
+      ]}
+    ]
+  },
+  {
+    id: "w3d6", opens: "2027-01-02", day: "Saturday 2 January", title: "Week 3 review", minutes: 10, summary: true,
+    goal: "By the end, you can use this week's four points together, the way the exam mixes them.",
+    rule: `
+      <table class="rt">
+        <tr><td><strong>Articles</strong></td><td>a / an for one of many and jobs; the for this exact one; nothing for things in general.</td><td>She's an engineer. The best hotel. Coffee keeps me awake.</td></tr>
+        <tr><td><strong>Prepositions</strong></td><td>Learn them with the word, not from Spanish.</td><td>depend on, married to, good at, rely on</td></tr>
+        <tr><td><strong>Relatives</strong></td><td>After a comma: who, which, whose, where. Never that. None of whom, most of which.</td><td>Lisbon, where I lived, is lovely.</td></tr>
+        <tr><td><strong>-ed / -ing</strong></td><td>-ed is how you feel; -ing is what causes it.</td><td>I was tired. It was a tiring day.</td></tr>
+      </table>
+      <p><strong>Also today:</strong> a spelling check on a Week 1 verb, and Despite from Week 1.</p>
+      <p class="es"><strong>Spanish trap:</strong> the biggest one this week is "que". After a comma, English needs who or which.</p>`,
+    sections: [
+      { name: "Write it", note: "Type the missing word. If there's a word in brackets, put it in the correct form.", items: [
+        { id: "w3d6t1", area: "Articles", type: "typed", stem: "She goes to the gym three times ___ week.", accept: ["a"], reason: "A means per here: three times a week." },
+        { id: "w3d6t2", area: "Prepositions", type: "typed", stem: "I can't rely ___ the bus; it's always late.", accept: ["on"], reason: "Rely on, like depend on." },
+        { id: "w3d6t3", area: "Non-defining relatives", type: "typed", stem: "The Douro, ___ flows through Porto, is beautiful in autumn.", accept: ["which"], reason: "A thing, after a comma: which." },
+        { id: "w3d6t4", area: "-ed and -ing adjectives", type: "typed", stem: "It was a really ___ (tire) journey.", accept: ["tiring"], reason: "The journey causes the feeling: -ing. Drop the e: tire, tiring." },
+        { id: "w3d6t5", area: "Near-synonyms", type: "typed", stem: "After twelve hours on the plane, she ___ (stagger) into the arrivals hall.", accept: ["staggered"], reason: "Walking unsteadily: staggered. Spelling: s, t, a, double g, e, r, e, d." }
+      ]},
+      { name: "Choose it", note: "Choose the best option.", items: [
+        { id: "w3d6m1", area: "Articles", type: "mc", stem: "I'd love to visit ___ United States one day.", options: ["the", "a", "an", "some"], reason: "Country names with States, Kingdom or Republic take the." },
+        { id: "w3d6m2", area: "Prepositions", type: "mc", stem: "We're thinking ___ moving to a bigger flat.", options: ["about", "in", "on", "for"], reason: "Think about (or of) + -ing. Spanish \"pensar en\" pushes you towards in." },
+        { id: "w3d6m3", area: "Non-defining relatives", type: "mc", stem: "Lisbon, ___ I lived for two years, is my favourite city.", options: ["where", "which", "that", "when"], reason: "A place, and \"lived\" needs in: where (= in which). \"Which I lived\" is missing the in." },
+        { id: "w3d6m4", area: "-ed and -ing adjectives", type: "mc", stem: "Were you ___ when you heard the news?", options: ["surprised", "surprising", "surprise", "surprisingly"], reason: "How you felt: -ed." },
+        { id: "w3d6m5", area: "Linking words", type: "mc", stem: "___ the strike, most flights left on time.", options: ["Despite", "Although", "Even though", "However"], reason: "Despite + noun. Although and even though need a clause: although there was a strike." }
+      ]},
+      { name: "Mix it", note: "Mixed exam-style questions.", items: [
+        { id: "w3d6x1", area: "Near-synonyms", type: "mc", stem: "The inspector ___ the logbook, checking every single entry.", options: ["scrutinised", "glanced at", "glimpsed", "gazed at"], reason: "Every detail, carefully: scrutinise." },
+        { id: "w3d6x2", area: "Near-synonyms", type: "mc", stem: "She was late for her train, so she ___ out of the house.", options: ["dashed", "strolled", "wandered", "staggered"], reason: "Fast, in a hurry: dash." },
+        { id: "w3d6x3", area: "Mixed conditionals", type: "mc", stem: "If we had left on time, we ___ in this queue now.", options: ["wouldn't be standing", "wouldn't have stood", "won't stand", "hadn't stood"], reason: "Past condition, but \"now\" makes the result present: wouldn't be + -ing." },
+        { id: "w3d6x4", area: "Mixed conditionals", type: "mc", stem: "If I didn't have an exam in February, I ___ to the party last night.", options: ["would have gone", "would go", "will go", "had gone"], reason: "The exam is a present fact, and the party was last night (past): would have + past participle." },
+        { id: "w3d6x5", area: "To + -ing", type: "mc", stem: "He'll never get used to ___ in an open-plan office.", options: ["working", "work", "worked", "have worked"], reason: "Get used to + -ing. To is a preposition here." }
+      ]}
+    ]
+  },
+  {
+    id: "w3mock", opens: "2027-01-03", day: "Sunday 3 January", title: "Week 3 mock", minutes: 15, mock: true,
+    goal: "Exam conditions: 20 questions, 15 minutes, a wrong answer costs 0.33 points.",
+    items: [
+      { id: "w3f01", area: "Modal perfects", type: "mc", stem: "You ___ taken a taxi; I could have picked you up.", options: ["needn't have", "mustn't have", "can't have", "must have"], reason: "You took one, but it wasn't necessary: needn't have." },
+      { id: "w3f02", area: "Modal perfects", type: "mc", stem: "He ___ the instructions; he did everything exactly right.", options: ["must have read", "should have read", "needn't have read", "can't have read"], reason: "The evidence makes you sure: must have. \"Should have\" is criticism." },
+      { id: "w3f03", area: "Modal perfects", type: "mc", stem: "She ___ my message yet; it still shows as unread.", options: ["can't have seen", "mustn't have seen", "needn't have seen", "must have seen"], reason: "Sure it didn't happen: can't have." },
+      { id: "w3f04", area: "Near-synonyms", type: "mc", stem: "He ___ quickly at his phone and put it away again.", options: ["glanced", "gazed", "stared", "scrutinised"], reason: "A quick look, then away: glance." },
+      { id: "w3f05", area: "Near-synonyms", type: "mc", stem: "The marathon runner ___ across the finish line and collapsed.", options: ["staggered", "strode", "strolled", "wandered"], reason: "Walking unsteadily, almost falling: stagger." },
+      { id: "w3f06", area: "Near-synonyms", type: "mc", stem: "In the dark, she ___ at the map, trying to read the street names.", options: ["peered", "glanced", "gazed", "glimpsed"], reason: "Hard to see, so looking closely: peer." },
+      { id: "w3f07", area: "Collocations", type: "mc", stem: "We're ___ good progress with the new system.", options: ["making", "doing", "taking", "giving"], reason: "Make progress." },
+      { id: "w3f08", area: "Collocations", type: "mc", stem: "He's ___ a lot of overtime this month.", options: ["doing", "making", "taking", "giving"], reason: "Do overtime. Work and tasks usually take do." },
+      { id: "w3f09", area: "Collocations", type: "mc", stem: "It's your turn to ___ the shopping this week.", options: ["do", "make", "take", "give"], reason: "Do the shopping. Spanish \"hacer la compra\" pushes you towards make." },
+      { id: "w3f10", area: "Mixed conditionals", type: "mc", stem: "If she had accepted the offer, she ___ in Dubai now.", options: ["would be living", "would have lived", "will live", "had lived"], reason: "Past condition, but \"now\" makes the result present: would be + -ing." },
+      { id: "w3f11", area: "Mixed conditionals", type: "mc", stem: "If I were more organised, I ___ my passport at home last week.", options: ["wouldn't have left", "wouldn't leave", "won't leave", "hadn't left"], reason: "Disorganised in general (present), result last week (past): would have + past participle." },
+      { id: "w3f12", area: "Mixed conditionals", type: "mc", stem: "If they hadn't cancelled our flight, we ___ in Sofia at this moment.", options: ["would be", "would have been", "will be", "had been"], reason: "\"At this moment\" makes the result present: would + verb." },
+      { id: "w3f13", area: "Articles", type: "mc", stem: "She's ___ honest person; you can trust her.", options: ["an", "a", "the", "one"], reason: "One of many: a or an. The h in honest is silent, so an." },
+      { id: "w3f14", area: "Articles", type: "mc", stem: "Which sentence is correct?", options: ["Most people find it hard to sleep on planes.", "The most people find it hard to sleep on planes.", "Most of people find it hard to sleep on planes.", "Most the people find it hard to sleep on planes."], reason: "People in general: most people, no article. \"Most of\" needs the: most of the people on this flight." },
+      { id: "w3f15", area: "Prepositions", type: "mc", stem: "Our success depends ___ teamwork.", options: ["on", "of", "from", "in"], reason: "Depend on." },
+      { id: "w3f16", area: "Prepositions", type: "mc", stem: "He succeeded ___ passing the exam at his second attempt.", options: ["in", "on", "at", "to"], reason: "Succeed in + -ing." },
+      { id: "w3f17", area: "Non-defining relatives", type: "mc", stem: "The new runway, ___ cost millions, opens in June.", options: ["which", "that", "what", "who"], reason: "A thing, after a comma: which." },
+      { id: "w3f18", area: "Non-defining relatives", type: "mc", stem: "I emailed the two managers, neither of ___ replied.", options: ["whom", "them", "who", "which"], reason: "People, after \"neither of\" in a relative clause: whom." },
+      { id: "w3f19", area: "-ed and -ing adjectives", type: "mc", stem: "I was ___ to hear you got the job!", options: ["thrilled", "thrilling", "thrill", "thrillingly"], reason: "How I felt: -ed." },
+      { id: "w3f20", area: "-ed and -ing adjectives", type: "mc", stem: "The turbulence was ___; even the crew sat down.", options: ["terrifying", "terrified", "terrify", "terror"], reason: "The turbulence causes the feeling: -ing." }
+    ]
+  }
+  ]
+},
 { week: 4, title: "Week 4", dates: "4 to 10 January", focus: "Daily 10 minutes: review and strengths", locked: true }
 ];
