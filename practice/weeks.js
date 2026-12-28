@@ -251,7 +251,7 @@ window.WEEKS = [
         { id: "w2s3t2", area: "Conditionals", type: "typed", stem: "___ (you / need) any help, please call reception.", accept: ["should you need"], reason: "Should + subject + verb is a formal \"If you need\"." },
         { id: "w2s3t3", area: "Conditionals", type: "typed", stem: "We'll miss the connection ___ the first flight leaves on time. (one word meaning \"if not\")", accept: ["unless"], reason: "Unless = if not." },
         { id: "w2s3t4", area: "Conditionals", type: "typed", stem: "Rewrite, keeping the meaning: \"If it hadn't been for her advice, I would have failed.\"", placeholder: "But for ...", accept: ["but for her advice"], reason: "But for + noun = if it hadn't been for." },
-        { id: "w2s3t5", area: "Conditionals", type: "typed", stem: "Rewrite, keeping the meaning: \"If I were you, I'd accept the offer.\"", placeholder: "Were ...", accept: ["were i you"], reason: "Drop if and put were first: \"Were I you, I'd accept the offer.\"" }
+        { id: "w2s3t5", area: "Conditionals", type: "typed", stem: "Rewrite, keeping the meaning: \"If I were you, I'd accept the offer.\"", placeholder: "Were ...", accept: ["were i you", "were i in your position", "were i in your place", "were i in your shoes"], reason: "Drop if and put were first: \"Were I you, I'd accept the offer.\"" }
       ]},
       { name: "Choose it", note: "Choose the best option.", items: [
         { id: "w2s3m1", area: "Conditionals", type: "mc", stem: "___ the weather improve, flights will resume this afternoon.", options: ["Should", "Had", "Were", "Unless"], reason: "Should + subject + verb = if. \"Were\" would need \"to improve\"." },
@@ -292,7 +292,7 @@ window.WEEKS = [
       { id: "w2f17", area: "Passives", type: "mc", stem: "We're having the kitchen ___ next week.", options: ["repainted", "repaint", "repainting", "to repaint"], reason: "Have + object + past participle when someone does a job for you." },
       { id: "w2f18", area: "Linking words", type: "mc", stem: "___ he had little experience, he got the job.", options: ["Although", "Despite", "However", "In spite of"], reason: "Although + clause. Despite and in spite of need a noun or -ing." },
       { id: "w2f19", area: "Non-defining relatives", type: "mc", stem: "The two candidates, neither of ___ had flown before, were nervous.", options: ["whom", "them", "who", "which"], reason: "After \"neither of\" in a relative clause, use whom for people." },
-      { id: "w2f20", area: "-ed and -ing adjectives", type: "mc", stem: "The results were ___; nobody had expected them.", options: ["surprising", "surprised", "surprise", "surprisingly"], reason: "The results cause the feeling, so -ing." }
+      { id: "w2f20", area: "-ed and -ing adjectives", type: "mc", stem: "The news of the merger was ___; nobody in the office saw it coming.", options: ["surprising", "surprised", "surprise", "surprisingly"], reason: "The news causes the feeling: -ing." }
     ]
   }
   ]
@@ -367,7 +367,7 @@ window.WEEKS = [
         { id: "w3d2t5", area: "Prepositions", type: "typed", stem: "He insisted ___ paying for dinner.", accept: ["on"], reason: "Insist on + -ing. Spanish \"insistir en\" pushes you towards in." }
       ]},
       { name: "Choose it", note: "Choose the best option.", items: [
-        { id: "w3d2m1", area: "Prepositions", type: "mc", stem: "Controllers are responsible ___ the safe flow of air traffic.", options: ["for", "of", "about", "with"], reason: "Responsible for something." },
+        { id: "w3d2m1", area: "Prepositions", type: "mc", stem: "She was very proud ___ her exam result.", options: ["of", "for", "with", "at"], reason: "Proud of something or someone." },
         { id: "w3d2m2", area: "Prepositions", type: "mc", stem: "I'm not very good ___ remembering names.", options: ["at", "in", "on", "for"], reason: "Good at something. Spanish \"bueno en\" pushes you towards in." },
         { id: "w3d2m3", area: "Prepositions", type: "mc", stem: "Were you aware ___ the new security rules?", options: ["of", "for", "with", "on"], reason: "Aware of something." },
         { id: "w3d2m4", area: "Prepositions", type: "mc", stem: "The airline apologised ___ the delay.", options: ["for", "of", "to", "with"], reason: "Apologise for something, apologise to someone." },
@@ -389,7 +389,7 @@ window.WEEKS = [
       <p><strong>The idea:</strong> a non-defining clause adds extra information between commas. Take it out and the sentence still works.</p>
       <div class="ex">Our manager, <strong>who</strong> joined in 2019, speaks four languages.</div>
       <table class="rt">
-        <tr><td><strong>who</strong></td><td>people</td><td>My mother, who lives in Varna, is visiting.</td></tr>
+        <tr><td><strong>who</strong></td><td>people</td><td>My dentist, who trained in Porto, is excellent.</td></tr>
         <tr><td><strong>which</strong></td><td>things</td><td>The contract, which we signed today, starts in March.</td></tr>
         <tr><td><strong>whose</strong></td><td>possession</td><td>The pilot, whose name I forget, was calm.</td></tr>
         <tr><td><strong>where</strong></td><td>places</td><td>Sintra, where we got married, is lovely.</td></tr>
@@ -402,7 +402,7 @@ window.WEEKS = [
         { id: "w3d3t2", area: "Non-defining relatives", type: "typed", stem: "The old terminal, ___ opened in the 1970s, is being rebuilt.", accept: ["which"], reason: "A thing, after a comma: which. Never that." },
         { id: "w3d3t3", area: "Non-defining relatives", type: "typed", stem: "The captain, ___ name I can't remember, was very calm.", accept: ["whose"], reason: "Possession (the captain's name): whose." },
         { id: "w3d3t4", area: "Non-defining relatives", type: "typed", stem: "We stayed in Sintra, ___ my parents got married.", accept: ["where"], reason: "A place, and \"got married\" needs no object: where." },
-        { id: "w3d3t5", area: "Non-defining relatives", type: "typed", stem: "Join the sentences: \"Ana is our team leader. She has twelve years' experience.\"", placeholder: "Ana, who ...", accept: ["who has twelve", "who has 12", "who's got twelve", "who has got twelve", "who's got 12", "who has got 12"], reason: "\"Ana, who has twelve years' experience, is our team leader.\" Who replaces she, so don't keep both." }
+        { id: "w3d3t5", area: "Non-defining relatives", type: "typed", stem: "Join the sentences: \"Ana is our team leader. She has twelve years' experience.\"", placeholder: "Ana, who ...", accept: ["who has twelve", "who has 12", "who's got twelve", "who has got twelve", "who's got 12", "who has got 12", "who is our team leader has twelve", "who's our team leader has twelve", "who is our team leader has 12", "who's our team leader has 12"], reason: "\"Ana, who has twelve years' experience, is our team leader.\" Who replaces she, so don't keep both." }
       ]},
       { name: "Choose it", note: "Choose the best option.", items: [
         { id: "w3d3m1", area: "Non-defining relatives", type: "mc", stem: "The contract, ___ we signed on Monday, starts in March.", options: ["which", "that", "what", "who"], reason: "A thing, after a comma: which." },
@@ -414,7 +414,7 @@ window.WEEKS = [
       { name: "Mix it", note: "Mixed exam-style questions.", items: [
         { id: "w3d3x1", area: "Modal perfects", type: "mc", stem: "He ___ at the meeting; he was in Paris all day.", options: ["can't have been", "mustn't have been", "needn't have been", "must have been"], reason: "Sure it didn't happen: can't have. Never mustn't have for deduction." },
         { id: "w3d3x2", area: "Modal perfects", type: "mc", stem: "Her phone is off and she isn't answering. Her battery ___ run out.", options: ["must have", "should have", "needn't have", "can't have"], reason: "The evidence makes you sure: must have. \"Should have\" is for criticism or regret." },
-        { id: "w3d3x3", area: "Collocations", type: "mc", stem: "I'd like to ask you to ___ me a small favour.", options: ["do", "make", "give", "take"], reason: "Do someone a favour. Spanish \"hacer un favor\" pushes you towards make." },
+        { id: "w3d3x3", area: "Collocations", type: "mc", stem: "I cooked, so it's your turn to ___ the washing-up.", options: ["do", "make", "give", "take"], reason: "Do the washing-up. Housework usually takes do." },
         { id: "w3d3x4", area: "Collocations", type: "mc", stem: "A run before work always ___ me good.", options: ["does", "makes", "gives", "takes"], reason: "Do someone good. A fixed phrase." },
         { id: "w3d3x5", area: "Prepositions", type: "mc", stem: "She's very interested ___ moving to Lisbon.", options: ["in", "on", "for", "about"], reason: "Interested in + -ing." }
       ]}
@@ -462,16 +462,16 @@ window.WEEKS = [
     goal: "By the end, you can use none of whom, most of which, in which and a final which in one sentence, without \"them\".",
     rule: `
       <table class="rt">
-        <tr><td><strong>number or amount + of whom / of which</strong></td><td>some, none, both, most, half, neither</td><td>She has three brothers, none <strong>of whom</strong> live here.</td></tr>
+        <tr><td><strong>number or amount + of whom / of which</strong></td><td>some, none, both, most, half, neither</td><td>I invited ten colleagues, most <strong>of whom</strong> came.</td></tr>
         <tr><td><strong>preposition + whom / which</strong></td><td>formal; informal puts the preposition at the end</td><td>The person <strong>to whom</strong> I spoke. (The person I spoke to.)</td></tr>
-        <tr><td><strong>, which</strong> for the whole idea</td><td>it refers to everything before the comma</td><td>The flight was cancelled, <strong>which</strong> meant another night.</td></tr>
-        <tr><td><strong>whose</strong></td><td>for people and things</td><td>A company <strong>whose</strong> profits doubled.</td></tr>
+        <tr><td><strong>, which</strong> for the whole idea</td><td>it refers to everything before the comma</td><td>She passed first time, <strong>which</strong> surprised everyone.</td></tr>
+        <tr><td><strong>whose</strong></td><td>for people and things</td><td>An airport <strong>whose</strong> runway is too short.</td></tr>
       </table>
       <p><strong>Your trap:</strong> "none of them". In a relative clause it makes two sentences joined only by a comma. Use <strong>none of whom</strong> for people and <strong>none of which</strong> for things. Never <s>of who</s> or <s>of that</s>.</p>
       <p class="es"><strong>Spanish helps here:</strong> "ninguno de los cuales" is none of whom or none of which, and "lo cual" is which.</p>`,
     sections: [
       { name: "Write it", note: "Type one word.", items: [
-        { id: "w3d5t1", area: "Non-defining relatives", type: "typed", stem: "She has three brothers, none of ___ live in Bulgaria now.", accept: ["whom"], reason: "People, after \"none of\" in a relative clause: whom. \"Them\" would make two sentences." },
+        { id: "w3d5t1", area: "Non-defining relatives", type: "typed", stem: "The course has six trainers, none of ___ speak Bulgarian.", accept: ["whom"], reason: "People, after \"none of\" in a relative clause: whom. \"Them\" would make two sentences." },
         { id: "w3d5t2", area: "Non-defining relatives", type: "typed", stem: "We looked at five flats, most of ___ were too expensive.", accept: ["which"], reason: "Things, after \"most of\" in a relative clause: which." },
         { id: "w3d5t3", area: "Non-defining relatives", type: "typed", stem: "The flight was cancelled, ___ meant we had to stay another night.", accept: ["which"], reason: "Which refers to the whole idea before the comma. Never that or what." },
         { id: "w3d5t4", area: "Non-defining relatives", type: "typed", stem: "The person to ___ you should send the form is Mr Ruiz.", accept: ["whom"], reason: "A person, straight after a preposition: whom." },
@@ -500,7 +500,7 @@ window.WEEKS = [
       <table class="rt">
         <tr><td><strong>Articles</strong></td><td>a / an for one of many and jobs; the for this exact one; nothing for things in general.</td><td>She's an engineer. The best hotel. Coffee keeps me awake.</td></tr>
         <tr><td><strong>Prepositions</strong></td><td>Learn them with the word, not from Spanish.</td><td>depend on, married to, good at, rely on</td></tr>
-        <tr><td><strong>Relatives</strong></td><td>After a comma: who, which, whose, where. Never that. None of whom, most of which.</td><td>Lisbon, where I lived, is lovely.</td></tr>
+        <tr><td><strong>Relatives</strong></td><td>After a comma: who, which, whose, where. Never that. None of whom, most of which.</td><td>Granada, where I studied, is lovely.</td></tr>
         <tr><td><strong>-ed / -ing</strong></td><td>-ed is how you feel; -ing is what causes it.</td><td>I was tired. It was a tiring day.</td></tr>
       </table>
       <p><strong>Also today:</strong> a spelling check on a Week 1 verb, and Despite from Week 1.</p>
@@ -539,11 +539,11 @@ window.WEEKS = [
       { id: "w3f04", area: "Near-synonyms", type: "mc", stem: "He ___ quickly at his phone and put it away again.", options: ["glanced", "gazed", "stared", "scrutinised"], reason: "A quick look, then away: glance." },
       { id: "w3f05", area: "Near-synonyms", type: "mc", stem: "The marathon runner ___ across the finish line and collapsed.", options: ["staggered", "strode", "strolled", "wandered"], reason: "Walking unsteadily, almost falling: stagger." },
       { id: "w3f06", area: "Near-synonyms", type: "mc", stem: "In the dark, she ___ at the map, trying to read the street names.", options: ["peered", "glanced", "gazed", "glimpsed"], reason: "Hard to see, so looking closely: peer." },
-      { id: "w3f07", area: "Collocations", type: "mc", stem: "We're ___ good progress with the new system.", options: ["making", "doing", "taking", "giving"], reason: "Make progress." },
+      { id: "w3f07", area: "Collocations", type: "mc", stem: "Please ___ an effort to arrive on time tomorrow.", options: ["make", "do", "take", "give"], reason: "Make an effort. A fixed phrase." },
       { id: "w3f08", area: "Collocations", type: "mc", stem: "He's ___ a lot of overtime this month.", options: ["doing", "making", "taking", "giving"], reason: "Do overtime. Work and tasks usually take do." },
       { id: "w3f09", area: "Collocations", type: "mc", stem: "It's your turn to ___ the shopping this week.", options: ["do", "make", "take", "give"], reason: "Do the shopping. Spanish \"hacer la compra\" pushes you towards make." },
       { id: "w3f10", area: "Mixed conditionals", type: "mc", stem: "If she had accepted the offer, she ___ in Dubai now.", options: ["would be living", "would have lived", "will live", "had lived"], reason: "Past condition, but \"now\" makes the result present: would be + -ing." },
-      { id: "w3f11", area: "Mixed conditionals", type: "mc", stem: "If I were more organised, I ___ my passport at home last week.", options: ["wouldn't have left", "wouldn't leave", "won't leave", "hadn't left"], reason: "Disorganised in general (present), result last week (past): would have + past participle." },
+      { id: "w3f11", area: "Mixed conditionals", type: "mc", stem: "If he weren't so careless, he ___ his laptop on the train last week.", options: ["wouldn't have left", "wouldn't leave", "won't leave", "hadn't left"], reason: "Careless in general (present), result last week (past): would have + past participle." },
       { id: "w3f12", area: "Mixed conditionals", type: "mc", stem: "If they hadn't cancelled our flight, we ___ in Sofia at this moment.", options: ["would be", "would have been", "will be", "had been"], reason: "\"At this moment\" makes the result present: would + verb." },
       { id: "w3f13", area: "Articles", type: "mc", stem: "She's ___ honest person; you can trust her.", options: ["an", "a", "the", "one"], reason: "One of many: a or an. The h in honest is silent, so an." },
       { id: "w3f14", area: "Articles", type: "mc", stem: "Which sentence is correct?", options: ["Most people find it hard to sleep on planes.", "The most people find it hard to sleep on planes.", "Most of people find it hard to sleep on planes.", "Most the people find it hard to sleep on planes."], reason: "People in general: most people, no article. \"Most of\" needs the: most of the people on this flight." },
