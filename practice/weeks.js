@@ -557,5 +557,271 @@ window.WEEKS = [
   }
   ]
 },
-{ week: 4, title: "Week 4", dates: "4 to 10 January", focus: "Daily 10 minutes: review and strengths", locked: true }
+{
+  week: 4,
+  title: "Week 4",
+  dates: "4 to 10 January",
+  focus: "Daily 10 minutes: mixed conditionals, near-synonyms, to + -ing, wishes and regrets",
+  daily: true,
+  sets: [
+  {
+    id: "w4d1", opens: "2027-01-04", day: "Monday 4 January", title: "Mixed conditionals: what's true now", minutes: 10,
+    goal: "By the end, you can choose between \"would do\", \"would be doing\" and \"would have done\" by asking when the result happens.",
+    rule: `
+      <p><strong>Ask two questions:</strong> when is the condition? When is the result? Answer them separately.</p>
+      <table class="rt">
+        <tr><td><strong>Result in progress right now</strong></td><td>would be + -ing</td><td>If I'd stayed in Sofia, I'd <strong>be studying</strong> law now.</td></tr>
+        <tr><td><strong>Result true now (a state)</strong></td><td>would + verb</td><td>If I'd stayed in Sofia, I'd <strong>know</strong> more people there.</td></tr>
+        <tr><td><strong>Result finished in the past</strong></td><td>would have + past participle</td><td>If I liked skiing, I'd <strong>have gone</strong> with them last week.</td></tr>
+      </table>
+      <p><strong>The condition:</strong> if it's a general fact about you (a skill, a habit, your personality), use the past simple: "If I <strong>liked</strong> skiing". Not the past continuous, and not the past perfect.</p>
+      <p><strong>Your trap:</strong> with "right now" and an action, "would + verb" isn't enough. You need <strong>be + -ing</strong>.</p>
+      <p class="es"><strong>Spanish helps here:</strong> "ahora estaría estudiando" is "I'd be studying now". Same structure, same logic.</p>`,
+    sections: [
+      { name: "Write it", note: "Type the verb in the correct form.", items: [
+        { id: "w4d1t1", area: "Mixed conditionals", type: "typed", stem: "If we hadn't missed the ferry, we ___ (walk) along the beach right now.", accept: ["would be walking", "we'd be walking", "could be walking", "might be walking"], reason: "\"Right now\" and an action in progress: would be + -ing." },
+        { id: "w4d1t2", area: "Mixed conditionals", type: "typed", stem: "I'm a terrible cook. If I ___ (cook) better, I would have invited everyone to dinner last weekend.", accept: ["cooked", "could cook"], reason: "A general fact about me, so the condition is past simple, even though the result is last weekend." },
+        { id: "w4d1t3", area: "Mixed conditionals", type: "typed", stem: "If he had worn a helmet, he ___ (not / be) in hospital now.", accept: ["wouldn't be", "would not be", "might not be"], reason: "Past condition, and the result is a state now: wouldn't + be." },
+        { id: "w4d1t4", area: "Mixed conditionals", type: "typed", stem: "If he ___ (not / have) two small children, he would have applied for the night job last year.", accept: ["didn't have"], reason: "He has children in general, so the condition is past simple: didn't have." },
+        { id: "w4d1t5", area: "Mixed conditionals", type: "typed", stem: "Rewrite, keeping the meaning: \"I didn't save any money, so I'm not travelling this month.\"", placeholder: "If I had saved some money, I ...", accept: ["would be travelling", "I'd be travelling", "could be travelling", "might be travelling", "would be traveling", "I'd be traveling", "could be traveling"], reason: "\"I'm not travelling\" becomes \"I would be travelling\". Keep the -ing form." }
+      ]},
+      { name: "Choose it", note: "Choose the best option.", items: [
+        { id: "w4d1m1", area: "Mixed conditionals", type: "mc", stem: "You're shivering. If you had brought a coat, you ___ so cold now.", options: ["wouldn't be", "wouldn't have been", "won't be", "weren't"], reason: "\"Now\" makes the result present: wouldn't + be." },
+        { id: "w4d1m2", area: "Mixed conditionals", type: "mc", stem: "If I had studied medicine, I ___ in a hospital these days instead of a bank.", options: ["would be working", "would have worked", "will be working", "had been working"], reason: "\"These days\" makes the result present and in progress: would be + -ing." },
+        { id: "w4d1m3", area: "Mixed conditionals", type: "mc", stem: "He's not a morning person. If he ___, he would have joined us for yesterday's 6 am run.", options: ["were", "would be", "will be", "is"], reason: "A general fact about him, so the condition is past: if he were." },
+        { id: "w4d1m4", area: "Mixed conditionals", type: "mc", stem: "If they spoke Portuguese, they ___ the announcement at the station this morning.", options: ["would have understood", "would understand", "will understand", "had understood"], reason: "They don't speak it in general, but the announcement is finished: would have + past participle." },
+        { id: "w4d1m5", area: "Mixed conditionals", type: "mc", stem: "Which sentence is correct?", options: ["If I had set an alarm, I wouldn't be running for the bus now.", "If I had set an alarm, I wouldn't have been running for the bus now.", "If I would have set an alarm, I wouldn't be running for the bus now.", "If I had set an alarm, I won't be running for the bus now."], reason: "Past condition (had set), result in progress now (wouldn't be running). Never \"would\" in the if half." }
+      ]},
+      { name: "Mix it", note: "Mixed exam-style questions.", items: [
+        { id: "w4d1x1", area: "To + -ing", type: "mc", stem: "She has devoted her whole career to ___ young pilots.", options: ["training", "train", "trained", "be trained"], reason: "Devote something to + -ing. To is a preposition here." },
+        { id: "w4d1x2", area: "To + -ing", type: "mc", stem: "There's no alternative to ___ the whole report again.", options: ["writing", "write", "wrote", "be written"], reason: "\"An alternative to\" + noun or -ing." },
+        { id: "w4d1x3", area: "Near-synonyms", type: "mc", stem: "He ___ a figure at the window, but it was gone in a second.", options: ["glimpsed", "scrutinised", "gazed", "stared"], reason: "Seen for a moment: glimpse. The others take longer, and gaze and stare need \"at\"." },
+        { id: "w4d1x4", area: "Near-synonyms", type: "mc", stem: "The tourists ___ around the market for hours, stopping at any stall they liked.", options: ["wandered", "dashed", "strode", "staggered"], reason: "No fixed direction and no hurry: wander." },
+        { id: "w4d1x5", area: "Non-defining relatives", type: "mc", stem: "She manages fifteen people, most of ___ are older than her.", options: ["whom", "them", "who", "which"], reason: "People, after \"most of\" in a relative clause: whom. \"Them\" would make two sentences." }
+      ]}
+    ]
+  },
+  {
+    id: "w4d2", opens: "2027-01-05", day: "Tuesday 5 January", title: "Looking and moving: type and spell them", minutes: 10,
+    goal: "By the end, you can produce the right verb of looking or moving yourself, spelt correctly in the past.",
+    rule: `
+      <p><strong>You can already recognise these verbs.</strong> Today you produce them. Ask: how long? how carefully? how fast? why?</p>
+      <table class="rt">
+        <tr><td><strong>Quick look</strong></td><td>glance: on purpose. glimpse: by chance, for a moment.</td></tr>
+        <tr><td><strong>Long look</strong></td><td>stare: fixed, sometimes rude. gaze: with admiration or in thought.</td></tr>
+        <tr><td><strong>Difficult look</strong></td><td>peer: dark, foggy or far away. squint: half-closed eyes, for bright light or tiny text. scrutinise: every detail.</td></tr>
+        <tr><td><strong>Slow walk</strong></td><td>stroll: for pleasure. wander: no direction.</td></tr>
+        <tr><td><strong>Strong or fast</strong></td><td>stride: long, confident steps. dash: in a hurry.</td></tr>
+        <tr><td><strong>No control</strong></td><td>stagger: almost falling. slump: drop into a seat. fidget: small nervous movements.</td></tr>
+      </table>
+      <p><strong>Spelling in the past:</strong></p>
+      <ul class="plain">
+        <li>stagger has a double g from the start: stag + ger, then add -ed. Three beats when you spell it: stag, ger, ed.</li>
+        <li>fidget keeps one t before -ed.</li>
+        <li>stroll keeps its double l: strolled.</li>
+        <li>stride is irregular: strode.</li>
+      </ul>
+      <p class="es"><strong>Spanish trap:</strong> "mirar" and "andar" need an extra phrase in Spanish ("de reojo", "sin rumbo"). English puts that meaning inside the verb.</p>`,
+    bank: ["glance", "glimpse", "stare", "gaze", "peer", "squint", "scrutinise", "stroll", "wander", "stride", "stagger", "dash", "slump", "fidget"],
+    sections: [
+      { name: "Write it", note: "Choose a word from the list and put it in the past.", items: [
+        { id: "w4d2t1", area: "Near-synonyms", type: "typed", stem: "He felt dizzy, stood up and ___ to the nearest chair, almost falling twice.", accept: ["staggered"], reason: "Unsteady, almost falling: stagger. Spelling: double g, then -ered." },
+        { id: "w4d2t2", area: "Near-synonyms", type: "typed", stem: "She was so nervous before the interview that she ___ with her ring the whole time.", accept: ["fidgeted"], reason: "Small nervous movements: fidget. One t before -ed: fidgeted." },
+        { id: "w4d2t3", area: "Near-synonyms", type: "typed", stem: "She ___ into the dark cupboard, trying to find the fuse box.", accept: ["peered"], reason: "Dark, so hard to see: peer. Squint is for bright light or tiny text." },
+        { id: "w4d2t4", area: "Near-synonyms", type: "typed", stem: "The lawyer ___ every line of the agreement before letting her client sign.", accept: ["scrutinised", "scrutinized"], reason: "Every detail, carefully: scrutinise." },
+        { id: "w4d2t5", area: "Near-synonyms", type: "typed", stem: "The news was bad. He ___ into his chair with his head in his hands.", accept: ["slumped"], reason: "Dropped heavily into a seat: slump." }
+      ]},
+      { name: "Choose it", note: "Choose the best option.", items: [
+        { id: "w4d2m1", area: "Near-synonyms", type: "mc", stem: "We had an hour before dinner, so we ___ along the river, enjoying the evening sun.", options: ["strolled", "strode", "dashed", "staggered"], reason: "Slowly, for pleasure: stroll." },
+        { id: "w4d2m2", area: "Near-synonyms", type: "mc", stem: "Don't ___ at people on the metro! It's rude.", options: ["stare", "glance", "glimpse", "squint"], reason: "A long, fixed look that makes people uncomfortable: stare." },
+        { id: "w4d2m3", area: "Near-synonyms", type: "mc", stem: "The print on the label was so tiny that I had to ___ to read the ingredients.", options: ["squint", "gaze", "glimpse", "stroll"], reason: "Tiny text, half-closed eyes: squint." },
+        { id: "w4d2m4", area: "Near-synonyms", type: "mc", stem: "She ___ at the sunset for so long that her coffee went cold.", options: ["gazed", "glanced", "glimpsed", "peeped"], reason: "A long look with admiration: gaze." },
+        { id: "w4d2m5", area: "Near-synonyms", type: "mc", stem: "Furious, the manager ___ past reception and straight into the director's office.", options: ["strode", "strolled", "wandered", "fidgeted"], reason: "Long, determined steps: stride (past: strode)." }
+      ]},
+      { name: "Mix it", note: "Mixed exam-style questions.", items: [
+        { id: "w4d2x1", area: "Mixed conditionals", type: "mc", stem: "If you had charged your phone last night, you ___ mine now.", options: ["wouldn't be using", "wouldn't have used", "won't use", "hadn't used"], reason: "\"Now\" and an action in progress: wouldn't be + -ing." },
+        { id: "w4d2x2", area: "Mixed conditionals", type: "mc", stem: "If she had a bigger car, she ___ us all to the airport last night.", options: ["would have driven", "would drive", "will drive", "had driven"], reason: "Her car is small in general (present), and the trip was last night (past): would have + past participle." },
+        { id: "w4d2x3", area: "To + -ing", type: "mc", stem: "In addition to ___ the phones, she manages the director's diary.", options: ["answering", "answer", "answered", "be answered"], reason: "\"In addition to\" + noun or -ing." },
+        { id: "w4d2x4", area: "Unreal past", type: "mc", stem: "I'm hopeless at maths. If only I ___ better with numbers!", options: ["were", "am", "will be", "have been"], reason: "A wish about now: if only + past." },
+        { id: "w4d2x5", area: "Inversion", type: "mc", stem: "No sooner ___ down than the phone rang.", options: ["had I sat", "I had sat", "did I sat", "I sat"], reason: "\"No sooner\" at the start triggers inversion: had + subject + past participle." }
+      ]}
+    ]
+  },
+  {
+    id: "w4d3", opens: "2027-01-06", day: "Wednesday 6 January", title: "To + -ing: make it automatic", minutes: 10, summary: true,
+    goal: "By the end, you can test any \"to\" in two seconds and write the right form without stopping to think.",
+    rule: `
+      <p><strong>The two-second test:</strong> put <em>it</em> after <em>to</em>.</p>
+      <table class="rt">
+        <tr><td>"I'm committed to <strong>it</strong>." Sounds right.</td><td>To is a preposition: use <strong>-ing</strong>.</td><td>I'm committed to <strong>finishing</strong>.</td></tr>
+        <tr><td>"I decided to <strong>it</strong>." Sounds wrong.</td><td>To belongs to the infinitive: use the <strong>verb</strong>.</td><td>I decided to <strong>finish</strong>.</td></tr>
+      </table>
+      <p><strong>To + -ing:</strong> look forward to, be or get used to, object to, be opposed to, admit to, when it comes to, with a view to, come close to.</p>
+      <p><strong>To + verb:</strong> used to (past habit), decide to, tend to, would like to, be likely to, be able to.</p>
+      <p><strong>Your trap:</strong> you know this rule, but the base form slips out when you type. After each answer today, run the <em>it</em> test before you press Check.</p>
+      <p class="es"><strong>Spanish trap:</strong> after "a", Spanish always uses the infinitive: "me opongo a <em>pagar</em>". English says "I'm opposed to <em>paying</em>".</p>`,
+    sections: [
+      { name: "Write it", note: "Type the verb in the correct form.", items: [
+        { id: "w4d3t1", area: "To + -ing", type: "typed", stem: "I look forward to ___ (meet) your parents next month.", accept: ["meeting"], reason: "\"I look forward to it\" works, so to is a preposition: -ing." },
+        { id: "w4d3t2", area: "To + -ing", type: "typed", stem: "When it comes to ___ (plan) a trip, nobody beats my sister.", accept: ["planning"], reason: "\"When it comes to\" + -ing. Spelling: double n." },
+        { id: "w4d3t3", area: "To + -ing", type: "typed", stem: "My grandmother used to ___ (sing) while she cooked.", accept: ["sing"], reason: "A past habit, with no \"be\": used to + verb." },
+        { id: "w4d3t4", area: "To + -ing", type: "typed", stem: "He admitted to ___ (break) the window.", accept: ["breaking", "having broken"], reason: "\"He admitted to it\" works, so -ing." },
+        { id: "w4d3t5", area: "To + -ing", type: "typed", stem: "Rewrite with USED, keeping the meaning: \"Getting up early isn't normal for me yet.\"", placeholder: "I'm not ...", accept: ["used to getting up"], reason: "\"I'm not used to getting up early yet.\" Be used to + -ing." }
+      ]},
+      { name: "Choose it", note: "Choose the best option.", items: [
+        { id: "w4d3m1", area: "To + -ing", type: "mc", stem: "The residents are opposed to ___ a third runway.", options: ["building", "build", "built", "be built"], reason: "\"Opposed to it\" works, so -ing." },
+        { id: "w4d3m2", area: "To + -ing", type: "mc", stem: "She tends to ___ too fast when she's nervous.", options: ["talk", "talking", "talked", "be talked"], reason: "\"She tends to it\" doesn't work, so to belongs to the infinitive." },
+        { id: "w4d3m3", area: "To + -ing", type: "mc", stem: "He took the course with a view to ___ his own business.", options: ["starting", "start", "started", "have started"], reason: "\"With a view to\" + -ing means with the aim of doing something. It's formal." },
+        { id: "w4d3m4", area: "To + -ing", type: "mc", stem: "We came close to ___ the whole trip.", options: ["cancelling", "cancel", "cancelled", "have cancelled"], reason: "\"Come close to\" + noun or -ing." },
+        { id: "w4d3m5", area: "To + -ing", type: "mc", stem: "Which sentence is correct?", options: ["I'm used to sharing an office.", "I'm used to share an office.", "I used to sharing an office.", "I'm use to sharing an office."], reason: "Be used to + -ing: it's normal for me." }
+      ]},
+      { name: "Mix it", note: "Mixed exam-style questions.", items: [
+        { id: "w4d3x1", area: "Near-synonyms", type: "mc", stem: "Hit on the head by the ball, the goalkeeper ___ a few steps and fell.", options: ["staggered", "strolled", "strode", "wandered"], reason: "Unsteady, then falling: stagger." },
+        { id: "w4d3x2", area: "Near-synonyms", type: "mc", stem: "I ___ at the clock for a second and went straight back to my answers.", options: ["glanced", "gazed", "stared", "squinted"], reason: "One second, then away: glance." },
+        { id: "w4d3x3", area: "Mixed conditionals", type: "mc", stem: "If I had known you were vegetarian, I ___ steak right now.", options: ["wouldn't be cooking", "wouldn't have cooked", "won't be cooking", "hadn't cooked"], reason: "\"Right now\" and an action in progress: wouldn't be + -ing." },
+        { id: "w4d3x4", area: "Mixed conditionals", type: "mc", stem: "If our flat weren't so small, we ___ the party there last Saturday.", options: ["would have held", "would hold", "will hold", "had held"], reason: "The flat is small in general, and the party was last Saturday: would have + past participle." },
+        { id: "w4d3x5", area: "Linking words", type: "mc", stem: "___ being the youngest on the team, she has the most experience.", options: ["Despite", "Although", "Even though", "However"], reason: "Despite + noun or -ing. Although and even though need a subject and a verb." }
+      ]}
+    ]
+  },
+  {
+    id: "w4d4", opens: "2027-01-07", day: "Thursday 7 January", title: "Verbs of speaking", minutes: 10,
+    goal: "By the end, you can tell verbs of speaking apart by asking: how loud, how sure, and why?",
+    rule: `
+      <p><strong>A new family, same method.</strong> Ask: how loud? how sure? what's the speaker trying to do?</p>
+      <div class="cols">
+        <div><strong>Words</strong><ul class="plain">
+          <li>whisper</li><li>yell</li><li>stammer</li><li>grumble</li><li>boast</li><li>hint</li><li>blurt out</li><li>nag</li><li>gossip</li><li>confess</li></ul></div>
+        <div><strong>Definitions</strong><ul class="plain">
+          <li>speak very quietly</li><li>shout very loudly</li><li>speak with pauses and repeated sounds, often from nerves</li><li>complain in a bad-tempered way, but not officially</li><li>talk too proudly about yourself</li><li>say something indirectly</li><li>say something suddenly, without thinking</li><li>keep telling someone to do something until it annoys them</li><li>talk about other people's private lives</li><li>admit you did something wrong</li></ul></div>
+      </div>
+      <p><strong>Grammar to notice:</strong> confess <strong>to</strong> + -ing. Nag <strong>someone to do</strong> something. Boast, grumble and gossip <strong>about</strong> something.</p>
+      <p class="es"><strong>Spanish trap:</strong> Spanish often adds a phrase: "hablar en voz baja", "decir sin pensar". English has one verb for each.</p>`,
+    bank: ["whisper", "yell", "stammer", "grumble", "boast", "hint", "blurt out", "nag", "gossip", "confess"],
+    sections: [
+      { name: "Write it", note: "Choose a word from the list and put it in the correct form.", items: [
+        { id: "w4d4t1", area: "Near-synonyms", type: "typed", stem: "She ___ the answer in my ear so that nobody else could hear.", accept: ["whispered"], reason: "Very quietly: whisper." },
+        { id: "w4d4t2", area: "Near-synonyms", type: "typed", stem: "He loves talking about himself. All evening he ___ that he owned three houses and a yacht.", accept: ["boasted"], reason: "Talking too proudly about himself: boast." },
+        { id: "w4d4t3", area: "Near-synonyms", type: "typed", stem: "She didn't say it directly, but she ___ that she was looking for a new job.", accept: ["hinted"], reason: "Indirectly: hint." },
+        { id: "w4d4t4", area: "Near-synonyms", type: "typed", stem: "My flatmate keeps ___ me to clean the kitchen. It's the fifth time today!", accept: ["nagging"], reason: "Telling someone again and again: nag. Keep + -ing, and double g." },
+        { id: "w4d4t5", area: "Near-synonyms", type: "typed", stem: "\"I, I, I don't know,\" he ___, going red.", accept: ["stammered"], reason: "Repeated sounds from nerves: stammer. Double m, then -ered." }
+      ]},
+      { name: "Choose it", note: "Choose the best option.", items: [
+        { id: "w4d4m1", area: "Near-synonyms", type: "mc", stem: "The party was a secret, but she forgot and ___ the date in front of everyone.", options: ["blurted out", "grumbled", "hinted", "boasted"], reason: "Suddenly, without thinking: blurt out." },
+        { id: "w4d4m2", area: "Near-synonyms", type: "mc", stem: "\"Get off the runway!\" he ___ over the noise of the engines.", options: ["yelled", "whispered", "hinted", "confessed"], reason: "Very loudly, to be heard: yell." },
+        { id: "w4d4m3", area: "Near-synonyms", type: "mc", stem: "He finally ___ to eating the last piece of cake.", options: ["confessed", "boasted", "hinted", "grumbled"], reason: "Admitted he did something wrong: confess to + -ing." },
+        { id: "w4d4m4", area: "Near-synonyms", type: "mc", stem: "They spent the whole lunch break ___ about who was dating whom.", options: ["gossiping", "stammering", "nagging", "confessing"], reason: "Other people's private lives: gossip." },
+        { id: "w4d4m5", area: "Near-synonyms", type: "mc", stem: "The passengers ___ about the cold food, but nobody made a formal complaint.", options: ["grumbled", "boasted", "hinted", "confessed"], reason: "Unhappy, but not official: grumble." }
+      ]},
+      { name: "Mix it", note: "Mixed exam-style questions.", items: [
+        { id: "w4d4x1", area: "To + -ing", type: "mc", stem: "What do you say to ___ out for dinner on Friday?", options: ["going", "go", "gone", "be going"], reason: "\"What do you say to\" + noun or -ing is a suggestion. \"What do you say to it?\" works." },
+        { id: "w4d4x2", area: "To + -ing", type: "mc", stem: "He plays well already, but he's dedicated to ___ even better.", options: ["getting", "get", "got", "be got"], reason: "\"Dedicated to it\" works, so -ing." },
+        { id: "w4d4x3", area: "Mixed conditionals", type: "mc", stem: "If I hadn't eaten so much at lunch, I ___ so sleepy now.", options: ["wouldn't feel", "wouldn't have felt", "won't feel", "didn't feel"], reason: "Past condition, state now: wouldn't + verb." },
+        { id: "w4d4x4", area: "Unreal past", type: "mc", stem: "I can't pay my rent. I wish I ___ so much on that phone last week.", options: ["hadn't spent", "didn't spend", "wouldn't spend", "haven't spent"], reason: "A regret about last week: wish + past perfect." },
+        { id: "w4d4x5", area: "Passives", type: "mc", stem: "The new terminal is expected ___ by the end of next year.", options: ["to be completed", "completing", "that it completes", "be completed"], reason: "Is expected + to be + past participle." }
+      ]}
+    ]
+  },
+  {
+    id: "w4d5", opens: "2027-01-08", day: "Friday 8 January", title: "Wishes and regrets", minutes: 10,
+    goal: "By the end, you can write a wish about now and a regret about the past without mixing the two forms.",
+    rule: `
+      <p><strong>One question decides it:</strong> is it about now, or is it finished?</p>
+      <table class="rt">
+        <tr><td><strong>Now</strong></td><td>wish / if only + past simple</td><td>I wish I <strong>had</strong> more time. (I don't.)</td></tr>
+        <tr><td><strong>Finished</strong></td><td>wish / if only + had + past participle</td><td>I wish I <strong>had taken</strong> a photo. (I didn't.)</td></tr>
+        <tr><td><strong>You want a change</strong></td><td>wish + someone or something + would</td><td>I wish he <strong>would listen</strong>.</td></tr>
+        <tr><td><strong>You want someone else to act</strong></td><td>I'd rather you / it's time you + past simple</td><td>I'd rather you <strong>paid</strong> now.</td></tr>
+      </table>
+      <p><strong>Your trap:</strong> the negative regret. It's <strong>hadn't + past participle</strong>: "I wish I hadn't gone." Never <s>didn't went</s>, and never <s>didn't gone</s>.</p>
+      <p class="es"><strong>Spanish helps here:</strong> "ojalá tuviera" is I wish I had. "Ojalá hubiera hecho" is I wish I had done.</p>`,
+    sections: [
+      { name: "Write it", note: "Type the verb in the correct form.", items: [
+        { id: "w4d5t1", area: "Unreal past", type: "typed", stem: "I wish I ___ (not / eat) that second pizza. I feel terrible.", accept: ["hadn't eaten", "had not eaten"], reason: "It's finished, so it's a regret: hadn't + past participle." },
+        { id: "w4d5t2", area: "Unreal past", type: "typed", stem: "I wish I ___ (know) how to swim. I'm too scared to go in the sea.", accept: ["knew"], reason: "It's about now: wish + past simple." },
+        { id: "w4d5t3", area: "Unreal past", type: "typed", stem: "If only we ___ (leave) ten minutes earlier! The gate has just closed.", accept: ["had left", "we'd left"], reason: "It's finished: if only + had + past participle." },
+        { id: "w4d5t4", area: "Unreal past", type: "typed", stem: "I'd rather you ___ (not / call) me at work. My boss doesn't like it.", accept: ["didn't call"], reason: "Would rather + another person + past simple." },
+        { id: "w4d5t5", area: "Unreal past", type: "typed", stem: "Rewrite with WISH, keeping the meaning: \"I regret telling him my password.\"", placeholder: "I wish I ...", accept: ["hadn't told", "had not told", "had never told"], reason: "\"I wish I hadn't told him my password.\" A finished action: past perfect." }
+      ]},
+      { name: "Choose it", note: "Choose the best option.", items: [
+        { id: "w4d5m1", area: "Unreal past", type: "mc", stem: "It's high time you ___ to bed. You have an exam tomorrow.", options: ["went", "will go", "have gone", "are going"], reason: "It's high time + subject + past simple." },
+        { id: "w4d5m2", area: "Unreal past", type: "mc", stem: "I wish it ___ raining. I want to go for a walk.", options: ["would stop", "will stop", "stops", "has stopped"], reason: "You want a change you can't control: wish + would." },
+        { id: "w4d5m3", area: "Unreal past", type: "mc", stem: "She speaks to me as though I ___ a child, and I'm forty!", options: ["were", "will be", "am being", "would be"], reason: "It isn't true, so as though + past: were." },
+        { id: "w4d5m4", area: "Unreal past", type: "mc", stem: "If only he ___ a doctor sooner. He'd be fine now.", options: ["had seen", "has seen", "would see", "sees"], reason: "A regret about the past: if only + past perfect." },
+        { id: "w4d5m5", area: "Unreal past", type: "mc", stem: "Which sentence is correct?", options: ["I wish I hadn't lent him my car.", "I wish I didn't lent him my car.", "I wish I haven't lent him my car.", "I wish I hadn't lend him my car."], reason: "Hadn't + past participle: lend, lent, lent." }
+      ]},
+      { name: "Mix it", note: "Mixed exam-style questions.", items: [
+        { id: "w4d5x1", area: "Near-synonyms", type: "mc", stem: "He never stops ___ about how much he earns and how brilliant he is.", options: ["boasting", "nagging", "stammering", "confessing"], reason: "Talking too proudly about himself: boast." },
+        { id: "w4d5x2", area: "Near-synonyms", type: "mc", stem: "The students ___ at the back of the library so that they didn't disturb anyone.", options: ["whispered", "yelled", "grumbled", "boasted"], reason: "Very quietly: whisper." },
+        { id: "w4d5x3", area: "Mixed conditionals", type: "mc", stem: "If you hadn't helped me move last weekend, I ___ boxes now.", options: ["would still be carrying", "would still have carried", "will still be carrying", "had still carried"], reason: "\"Now\" and an action in progress: would be + -ing." },
+        { id: "w4d5x4", area: "Non-defining relatives", type: "mc", stem: "He has written four novels, two of ___ have become films.", options: ["which", "them", "whom", "that"], reason: "Things, after \"two of\" in a relative clause: which." },
+        { id: "w4d5x5", area: "Phrasal verbs", type: "mc", stem: "We've ___ milk. Can you buy some on your way home?", options: ["run out of", "run into", "run over", "run through"], reason: "There's none left: run out of something." }
+      ]}
+    ]
+  },
+  {
+    id: "w4d6", opens: "2027-01-09", day: "Saturday 9 January", title: "Week 4 review", minutes: 10, summary: true,
+    goal: "By the end, you can use this week's points together, the way the exam mixes them.",
+    rule: `
+      <table class="rt">
+        <tr><td><strong>Mixed conditionals</strong></td><td>When is the result? Right now and in progress: would be + -ing.</td><td>If I'd slept, I'd be smiling now.</td></tr>
+        <tr><td><strong>To + -ing</strong></td><td>Put <em>it</em> after <em>to</em>. If it works, use -ing.</td><td>She objects to waiting.</td></tr>
+        <tr><td><strong>Wishes</strong></td><td>Now: past simple. Finished: had + past participle.</td><td>I wish I'd asked.</td></tr>
+        <tr><td><strong>Of whom, of which</strong></td><td>One sentence with a comma: never them.</td><td>Two friends, both of whom are nurses.</td></tr>
+        <tr><td><strong>Near-synonyms</strong></td><td>How long, how fast, how loud, why?</td><td>glance or gaze, hint or boast</td></tr>
+      </table>
+      <p><strong>In tomorrow's mock:</strong> if you can rule out even one option, answer. Don't leave it blank.</p>
+      <p class="es"><strong>Spanish check:</strong> translate the time, not the words. "Ahora estaría" is would be.</p>`,
+    sections: [
+      { name: "Write it", note: "Type the missing word, or put the word in brackets in the correct form.", items: [
+        { id: "w4d6t1", area: "Mixed conditionals", type: "typed", stem: "If I hadn't changed jobs, I ___ (still / live) in Porto now.", accept: ["would still be living", "I'd still be living", "would still live", "I'd still live"], reason: "Past condition, result now: would still be living." },
+        { id: "w4d6t2", area: "To + -ing", type: "typed", stem: "She's not used to ___ (drive) in the snow.", accept: ["driving"], reason: "Be used to + -ing." },
+        { id: "w4d6t3", area: "Non-defining relatives", type: "typed", stem: "I have two managers, neither of ___ answers emails.", accept: ["whom"], reason: "People, after \"neither of\" in a relative clause: whom." },
+        { id: "w4d6t4", area: "Near-synonyms", type: "typed", stem: "Bored and restless, the boys ___ (fidget) all through the speech.", accept: ["fidgeted"], reason: "Small restless movements. Spelling: one t before -ed." },
+        { id: "w4d6t5", area: "Unreal past", type: "typed", stem: "If only I ___ (bring) an umbrella! I'm soaked.", accept: ["had brought", "I'd brought"], reason: "A regret about something finished: had + past participle (bring, brought, brought)." }
+      ]},
+      { name: "Choose it", note: "Choose the best option.", items: [
+        { id: "w4d6m1", area: "Mixed conditionals", type: "mc", stem: "If she weren't allergic to cats, she ___ that kitten last week.", options: ["would have adopted", "would adopt", "will adopt", "had adopted"], reason: "Allergic in general, and last week is finished: would have + past participle." },
+        { id: "w4d6m2", area: "To + -ing", type: "mc", stem: "I'm really looking forward to ___ a week off.", options: ["having", "have", "had", "be having"], reason: "Look forward to + -ing." },
+        { id: "w4d6m3", area: "Near-synonyms", type: "mc", stem: "\"I was the best player they ever had,\" he ___.", options: ["boasted", "stammered", "grumbled", "nagged"], reason: "Talking too proudly about himself: boast." },
+        { id: "w4d6m4", area: "Linking words", type: "mc", stem: "___ the instructions were clear, several people made mistakes.", options: ["Although", "Despite", "However", "In spite of"], reason: "Although + subject + verb. Despite and in spite of need a noun or -ing." },
+        { id: "w4d6m5", area: "Non-defining relatives", type: "mc", stem: "My brother failed his driving test again, ___ didn't surprise anyone.", options: ["which", "that", "what", "who"], reason: "Which refers to the whole idea before the comma." }
+      ]},
+      { name: "Mix it", note: "Mixed exam-style questions.", items: [
+        { id: "w4d6x1", area: "Near-synonyms", type: "mc", stem: "After two hours of questions, he finally ___ to the crime.", options: ["confessed", "boasted", "hinted", "grumbled"], reason: "Admitted he did it: confess to something." },
+        { id: "w4d6x2", area: "Near-synonyms", type: "mc", stem: "She ___ down the corridor, confident and in control.", options: ["strode", "staggered", "fidgeted", "slumped"], reason: "Long, confident steps: stride (past: strode)." },
+        { id: "w4d6x3", area: "Modal perfects", type: "mc", stem: "The shop ___ closed already; it's only three o'clock and I can see customers inside.", options: ["can't have", "mustn't have", "needn't have", "must have"], reason: "Sure it didn't happen: can't have." },
+        { id: "w4d6x4", area: "Prepositions", type: "mc", stem: "He apologised to everyone ___ arriving late.", options: ["for", "of", "by", "with"], reason: "Apologise to someone for + -ing." },
+        { id: "w4d6x5", area: "Collocations", type: "mc", stem: "Could you ___ a decision by Friday?", options: ["make", "do", "give", "put"], reason: "Make a decision." }
+      ]}
+    ]
+  },
+  {
+    id: "w4mock", opens: "2027-01-10", day: "Sunday 10 January", title: "Week 4 mock", minutes: 15, mock: true,
+    goal: "Exam conditions: 20 questions, 15 minutes, a wrong answer costs 0.33 points.",
+    items: [
+      { id: "w4f01", area: "Mixed conditionals", type: "mc", stem: "If we had bought that flat in 2015, we ___ in the city centre today.", options: ["would be living", "would have lived", "will be living", "had lived"], reason: "\"Today\" makes the result present: would be + -ing." },
+      { id: "w4f02", area: "Mixed conditionals", type: "mc", stem: "If I had a better memory, I ___ her name at the party last night.", options: ["would have remembered", "would remember", "will remember", "had remembered"], reason: "My memory is bad in general, and the party was last night: would have + past participle." },
+      { id: "w4f03", area: "Mixed conditionals", type: "mc", stem: "If the baby hadn't woken up, we ___ the film right now.", options: ["would be watching", "would have watched", "will be watching", "had watched"], reason: "\"Right now\" and an action in progress: would be + -ing." },
+      { id: "w4f04", area: "Mixed conditionals", type: "mc", stem: "If he ___ Italian, he would have got the Rome job last year.", options: ["spoke", "would speak", "speaks", "has spoken"], reason: "A general skill, so the condition is past simple." },
+      { id: "w4f05", area: "Near-synonyms", type: "mc", stem: "She ___ into the darkness, trying to work out what had made the noise.", options: ["peered", "glanced", "glimpsed", "strolled"], reason: "Hard to see, so looking closely: peer." },
+      { id: "w4f06", area: "Near-synonyms", type: "mc", stem: "The boxer ___ back to his corner, hardly able to stay on his feet.", options: ["staggered", "strode", "strolled", "dashed"], reason: "Unsteady, almost falling: stagger." },
+      { id: "w4f07", area: "Near-synonyms", type: "mc", stem: "I only ___ the president for a moment as her car drove past.", options: ["glimpsed", "stared", "gazed", "scrutinised"], reason: "For a moment, by chance: glimpse." },
+      { id: "w4f08", area: "Near-synonyms", type: "mc", stem: "Without thinking, he ___ the secret in front of everyone.", options: ["blurted out", "hinted", "nagged", "grumbled"], reason: "Suddenly, without thinking: blurt out." },
+      { id: "w4f09", area: "Near-synonyms", type: "mc", stem: "She ___ that there might be a pay rise, but she refused to say more.", options: ["hinted", "nagged", "yelled", "grumbled"], reason: "Indirectly, without details: hint." },
+      { id: "w4f10", area: "To + -ing", type: "mc", stem: "Are you accustomed to ___ in public?", options: ["speaking", "speak", "spoken", "have spoken"], reason: "\"Accustomed to\" is a formal \"used to\": + -ing." },
+      { id: "w4f11", area: "To + -ing", type: "mc", stem: "My neighbours object to ___ a dog in the building.", options: ["having", "have", "had", "have had"], reason: "Object to + -ing." },
+      { id: "w4f12", area: "To + -ing", type: "mc", stem: "Would you like to ___ the window?", options: ["open", "opening", "opened", "be opened"], reason: "\"Would like to\" + verb. \"I'd like to it\" doesn't work, so no -ing." },
+      { id: "w4f13", area: "Unreal past", type: "mc", stem: "I'd rather my manager ___ me things in private.", options: ["told", "tells", "will tell", "to tell"], reason: "Would rather + another person + past simple." },
+      { id: "w4f14", area: "Unreal past", type: "mc", stem: "I wish I ___ to your advice last year.", options: ["had listened", "listened", "would listen", "have listened"], reason: "A regret about last year: wish + past perfect." },
+      { id: "w4f15", area: "Non-defining relatives", type: "mc", stem: "At the wedding I met her cousins, some of ___ had flown in from Canada.", options: ["whom", "them", "who", "which"], reason: "People, after \"some of\" in a relative clause: whom." },
+      { id: "w4f16", area: "Non-defining relatives", type: "mc", stem: "The old bridge, ___ the Romans built, is still in use.", options: ["which", "that", "who", "where"], reason: "A thing, after a comma: which." },
+      { id: "w4f17", area: "Linking words", type: "mc", stem: "___ feeling ill, he went to work.", options: ["In spite of", "Although", "Even though", "However"], reason: "In spite of + noun or -ing." },
+      { id: "w4f18", area: "Inversion", type: "mc", stem: "Little ___ that the gate had already closed.", options: ["did they know", "they knew", "they did know", "knew they"], reason: "\"Little\" at the start triggers inversion: auxiliary + subject. It means they had no idea." },
+      { id: "w4f19", area: "Passives", type: "mc", stem: "The missing painting is said ___ in Frankfurt yesterday.", options: ["to have been found", "to find", "finding", "that it was found"], reason: "A passive report about the past: is said to have been + past participle." },
+      { id: "w4f20", area: "Phrasal verbs", type: "mc", stem: "She ___ her mother; they have the same eyes and the same laugh.", options: ["takes after", "takes off", "takes up", "takes over"], reason: "Look or behave like an older relative: take after." }
+    ]
+  }
+  ]
+}
 ];
