@@ -171,7 +171,7 @@ window.WEEKS = [
         { id: "w2s1t2", area: "Mixed conditionals", type: "typed", stem: "If she weren't so busy, she ___ (come) to the party last night.", accept: ["would have come", "she'd have come"], reason: "She is busy in general (present), and the result was last night (past): would have + past participle." },
         { id: "w2s1t3", area: "Mixed conditionals", type: "typed", stem: "If they had booked earlier, they ___ (not / sit) at the back of the plane right now.", accept: ["wouldn't be sitting", "would not be sitting"], reason: "\"Right now\" means a present result in progress: wouldn't be + -ing." },
         { id: "w2s1t4", area: "Mixed conditionals", type: "typed", stem: "If I ___ (speak) better French, I would have applied for the Paris job.", accept: ["spoke", "could speak"], reason: "My French is weak in general, so the condition is present: if + past simple." },
-        { id: "w2s1t5", area: "Mixed conditionals", type: "typed", stem: "Rewrite, keeping the meaning: \"I didn't learn to drive, so I can't rent a car now.\"", placeholder: "If I had learnt to drive, I ...", accept: ["could rent a car", "would be able to rent a car", "could rent one", "would be able to rent one"], reason: "Past condition, present result: could or would be able to + verb." }
+        { id: "w2s1t5", area: "Mixed conditionals", type: "typed", stem: "Rewrite, keeping the meaning: \"I didn't learn to drive, so I can't rent a car now.\"", placeholder: "If I had learnt to drive, I ...", accept: ["could rent a car", "would be able to rent a car", "could rent one", "would be able to rent one", "could be renting a car", "could be renting one"], reason: "Past condition, present result: could or would be able to + verb." }
       ]},
       { name: "Choose it", note: "Choose the best option.", items: [
         { id: "w2s1m1", area: "Mixed conditionals", type: "mc", stem: "If he had checked the forecast, he ___ stuck at the airport now.", options: ["wouldn't be", "wouldn't have been", "won't be", "hadn't been"], reason: "\"Now\" makes the result present: wouldn't + verb." },
@@ -207,7 +207,7 @@ window.WEEKS = [
       <p class="es"><strong>Spanish trap:</strong> Spanish often uses the present subjunctive: "Ya es hora de que nos <em>vayamos</em>", "Prefiero que no se lo <em>digas</em>". English needs the past: "It's time we <em>went</em>", "I'd rather you <em>didn't tell</em> her".</p>`,
     sections: [
       { name: "Write it", note: "Type the verb in the correct form.", items: [
-        { id: "w2s2t1", area: "Unreal past", type: "typed", stem: "I wish I ___ (live) closer to work. The commute takes forever.", accept: ["lived", "was living", "were living"], reason: "A wish about now: wish + past simple." },
+        { id: "w2s2t1", area: "Unreal past", type: "typed", stem: "I wish I ___ (live) closer to work. The commute takes forever.", accept: ["lived", "was living", "were living", "could live"], reason: "A wish about now: wish + past simple." },
         { id: "w2s2t2", area: "Unreal past", type: "typed", stem: "If only I ___ (not / say) that yesterday. She's still upset.", accept: ["hadn't said", "had not said"], reason: "A regret about the past: if only + past perfect." },
         { id: "w2s2t3", area: "Unreal past", type: "typed", stem: "It's high time you ___ (book) your flight. Prices are going up.", accept: ["booked"], reason: "It's high time + subject + past simple, even though the meaning is now." },
         { id: "w2s2t4", area: "Unreal past", type: "typed", stem: "I'd rather you ___ (not / tell) anyone about this yet.", accept: ["didn't tell", "did not tell"], reason: "Would rather + another person + past simple." },
@@ -641,8 +641,8 @@ window.WEEKS = [
       { name: "Mix it", note: "Mixed exam-style questions.", items: [
         { id: "w4d2x1", area: "Mixed conditionals", type: "mc", stem: "If you had charged your phone last night, you ___ mine now.", options: ["wouldn't be using", "wouldn't have used", "won't use", "hadn't used"], reason: "\"Now\" and an action in progress: wouldn't be + -ing." },
         { id: "w4d2x2", area: "Mixed conditionals", type: "mc", stem: "If she had a bigger car, she ___ us all to the airport last night.", options: ["would have driven", "would drive", "will drive", "had driven"], reason: "Her car is small in general (present), and the trip was last night (past): would have + past participle." },
-        { id: "w4d2x3", area: "To + -ing", type: "mc", stem: "In addition to ___ the phones, she manages the director's diary.", options: ["answering", "answer", "answered", "be answered"], reason: "\"In addition to\" + noun or -ing." },
-        { id: "w4d2x4", area: "Unreal past", type: "mc", stem: "I'm hopeless at maths. If only I ___ better with numbers!", options: ["were", "am", "will be", "have been"], reason: "A wish about now: if only + past." },
+        { id: "w4d2x3", area: "Prepositions", type: "mc", stem: "She's perfectly capable ___ running the office on her own.", options: ["of", "to", "for", "in"], reason: "Capable of + noun or -ing. Here the Spanish \"capaz de\" matches." },
+        { id: "w4d2x4", area: "Prepositions", type: "mc", stem: "My manager always insists ___ a written report after every shift.", options: ["on", "in", "of", "at"], reason: "Insist on, never insist in. The Spanish \"insistir en\" is the trap." },
         { id: "w4d2x5", area: "Inversion", type: "mc", stem: "No sooner ___ down than the phone rang.", options: ["had I sat", "I had sat", "did I sat", "I sat"], reason: "\"No sooner\" at the start triggers inversion: had + subject + past participle." }
       ]}
     ]
@@ -716,9 +716,9 @@ window.WEEKS = [
       { name: "Mix it", note: "Mixed exam-style questions.", items: [
         { id: "w4d4x1", area: "To + -ing", type: "mc", stem: "What do you say to ___ out for dinner on Friday?", options: ["going", "go", "gone", "be going"], reason: "\"What do you say to\" + noun or -ing is a suggestion. \"What do you say to it?\" works." },
         { id: "w4d4x2", area: "To + -ing", type: "mc", stem: "He plays well already, but he's dedicated to ___ even better.", options: ["getting", "get", "got", "be got"], reason: "\"Dedicated to it\" works, so -ing." },
-        { id: "w4d4x3", area: "Mixed conditionals", type: "mc", stem: "If I hadn't eaten so much at lunch, I ___ so sleepy now.", options: ["wouldn't feel", "wouldn't have felt", "won't feel", "didn't feel"], reason: "Past condition, state now: wouldn't + verb." },
+        { id: "w4d4x3", area: "Prepositions", type: "mc", stem: "She was accused ___ taking money from the till.", options: ["of", "for", "with", "on"], reason: "Accuse someone of + noun or -ing." },
         { id: "w4d4x4", area: "Unreal past", type: "mc", stem: "I can't pay my rent. I wish I ___ so much on that phone last week.", options: ["hadn't spent", "didn't spend", "wouldn't spend", "haven't spent"], reason: "A regret about last week: wish + past perfect." },
-        { id: "w4d4x5", area: "Passives", type: "mc", stem: "The new terminal is expected ___ by the end of next year.", options: ["to be completed", "completing", "that it completes", "be completed"], reason: "Is expected + to be + past participle." }
+        { id: "w4d4x5", area: "Prepositions", type: "mc", stem: "The room price includes breakfast, but you pay ___ parking separately.", options: ["for", "of", "on", "at"], reason: "Pay for something. Spanish \"pagar el parking\" has no preposition, English does." }
       ]}
     ]
   },
@@ -752,7 +752,7 @@ window.WEEKS = [
       ]},
       { name: "Mix it", note: "Mixed exam-style questions.", items: [
         { id: "w4d5x1", area: "Near-synonyms", type: "mc", stem: "He never stops ___ about how much he earns and how brilliant he is.", options: ["boasting", "nagging", "stammering", "confessing"], reason: "Talking too proudly about himself: boast." },
-        { id: "w4d5x2", area: "Near-synonyms", type: "mc", stem: "The students ___ at the back of the library so that they didn't disturb anyone.", options: ["whispered", "yelled", "grumbled", "boasted"], reason: "Very quietly: whisper." },
+        { id: "w4d5x2", area: "Articles", type: "mc", stem: "___ life in a big city can be very stressful.", options: ["Life", "The life", "A life", "The lives"], reason: "Life in general, so no article. Spanish says \"la vida\"; English doesn't." },
         { id: "w4d5x3", area: "Mixed conditionals", type: "mc", stem: "If you hadn't helped me move last weekend, I ___ boxes now.", options: ["would still be carrying", "would still have carried", "will still be carrying", "had still carried"], reason: "\"Now\" and an action in progress: would be + -ing." },
         { id: "w4d5x4", area: "Non-defining relatives", type: "mc", stem: "He has written four novels, two of ___ have become films.", options: ["which", "them", "whom", "that"], reason: "Things, after \"two of\" in a relative clause: which." },
         { id: "w4d5x5", area: "Phrasal verbs", type: "mc", stem: "We've ___ milk. Can you buy some on your way home?", options: ["run out of", "run into", "run over", "run through"], reason: "There's none left: run out of something." }
@@ -788,7 +788,7 @@ window.WEEKS = [
         { id: "w4d6m5", area: "Non-defining relatives", type: "mc", stem: "My brother failed his driving test again, ___ didn't surprise anyone.", options: ["which", "that", "what", "who"], reason: "Which refers to the whole idea before the comma." }
       ]},
       { name: "Mix it", note: "Mixed exam-style questions.", items: [
-        { id: "w4d6x1", area: "Near-synonyms", type: "mc", stem: "After two hours of questions, he finally ___ to the crime.", options: ["confessed", "boasted", "hinted", "grumbled"], reason: "Admitted he did it: confess to something." },
+        { id: "w4d6x1", area: "Prepositions", type: "mc", stem: "Her parents didn't approve ___ her plan to leave university.", options: ["of", "with", "for", "on"], reason: "Approve of something: think it is good or right." },
         { id: "w4d6x2", area: "Near-synonyms", type: "mc", stem: "She ___ down the corridor, confident and in control.", options: ["strode", "staggered", "fidgeted", "slumped"], reason: "Long, confident steps: stride (past: strode)." },
         { id: "w4d6x3", area: "Modal perfects", type: "mc", stem: "The shop ___ closed already; it's only three o'clock and I can see customers inside.", options: ["can't have", "mustn't have", "needn't have", "must have"], reason: "Sure it didn't happen: can't have." },
         { id: "w4d6x4", area: "Prepositions", type: "mc", stem: "He apologised to everyone ___ arriving late.", options: ["for", "of", "by", "with"], reason: "Apologise to someone for + -ing." },
@@ -802,24 +802,24 @@ window.WEEKS = [
     items: [
       { id: "w4f01", area: "Mixed conditionals", type: "mc", stem: "If we had bought that flat in 2015, we ___ in the city centre today.", options: ["would be living", "would have lived", "will be living", "had lived"], reason: "\"Today\" makes the result present: would be + -ing." },
       { id: "w4f02", area: "Mixed conditionals", type: "mc", stem: "If I had a better memory, I ___ her name at the party last night.", options: ["would have remembered", "would remember", "will remember", "had remembered"], reason: "My memory is bad in general, and the party was last night: would have + past participle." },
-      { id: "w4f03", area: "Mixed conditionals", type: "mc", stem: "If the baby hadn't woken up, we ___ the film right now.", options: ["would be watching", "would have watched", "will be watching", "had watched"], reason: "\"Right now\" and an action in progress: would be + -ing." },
       { id: "w4f04", area: "Mixed conditionals", type: "mc", stem: "If he ___ Italian, he would have got the Rome job last year.", options: ["spoke", "would speak", "speaks", "has spoken"], reason: "A general skill, so the condition is past simple." },
       { id: "w4f05", area: "Near-synonyms", type: "mc", stem: "She ___ into the darkness, trying to work out what had made the noise.", options: ["peered", "glanced", "glimpsed", "strolled"], reason: "Hard to see, so looking closely: peer." },
       { id: "w4f06", area: "Near-synonyms", type: "mc", stem: "The boxer ___ back to his corner, hardly able to stay on his feet.", options: ["staggered", "strode", "strolled", "dashed"], reason: "Unsteady, almost falling: stagger." },
-      { id: "w4f07", area: "Near-synonyms", type: "mc", stem: "I only ___ the president for a moment as her car drove past.", options: ["glimpsed", "stared", "gazed", "scrutinised"], reason: "For a moment, by chance: glimpse." },
       { id: "w4f08", area: "Near-synonyms", type: "mc", stem: "Without thinking, he ___ the secret in front of everyone.", options: ["blurted out", "hinted", "nagged", "grumbled"], reason: "Suddenly, without thinking: blurt out." },
-      { id: "w4f09", area: "Near-synonyms", type: "mc", stem: "She ___ that there might be a pay rise, but she refused to say more.", options: ["hinted", "nagged", "yelled", "grumbled"], reason: "Indirectly, without details: hint." },
       { id: "w4f10", area: "To + -ing", type: "mc", stem: "Are you accustomed to ___ in public?", options: ["speaking", "speak", "spoken", "have spoken"], reason: "\"Accustomed to\" is a formal \"used to\": + -ing." },
       { id: "w4f11", area: "To + -ing", type: "mc", stem: "My neighbours object to ___ a dog in the building.", options: ["having", "have", "had", "have had"], reason: "Object to + -ing." },
       { id: "w4f12", area: "To + -ing", type: "mc", stem: "Would you like to ___ the window?", options: ["open", "opening", "opened", "be opened"], reason: "\"Would like to\" + verb. \"I'd like to it\" doesn't work, so no -ing." },
       { id: "w4f13", area: "Unreal past", type: "mc", stem: "I'd rather my manager ___ me things in private.", options: ["told", "tells", "will tell", "to tell"], reason: "Would rather + another person + past simple." },
       { id: "w4f14", area: "Unreal past", type: "mc", stem: "I wish I ___ to your advice last year.", options: ["had listened", "listened", "would listen", "have listened"], reason: "A regret about last year: wish + past perfect." },
+      { id: "w4f21", area: "Unreal past", type: "mc", stem: "I wish I ___ that to her. Now she won't speak to me.", options: ["hadn't said", "didn't say", "haven't said", "didn't said"], reason: "A regret about something finished: hadn't + past participle." },
       { id: "w4f15", area: "Non-defining relatives", type: "mc", stem: "At the wedding I met her cousins, some of ___ had flown in from Canada.", options: ["whom", "them", "who", "which"], reason: "People, after \"some of\" in a relative clause: whom." },
       { id: "w4f16", area: "Non-defining relatives", type: "mc", stem: "The old bridge, ___ the Romans built, is still in use.", options: ["which", "that", "who", "where"], reason: "A thing, after a comma: which." },
+      { id: "w4f22", area: "Non-defining relatives", type: "mc", stem: "The airport hired forty new controllers, half of ___ trained in Madrid.", options: ["whom", "them", "who", "which"], reason: "People, after \"half of\" in a relative clause: whom. \"Them\" would make two sentences." },
+      { id: "w4f23", area: "Prepositions", type: "mc", stem: "The crew consists ___ two pilots and four cabin attendants.", options: ["of", "in", "on", "with"], reason: "Consist of, not consist in. Spanish \"consiste en\" is the trap." },
+      { id: "w4f24", area: "Prepositions", type: "mc", stem: "My sister isn't keen ___ flying at night, so she takes the train.", options: ["on", "of", "for", "in"], reason: "Keen on + noun or -ing: like doing something." },
       { id: "w4f17", area: "Linking words", type: "mc", stem: "___ feeling ill, he went to work.", options: ["In spite of", "Although", "Even though", "However"], reason: "In spite of + noun or -ing." },
       { id: "w4f18", area: "Inversion", type: "mc", stem: "Little ___ that the gate had already closed.", options: ["did they know", "they knew", "they did know", "knew they"], reason: "\"Little\" at the start triggers inversion: auxiliary + subject. It means they had no idea." },
-      { id: "w4f19", area: "Passives", type: "mc", stem: "The missing painting is said ___ in Frankfurt yesterday.", options: ["to have been found", "to find", "finding", "that it was found"], reason: "A passive report about the past: is said to have been + past participle." },
-      { id: "w4f20", area: "Phrasal verbs", type: "mc", stem: "She ___ her mother; they have the same eyes and the same laugh.", options: ["takes after", "takes off", "takes up", "takes over"], reason: "Look or behave like an older relative: take after." }
+      { id: "w4f19", area: "Passives", type: "mc", stem: "The missing painting is said ___ in Frankfurt yesterday.", options: ["to have been found", "to find", "finding", "that it was found"], reason: "A passive report about the past: is said to have been + past participle." }
     ]
   }
   ]
